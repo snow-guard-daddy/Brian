@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1d1d1f; --muted:#6e6e73; --line:#e4e2dd; --accent:#2f6f5e; --event:#2f5f9e; --remember:#8a5a14; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151515; --card:#1f1f1f; --text:#f2f2f2; --muted:#a0a0a5; --line:#333; --accent:#6fc2a8; --event:#7fb0f0; --remember:#e0b060; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 -apple-system, system-ui, sans-serif; }
+  header { padding:20px 16px 8px; display:flex; justify-content:space-between; align-items:baseline; }
+  h1 { font-size:24px; margin:0; }
+  #updated { color:var(--muted); font-size:13px; }
+  section { padding:8px 16px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:16px 0 8px; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:8px; display:flex; gap:12px; align-items:flex-start; }
+  .item input { width:22px; height:22px; margin-top:2px; accent-color:var(--accent); flex:none; }
+  .title { font-weight:600; }
+  .meta { color:var(--muted); font-size:14px; margin-top:2px; }
+  .due { color:var(--event); font-weight:600; font-size:14px; }
+  .event .due { color:var(--event); }
+  .remember .title { color:var(--remember); }
+  .done .title { text-decoration:line-through; color:var(--muted); }
+  .empty { color:var(--muted); font-size:14px; padding:4px 0 8px; }
+  details summary { cursor:pointer; color:var(--muted); font-size:14px; padding:8px 0; }
+  .msg { font-size:14px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .msg time { color:var(--muted); font-size:12px; display:block; }
+</style>
+</head>
+<body>
+<header><h1>Home List</h1><span id="updated">Loading…</span></header>
+<section>
+  <h2>Coming up</h2><div id="event"></div>
+  <h2>To do</h2><div id="todo"></div>
+  <h2>Remember</h2><div id="remember"></div>
+  <details><summary>Done</summary><div id="done"></div></details>
+  <details><summary>Recent texts</summary><div id="messages"></div></details>
+</section>
+<script>
+  const KEY = <?= JSON.stringify(key) ?>;
+
+  function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+  function fmtDue(due) {
+    if (!due) return '';
+    const m = due.match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?$/);
+    if (!m) return due;
+    const d = new Date(+m[1], +m[2] - 1, +m[3], m[4] ? +m[4] : 0, m[5] ? +m[5] : 0);
+    const opts = { weekday:'short', month:'short', day:'numeric' };
+    if (m[4]) { opts.hour = 'numeric'; opts.minute = '2-digit'; }
+    return d.toLocaleString([], opts);
+  }
+
+  function row(it) {
+    const done = it.status === 'done';
+    return '<div class="item ' + esc(it.type) + (done ? ' done' : '') + '">' +
+      '<input type="checkbox" ' + (done ? 'checked' : '') + ' onchange="toggle(\'' + esc(it.id) + '\', this.checked)">' +
+      '<div><div class="title">' + esc(it.title) + '</div>' +
+      (it.due ? '<div class="due">' + esc(fmtDue(it.due)) + '</div>' : '') +
+      (it.details ? '<div class="meta">' + esc(it.details) + '</div>' : '') +
+      '</div></div>';
+  }
+
+  function fill(id, list, emptyText) {
+    document.getElementById(id).innerHTML = list.length ? list.map(row).join('') : '<div class="empty">' + emptyText + '</div>';
+  }
+
+  function render(data) {
+    const open = data.items.filter(i => i.status === 'open');
+    const byDue = (a, b) => (a.due || '9999').localeCompare(b.due || '9999');
+    fill('event', open.filter(i => i.type === 'event').sort(byDue), 'Nothing scheduled');
+    fill('todo', open.filter(i => i.type === 'todo').sort(byDue), 'All caught up');
+    fill('remember', open.filter(i => i.type === 'remember'), 'Nothing yet');
+    fill('done', data.items.filter(i => i.status === 'done').reverse().slice(0, 30), 'Nothing done yet');
+    document.getElementById('messages').innerHTML = data.messages.map(m =>
+      '<div class="msg"><time>' + esc(new Date(m.received).toLocaleString()) + '</time>' + esc(m.text) + '</div>'
+    ).join('') || '<div class="empty">No texts yet</div>';
+    document.getElementById('updated').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+  }
+
+  function load() {
+    google.script.run.withSuccessHandler(render)
+      .withFailureHandler(e => document.getElementById('updated').textContent = 'Error: ' + e.message)
+      .getData(KEY);
+  }
+
+  function toggle(id, checked) {
+    google.script.run.withSuccessHandler(load).setStatus(KEY, id, checked ? 'done' : 'open');
+  }
+
+  load();
+  setInterval(load, 30000);
+</script>
+</body>
+</html>
