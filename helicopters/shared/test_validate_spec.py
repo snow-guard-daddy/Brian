@@ -23,6 +23,10 @@ class ValidateSpec(unittest.TestCase):
     def test_shipped_spec_is_valid(self):
         self.assertEqual(validate(SPEC), [])
 
+    def test_link_target_must_be_complete_and_plausible(self):
+        self.broken(lambda s: bone(s, "uh60m", "main_pitch_link_1").pop("aim_point"), "both aim_at and aim_point")
+        self.broken(lambda s: bone(s, "ah64e", "main_pitch_link_2").update(aim_point=[9, 9, 9]), "believable link length")
+
     def test_aircraft_share_common_channels(self):
         chans = [{d["channel"] for b in a["bones"] for d in b["dofs"]} for a in SPEC["aircraft"].values()]
         shared = {"main_rotor_spin", "tail_rotor_spin", "swash_pitch", "swash_roll", "stabilator", "main_blade_1_flap"}

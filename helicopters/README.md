@@ -12,8 +12,8 @@ Two flyable third-person helicopters for Unreal Engine 5.8. They are modelled in
 | Performance target | 60 fps at 1440p on an RTX 3070-class GPU (default, not yet confirmed) |
 
 ## Phases
-0. **Shared spec** (this phase)
-1. UH-60M in Blender
+0. Shared spec (done)
+1. **UH-60M in Blender** (this phase, awaiting review)
 2. AH-64E in Blender
 3. Textures and export (GLB, FBX)
 4. Three.js viewer and look approval
@@ -36,3 +36,18 @@ python validate_spec.py --report
 python -m unittest test_validate_spec
 python plot_spec.py            # needs matplotlib; redraws docs/phase0_*.png
 ```
+
+## Blender
+`blender/` builds each helicopter from the spec. Steps to run it are in `docs/phase1-checklist.md`.
+
+| File | Job |
+|---|---|
+| `uh60m_airframe.py`, `uh60m_moving.py` | Black Hawk shapes |
+| `common/` | Shared modelling tools, rig, materials, UVs and spec reader |
+| `build.py` | Builds and saves `export/blend/<aircraft>.blend` |
+| `check_build.py` | Compares the result with the spec |
+| `render.py` | Review images |
+
+`common/rig.py` has `solve_links`, which works out blade pitch from swashplate position so the pitch links stay attached. The viewer and Unreal will use the same method.
+
+`blender/assets/preview_sky.hdr` is "Kloofendal 48d Partly Cloudy (Pure Sky)" from Poly Haven, CC0. It only lights the review images.

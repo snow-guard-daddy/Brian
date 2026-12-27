@@ -77,6 +77,11 @@ def aircraft_errors(key, ac, sources):
                 err.append(f"{n}.{d['channel']}: rest {d['rest']} is outside [{d['min']}, {d['max']}]")
     err += [f"required bone '{n}' is missing" for n in COMMON_BONES if n not in bones]
     err += [f"bone '{b['name']}' aims at unknown bone '{b['aim_at']}'" for b in ac["bones"] if b.get("aim_at", "root") not in bones]
+    for b in ac["bones"]:
+        if ("aim_at" in b) != ("aim_point" in b):
+            err.append(f"bone '{b['name']}' needs both aim_at and aim_point, or neither")
+        elif "aim_point" in b and not 0.05 < math.dist(b["head"], b["aim_point"]) < 1.5:
+            err.append(f"bone '{b['name']}' aim_point is not a believable link length away")
 
     for n, b in bones.items():
         if n.endswith("_l"):

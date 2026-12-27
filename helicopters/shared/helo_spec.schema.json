@@ -47,7 +47,7 @@
       "properties": {
         "name": {"$ref": "#/$defs/name"}, "parent": {"type": ["string", "null"]}, "head": {"$ref": "#/$defs/vec3"},
         "basis": {"$ref": "#/$defs/conf"}, "dofs": {"type": "array", "items": {"$ref": "#/$defs/dof"}},
-        "azimuth_deg": {"type": "number"}, "aim_at": {"$ref": "#/$defs/name"}
+        "azimuth_deg": {"type": "number"}, "aim_at": {"$ref": "#/$defs/name"}, "aim_point": {"$ref": "#/$defs/vec3"}
       }
     },
     "part": {

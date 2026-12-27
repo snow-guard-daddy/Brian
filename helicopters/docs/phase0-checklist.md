@@ -1,7 +1,7 @@
 # Phase 0 checklist: shared spec
 
 - [ ] `python validate_spec.py --report` (in `shared/`) ends with `OK: spec is valid`
-- [ ] `python -m unittest test_validate_spec` reports 12 tests, `OK`
+- [ ] `python -m unittest test_validate_spec` reports 13 tests, `OK`
 - [ ] `phase0_uh60m_layout.png`: wheels sit on the ground line, the tail rotor is on the right, the stabilator is below and ahead of it
 - [ ] `phase0_ah64e_layout.png`: the gun is behind and below the sensors, the tail rotor is on the left, there are four wing pylons
 - [ ] The part list for each aircraft in `helo_spec.json` covers everything you want separate
