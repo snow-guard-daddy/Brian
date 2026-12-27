@@ -323,6 +323,8 @@ def tail_boom(ac):
     b = hull(TAIL_X - .004, FOLD_X + .004)
     cover = body_loft([(-3.6, 0, 1.92, .10, .22, .1, 2.4, 3), (-4.6, 0, 1.92, .115, .165, .1, 2.6, 3), (-6, 0, 1.83, .115, .155, .1, 2.6, 3), (FOLD_X + .01, 0, 1.74, .115, .155, .1, 2.6, 3)], 40)
     o = [b, cover]
+    for x in (TAIL_X, FOLD_X):     # collar behind each joint, so the panel gap is dark instead of letting daylight through
+        o.append(hull(x + .03, x - .03, -.008, DARK))
     for x in (-4.55, -5.35, -6.15, -6.95):
         z = _c(Z_TOP, x)
         o.append(body_loft([(x + .035, 0, z - .08, .122, .175, .05, 2.6, 3), (x - .035, 0, z - .08, .122, .173, .05, 2.6, 3)], 40, DARK))

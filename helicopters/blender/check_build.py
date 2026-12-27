@@ -89,6 +89,8 @@ def rig(blend):
         if not d or min(d) > .06:
             off[n] = round(min(d), 2) if d else "no lens"
     ok(not off, "every spec light sits on a lens of its colour", off)
+    leaks = [x for x in np.concatenate([np.arange(-3.70, -3.60, .001), np.arange(-8.00, -7.90, .001)]) if not bpy.context.scene.ray_cast(dg, Vector((x, 5, 1.15)), Vector((0, -1, 0)))[0]]
+    ok(not leaks, "no daylight through the tail joints", f"{len(leaks)} open rays" if leaks else "")
     count = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
     tri = {n: count(o) for n, o in me.items()}
     print(f"  info  triangles {sum(tri.values()):,}; largest: " + ", ".join(f"{n} {t:,}" for n, t in sorted(tri.items(), key=lambda i: -i[1])[:6]))
