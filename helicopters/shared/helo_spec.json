@@ -1,0 +1,1564 @@
+{
+  "$schema": "./helo_spec.schema.json",
+  "spec_version": "0.1.0",
+  "conventions": {
+    "units": "metres, kilograms, seconds; angles in degrees",
+    "frame": "Right-handed: +X forward, +Y left (port), +Z up",
+    "origin": "Main rotor hub station, centreline, main-wheel ground contact level",
+    "rotation": "Right-hand rule about the listed axis, axes given in the aircraft frame at bind pose",
+    "positive_motion": "stabilator: trailing edge down; blade flap: up; blade lag: opposite to rotation; blade pitch: more thrust; swash_pitch: forward; swash_roll: right; gun/TADS/PNVS pitch: up; yaw: left; gear compress: wheel up; doors: open",
+    "blade_azimuth": "0 = over the tail, increasing counter-clockwise seen from above; blade 1 at 0",
+    "to_gltf": "(x, y, z) -> (x, z, -y), metres, +Y up",
+    "to_unreal": "(x, y, z) -> (100x, -100y, 100z), centimetres, left-handed",
+    "confidence": {
+      "published": "Stated in the cited source",
+      "derived": "Computed from published values",
+      "measured": "Scaled from a dimensioned drawing, about +/-0.1 m",
+      "estimate": "No source; engineering judgement",
+      "definition": "True by convention"
+    }
+  },
+  "thermal": {
+    "heat_range": "0 to 1, normalised apparent radiance; art-directed, not calibrated temperature",
+    "ambient_background": 0.2,
+    "stencil_encoding": "stencil = clamp(round(heat * 255), 1, 255); 0 means untagged",
+    "states": ["off", "idle", "flight"],
+    "response": "first-order: heat += (target - heat) * (1 - exp(-dt / tau_s))",
+    "display": {"white_hot": "luminance = heat", "black_hot": "luminance = 1 - heat"}
+  },
+  "textures": {
+    "resolution": 4096,
+    "texel_density_px_per_m": 512,
+    "channels": ["basecolor", "normal", "orm", "emissive", "heatmask"],
+    "orm": "R = ambient occlusion, G = roughness, B = metallic"
+  },
+  "sources": {
+    "howlett": {"title": "UH-60A Black Hawk Engineering Simulation Program, Vol. I (NASA CR-166309), Table 4.1", "url": "https://ntrs.nasa.gov/citations/19840020737"},
+    "ga_uh60": {"title": "NASA CR-166309, Figure 4.3, UH-60A General Arrangement", "url": "https://ntrs.nasa.gov/citations/19840020737"},
+    "hilbert": {"title": "A Mathematical Model of the UH-60 Helicopter (NASA TM), Tables 1 and 2", "url": "https://ntrs.nasa.gov/citations/19840015585"},
+    "rotor_nasa": {
+      "title": "Rotor Performance of a UH-60 Rotor System, NASA Ames (read via search excerpt)",
+      "url": "https://rotorcraft.arc.nasa.gov/Publications/files/Shinoda_AHSF02.pdf"
+    },
+    "lm_brochure": {
+      "title": "Lockheed Martin UH-60M brochure (read via search excerpt)",
+      "url": "https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/black-hawk/26-09010_UH-60M_Brochure_10.6.26.pdf"
+    },
+    "psmag": {
+      "title": "PS Magazine: UH-60 New Anti-Collision Light Coming (read via search excerpt)",
+      "url": "https://www.psmagazine.army.mil/News/Article/2624911/uh-60-new-anti-collision-light-coming/"
+    },
+    "ah64a_tm": {
+      "title": "TM 1-1520-238-10, AH-64A Operator's Manual, Figs 2-3 and 2-4, paras 2.37, 2.41, 2.49, 4.8, Tables 4-13 and 4-14",
+      "url": "https://apachehelicopter.tpub.com/TM-1-1520-238-10/"
+    },
+    "vertipedia": {"title": "Vertipedia, AH-64A and AH-64D entries", "url": "https://vertipedia.vtol.org/aircraft/getAircraft/aircraftID/31"},
+    "ah64_nasa": {"title": "NASA TM 108863, AH-64A blade-element model, Table 1", "url": "https://ntrs.nasa.gov/citations/19950020290"},
+    "flightfax": {
+      "title": "US Army FlightFax special edition, April 2025 (read via search excerpt)",
+      "url": "https://safety.army.mil/Portals/0/Documents/ON-DUTY/AVIATION/FLIGHTFAX/Standard/Special/FF-Special-Edition-03-April-2025.pdf"
+    },
+    "army_recognition": {
+      "title": "Army Recognition, AH-64E (read via search excerpt)",
+      "url": "https://www.armyrecognition.com/military-products/air/helicopters/attack-helicopters/ah-64e-apache-guardian"
+    },
+    "search_secondary": {"title": "Assorted secondary sources (read via search excerpt)", "url": null},
+    "none": {"title": "No source found; engineering estimate", "url": null}
+  },
+  "aircraft": {
+    "uh60m": {
+      "display_name": "UH-60M Black Hawk",
+      "part_prefix": "uh60_",
+      "variant_note": "Airframe geometry is from UH-60A data; the UH-60M shares the airframe. M-specific changes are the wide-chord blades, -701D engines and stabilator range.",
+      "dimensions": {
+        "main_rotor_diameter": {"value": 16.3576, "unit": "m", "src": "howlett", "conf": "published", "note": "53 ft 8 in; 53.67 ft in Table 4.1"},
+        "main_rotor_blades": {"value": 4, "unit": "count", "src": "howlett", "conf": "published"},
+        "main_rotor_chord": {
+          "value": 0.5715,
+          "unit": "m",
+          "src": "rotor_nasa",
+          "conf": "derived",
+          "note": "UH-60A chord 20.76 in plus the 1.74 in UH-60M wide-chord increase (secondary source)"
+        },
+        "main_rotor_twist": {"value": -18.0, "unit": "deg", "src": "howlett", "conf": "published", "note": "Equivalent linear; real blade twist is non-linear"},
+        "main_rotor_tip_sweep": {"value": 20.0, "unit": "deg", "src": "howlett", "conf": "published"},
+        "main_rotor_shaft_tilt": {"value": 3.0, "unit": "deg", "src": "howlett", "conf": "published", "note": "Forward"},
+        "main_rotor_hinge_offset": {"value": 0.381, "unit": "m", "src": "hilbert", "conf": "published", "note": "0.04659 R; flap and lag coincident"},
+        "main_rotor_hub_height": {"value": 3.5014, "unit": "m", "src": "ga_uh60", "conf": "measured", "note": "WL 315 above the static ground line"},
+        "tail_rotor_diameter": {"value": 3.3528, "unit": "m", "src": "howlett", "conf": "published"},
+        "tail_rotor_blades": {"value": 4, "unit": "count", "src": "howlett", "conf": "published"},
+        "tail_rotor_chord": {"value": 0.2469, "unit": "m", "src": "howlett", "conf": "published"},
+        "tail_rotor_cant": {"value": 20.0, "unit": "deg", "src": "howlett", "conf": "published"},
+        "tail_rotor_blade_spacing": {"value": [0, 90, 180, 270], "unit": "deg", "src": "howlett", "conf": "published"},
+        "tail_rotor_tip_height": {"value": 5.1308, "unit": "m", "src": "ga_uh60", "conf": "published", "note": "16 ft 10 in"},
+        "tail_rotor_tip_clearance": {"value": 1.9812, "unit": "m", "src": "ga_uh60", "conf": "published", "note": "6 ft 6 in"},
+        "overall_length": {"value": 19.7602, "unit": "m", "src": "howlett", "conf": "published", "note": "Rotors turning"},
+        "fuselage_length": {"value": 15.4305, "unit": "m", "src": "ga_uh60", "conf": "published", "note": "50 ft 7.5 in"},
+        "fuselage_width": {"value": 2.3622, "unit": "m", "src": "ga_uh60", "conf": "published", "note": "7 ft 9 in"},
+        "nose_x": {"value": 4.7117, "unit": "m", "src": "ga_uh60", "conf": "measured"},
+        "wheelbase": {"value": 8.8367, "unit": "m", "src": "ga_uh60", "conf": "published", "note": "28 ft 11.9 in"},
+        "wheel_track": {"value": 2.7066, "unit": "m", "src": "howlett", "conf": "published"},
+        "main_wheel_radius": {"value": 0.33, "unit": "m", "src": "ga_uh60", "conf": "estimate"},
+        "tail_wheel_radius": {"value": 0.2, "unit": "m", "src": "ga_uh60", "conf": "estimate"},
+        "stabilator_span": {"value": 4.3688, "unit": "m", "src": "ga_uh60", "conf": "published", "note": "14 ft 4 in"},
+        "stabilator_area": {"value": 4.1806, "unit": "m2", "src": "howlett", "conf": "published"},
+        "stabilator_root_chord": {"value": 1.1186, "unit": "m", "src": "howlett", "conf": "published"},
+        "stabilator_tip_chord": {"value": 0.7742, "unit": "m", "src": "howlett", "conf": "published"},
+        "fin_span": {"value": 2.4893, "unit": "m", "src": "howlett", "conf": "published"},
+        "fin_area": {"value": 3.0008, "unit": "m2", "src": "howlett", "conf": "published"},
+        "fin_root_chord": {"value": 1.8288, "unit": "m", "src": "howlett", "conf": "published"},
+        "fin_tip_chord": {"value": 0.8626, "unit": "m", "src": "howlett", "conf": "published"},
+        "fin_sweep": {"value": 41.0, "unit": "deg", "src": "howlett", "conf": "published", "note": "Quarter chord"},
+        "cabin_door_width": {"value": 1.7526, "unit": "m", "src": "ga_uh60", "conf": "measured"}
+      },
+      "flight": {
+        "mass_empty": {"value": 5650.4002, "unit": "kg", "src": "lm_brochure", "conf": "published"},
+        "mass_max": {"value": 9979.0321, "unit": "kg", "src": "lm_brochure", "conf": "published"},
+        "ref_mass_for_inertia": {"value": 7438.9149, "unit": "kg", "src": "hilbert", "conf": "published"},
+        "inertia_xx": {"value": 7631.8992, "unit": "kg.m2", "src": "hilbert", "conf": "published"},
+        "inertia_yy": {"value": 54232.7179, "unit": "kg.m2", "src": "hilbert", "conf": "published"},
+        "inertia_zz": {"value": 50436.4277, "unit": "kg.m2", "src": "hilbert", "conf": "published"},
+        "inertia_xz": {"value": 2264.216, "unit": "kg.m2", "src": "hilbert", "conf": "published"},
+        "cg": {"value": [-0.48768, 0.0, 1.77927], "unit": "m", "src": "hilbert", "conf": "published"},
+        "main_rotor_rpm": {"value": 257.831, "unit": "rpm", "src": "hilbert", "conf": "published", "note": "27.0 rad/s, i.e. 258 rpm nominal"},
+        "tail_rotor_rpm": {"value": 1190.0333, "unit": "rpm", "src": "hilbert", "conf": "published"},
+        "engines": {"value": 2, "unit": "count", "src": "lm_brochure", "conf": "published"},
+        "engine_power_max": {"value": 1486.9255, "unit": "kW", "src": "lm_brochure", "conf": "published", "note": "T700-GE-701D, 1,994 shp each"},
+        "transmission_limit": {"value": 2535.3796, "unit": "kW", "src": "none", "conf": "estimate", "note": "Tune in Phase 6"},
+        "collective_range": {"value": 16.0, "unit": "deg", "src": "hilbert", "conf": "derived", "note": "0.02792 rad/in over 10 in"},
+        "fuselage_aero_ref": {"value": [-0.10922, 0.0, 1.44399], "unit": "m", "src": "hilbert", "conf": "published"},
+        "fin_aero_center": {"value": [-8.98652, 0.0, 2.43459], "unit": "m", "src": "hilbert", "conf": "published"},
+        "max_level_speed": {"value": 82.0, "unit": "m/s", "src": "none", "conf": "estimate", "note": "About 159 kt; tune in Phase 6"}
+      },
+      "bones": [
+        {"name": "root", "parent": null, "head": [0.0, 0.0, 0.0], "basis": "definition", "dofs": []},
+        {
+          "name": "swashplate_fixed",
+          "parent": "root",
+          "head": [-0.03245, 0.0, 2.88224],
+          "basis": "estimate",
+          "dofs": [
+            {"channel": "swash_pitch", "type": "rotate", "axis": [0.0, 1, 0.0], "unit": "deg", "min": -14.1, "max": 14.1, "rest": 0},
+            {"channel": "swash_roll", "type": "rotate", "axis": [0.99863, 0.0, -0.05234], "unit": "deg", "min": -8.0, "max": 8.0, "rest": 0},
+            {"channel": "swash_heave", "type": "translate", "axis": [0.05234, 0.0, 0.99863], "unit": "m", "min": -0.06, "max": 0.06, "rest": 0}
+          ]
+        },
+        {
+          "name": "swashplate_rotating",
+          "parent": "swashplate_fixed",
+          "head": [-0.03245, 0.0, 2.88224],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_rotor_spin", "type": "spin", "axis": [0.05234, 0.0, 0.99863], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "main_rotor_hub",
+          "parent": "root",
+          "head": [0.0, 0.0, 3.50139],
+          "basis": "published",
+          "dofs": [{"channel": "main_rotor_spin", "type": "spin", "axis": [0.05234, 0.0, 0.99863], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "main_blade_1_flap",
+          "parent": "main_rotor_hub",
+          "head": [-0.38048, 0.0, 3.52133],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_1_flap", "type": "rotate", "axis": [0.0, 1.0, 0.0], "unit": "deg", "min": -6, "max": 25, "rest": 0}],
+          "azimuth_deg": 0
+        },
+        {
+          "name": "main_blade_1_lag",
+          "parent": "main_blade_1_flap",
+          "head": [-0.38048, 0.0, 3.52133],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_1_lag", "type": "rotate", "axis": [-0.05234, 0.0, -0.99863], "unit": "deg", "min": -10, "max": 10, "rest": 0}],
+          "azimuth_deg": 0
+        },
+        {
+          "name": "main_blade_1_pitch",
+          "parent": "main_blade_1_lag",
+          "head": [-0.38048, 0.0, 3.52133],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_1_pitch", "type": "rotate", "axis": [-0.99863, 0.0, 0.05234], "unit": "deg", "min": -10, "max": 30, "rest": 0}],
+          "azimuth_deg": 0
+        },
+        {
+          "name": "main_pitch_link_1",
+          "parent": "swashplate_rotating",
+          "head": [-0.33204, -0.2, 2.89794],
+          "basis": "estimate",
+          "dofs": [],
+          "aim_at": "main_blade_1_pitch",
+          "azimuth_deg": 0
+        },
+        {
+          "name": "main_blade_2_flap",
+          "parent": "main_rotor_hub",
+          "head": [0.0, -0.381, 3.50139],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_2_flap", "type": "rotate", "axis": [-0.99863, 0.0, 0.05234], "unit": "deg", "min": -6, "max": 25, "rest": 0}],
+          "azimuth_deg": 90
+        },
+        {
+          "name": "main_blade_2_lag",
+          "parent": "main_blade_2_flap",
+          "head": [0.0, -0.381, 3.50139],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_2_lag", "type": "rotate", "axis": [-0.05234, 0.0, -0.99863], "unit": "deg", "min": -10, "max": 10, "rest": 0}],
+          "azimuth_deg": 90
+        },
+        {
+          "name": "main_blade_2_pitch",
+          "parent": "main_blade_2_lag",
+          "head": [0.0, -0.381, 3.50139],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_2_pitch", "type": "rotate", "axis": [0.0, -1.0, 0.0], "unit": "deg", "min": -10, "max": 30, "rest": 0}],
+          "azimuth_deg": 90
+        },
+        {
+          "name": "main_pitch_link_2",
+          "parent": "swashplate_rotating",
+          "head": [0.16728, -0.3, 2.87177],
+          "basis": "estimate",
+          "dofs": [],
+          "aim_at": "main_blade_2_pitch",
+          "azimuth_deg": 90
+        },
+        {
+          "name": "main_blade_3_flap",
+          "parent": "main_rotor_hub",
+          "head": [0.38048, 0.0, 3.48145],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_3_flap", "type": "rotate", "axis": [0.0, -1.0, 0.0], "unit": "deg", "min": -6, "max": 25, "rest": 0}],
+          "azimuth_deg": 180
+        },
+        {
+          "name": "main_blade_3_lag",
+          "parent": "main_blade_3_flap",
+          "head": [0.38048, 0.0, 3.48145],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_3_lag", "type": "rotate", "axis": [-0.05234, 0.0, -0.99863], "unit": "deg", "min": -10, "max": 10, "rest": 0}],
+          "azimuth_deg": 180
+        },
+        {
+          "name": "main_blade_3_pitch",
+          "parent": "main_blade_3_lag",
+          "head": [0.38048, 0.0, 3.48145],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_3_pitch", "type": "rotate", "axis": [0.99863, 0.0, -0.05234], "unit": "deg", "min": -10, "max": 30, "rest": 0}],
+          "azimuth_deg": 180
+        },
+        {
+          "name": "main_pitch_link_3",
+          "parent": "swashplate_rotating",
+          "head": [0.26714, 0.2, 2.86654],
+          "basis": "estimate",
+          "dofs": [],
+          "aim_at": "main_blade_3_pitch",
+          "azimuth_deg": 180
+        },
+        {
+          "name": "main_blade_4_flap",
+          "parent": "main_rotor_hub",
+          "head": [0.0, 0.381, 3.50139],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_4_flap", "type": "rotate", "axis": [0.99863, 0.0, -0.05234], "unit": "deg", "min": -6, "max": 25, "rest": 0}],
+          "azimuth_deg": 270
+        },
+        {
+          "name": "main_blade_4_lag",
+          "parent": "main_blade_4_flap",
+          "head": [0.0, 0.381, 3.50139],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_4_lag", "type": "rotate", "axis": [-0.05234, 0.0, -0.99863], "unit": "deg", "min": -10, "max": 10, "rest": 0}],
+          "azimuth_deg": 270
+        },
+        {
+          "name": "main_blade_4_pitch",
+          "parent": "main_blade_4_lag",
+          "head": [0.0, 0.381, 3.50139],
+          "basis": "published",
+          "dofs": [{"channel": "main_blade_4_pitch", "type": "rotate", "axis": [0.0, 1.0, 0.0], "unit": "deg", "min": -10, "max": 30, "rest": 0}],
+          "azimuth_deg": 270
+        },
+        {
+          "name": "main_pitch_link_4",
+          "parent": "swashplate_rotating",
+          "head": [-0.23217, 0.3, 2.89271],
+          "basis": "estimate",
+          "dofs": [],
+          "aim_at": "main_blade_4_pitch",
+          "azimuth_deg": 270
+        },
+        {
+          "name": "tail_rotor_hub",
+          "parent": "root",
+          "head": [-9.92632, -0.3556, 3.74777],
+          "basis": "published",
+          "dofs": [{"channel": "tail_rotor_spin", "type": "spin", "axis": [0.0, -0.93969, 0.34202], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "tail_blade_1",
+          "parent": "tail_rotor_hub",
+          "head": [-9.92632, -0.2872, 3.93571],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_blade_1_pitch", "type": "rotate", "axis": [0.0, 0.34202, 0.93969], "unit": "deg", "min": -15, "max": 30, "rest": 0}],
+          "azimuth_deg": 0
+        },
+        {
+          "name": "tail_blade_2",
+          "parent": "tail_rotor_hub",
+          "head": [-10.12632, -0.3556, 3.74777],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_blade_2_pitch", "type": "rotate", "axis": [-1.0, 0.0, 0.0], "unit": "deg", "min": -15, "max": 30, "rest": 0}],
+          "azimuth_deg": 90
+        },
+        {
+          "name": "tail_blade_3",
+          "parent": "tail_rotor_hub",
+          "head": [-9.92632, -0.424, 3.55983],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_blade_3_pitch", "type": "rotate", "axis": [0.0, -0.34202, -0.93969], "unit": "deg", "min": -15, "max": 30, "rest": 0}],
+          "azimuth_deg": 180
+        },
+        {
+          "name": "tail_blade_4",
+          "parent": "tail_rotor_hub",
+          "head": [-9.72632, -0.3556, 3.74777],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_blade_4_pitch", "type": "rotate", "axis": [1.0, 0.0, 0.0], "unit": "deg", "min": -15, "max": 30, "rest": 0}],
+          "azimuth_deg": 270
+        },
+        {
+          "name": "stabilator",
+          "parent": "root",
+          "head": [-9.12368, 0.0, 1.69799],
+          "basis": "published",
+          "dofs": [{"channel": "stabilator", "type": "rotate", "axis": [0.0, -1, 0.0], "unit": "deg", "min": -10, "max": 45, "rest": 0}]
+        },
+        {
+          "name": "gear_main_l",
+          "parent": "root",
+          "head": [2.18746, 0.95, 0.63],
+          "basis": "measured",
+          "dofs": [{"channel": "gear_main_compress", "type": "rotate", "axis": [0.0, 1, 0.0], "unit": "deg", "min": 0, "max": 14, "rest": 0}]
+        },
+        {
+          "name": "gear_main_r",
+          "parent": "root",
+          "head": [2.18746, -0.95, 0.63],
+          "basis": "measured",
+          "dofs": [{"channel": "gear_main_compress", "type": "rotate", "axis": [0.0, 1, 0.0], "unit": "deg", "min": 0, "max": 14, "rest": 0}]
+        },
+        {
+          "name": "wheel_main_l",
+          "parent": "gear_main_l",
+          "head": [1.26746, 1.35331, 0.33],
+          "basis": "published",
+          "dofs": [{"channel": "wheel_main_spin", "type": "spin", "axis": [0.0, 1, 0.0], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "wheel_main_r",
+          "parent": "gear_main_r",
+          "head": [1.26746, -1.35331, 0.33],
+          "basis": "published",
+          "dofs": [{"channel": "wheel_main_spin", "type": "spin", "axis": [0.0, 1, 0.0], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "gear_tail",
+          "parent": "root",
+          "head": [-7.0192, 0.0, 0.85],
+          "basis": "estimate",
+          "dofs": [{"channel": "gear_tail_compress", "type": "rotate", "axis": [0.0, 1, 0.0], "unit": "deg", "min": 0, "max": 18, "rest": 0}]
+        },
+        {
+          "name": "gear_tail_swivel",
+          "parent": "gear_tail",
+          "head": [-7.4892, 0.0, 0.62],
+          "basis": "estimate",
+          "dofs": [{"channel": "gear_tail_swivel", "type": "rotate", "axis": [0.0, 0.0, 1], "unit": "deg", "min": -180, "max": 180, "rest": 0}]
+        },
+        {
+          "name": "wheel_tail",
+          "parent": "gear_tail_swivel",
+          "head": [-7.5692, 0.0, 0.35113],
+          "basis": "published",
+          "dofs": [{"channel": "wheel_tail_spin", "type": "spin", "axis": [0.0, 1, 0.0], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "cabin_door_l",
+          "parent": "root",
+          "head": [0.08128, 1.1811, 1.36779],
+          "basis": "measured",
+          "dofs": [{"channel": "cabin_door", "type": "translate", "axis": [-1, 0.0, 0.0], "unit": "m", "min": 0, "max": 1.6, "rest": 0}]
+        },
+        {
+          "name": "cabin_door_r",
+          "parent": "root",
+          "head": [0.08128, -1.1811, 1.36779],
+          "basis": "measured",
+          "dofs": [{"channel": "cabin_door", "type": "translate", "axis": [-1, 0.0, 0.0], "unit": "m", "min": 0, "max": 1.6, "rest": 0}]
+        }
+      ],
+      "parts": [
+        {"name": "uh60_fuselage", "bone": "root", "render": "static_nanite", "material": "paint_olive", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {"name": "uh60_cockpit_glass", "bone": "root", "render": "glass", "material": "glass_cockpit", "heat": {"off": 0.16, "idle": 0.17, "flight": 0.17, "tau_s": 60}},
+        {"name": "uh60_cabin_glass", "bone": "root", "render": "glass", "material": "glass_cabin", "heat": {"off": 0.16, "idle": 0.17, "flight": 0.17, "tau_s": 60}},
+        {
+          "name": "uh60_interior",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "interior_dark",
+          "heat": {"off": 0.18, "idle": 0.28, "flight": 0.3, "tau_s": 300}
+        },
+        {"name": "uh60_crew", "bone": "root", "render": "static_nanite", "material": "crew", "heat": {"off": 0.45, "idle": 0.45, "flight": 0.45, "tau_s": 1}},
+        {
+          "name": "uh60_transmission_fairing",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.34, "flight": 0.42, "tau_s": 240}
+        },
+        {
+          "name": "uh60_engine_cowl_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.48, "flight": 0.62, "tau_s": 150}
+        },
+        {
+          "name": "uh60_engine_cowl_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.48, "flight": 0.62, "tau_s": 150}
+        },
+        {
+          "name": "uh60_engine_inlet_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.22, "flight": 0.24, "tau_s": 60}
+        },
+        {
+          "name": "uh60_engine_inlet_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.22, "flight": 0.24, "tau_s": 60}
+        },
+        {
+          "name": "uh60_exhaust_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "exhaust_metal",
+          "heat": {"off": 0.18, "idle": 0.8, "flight": 1.0, "tau_s": 25},
+          "emitter": "exhaust"
+        },
+        {
+          "name": "uh60_exhaust_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "exhaust_metal",
+          "heat": {"off": 0.18, "idle": 0.8, "flight": 1.0, "tau_s": 25},
+          "emitter": "exhaust"
+        },
+        {
+          "name": "uh60_apu_exhaust",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "exhaust_metal",
+          "heat": {"off": 0.18, "idle": 0.55, "flight": 0.35, "tau_s": 30}
+        },
+        {"name": "uh60_tail_boom", "bone": "root", "render": "static_nanite", "material": "paint_olive", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {"name": "uh60_tail_pylon", "bone": "root", "render": "static_nanite", "material": "paint_olive", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {
+          "name": "uh60_intermediate_gearbox",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.36, "flight": 0.48, "tau_s": 200}
+        },
+        {
+          "name": "uh60_tail_gearbox",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.4, "flight": 0.52, "tau_s": 200}
+        },
+        {
+          "name": "uh60_tail_rotor_hub",
+          "bone": "tail_rotor_hub",
+          "render": "skeletal",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.38, "tau_s": 180}
+        },
+        {
+          "name": "uh60_stabilator",
+          "bone": "stabilator",
+          "render": "skeletal",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {
+          "name": "uh60_cabin_door_l",
+          "bone": "cabin_door_l",
+          "render": "skeletal",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {
+          "name": "uh60_cabin_door_r",
+          "bone": "cabin_door_r",
+          "render": "skeletal",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {
+          "name": "uh60_cabin_door_glass_l",
+          "bone": "cabin_door_l",
+          "render": "glass",
+          "material": "glass_cabin",
+          "heat": {"off": 0.16, "idle": 0.17, "flight": 0.17, "tau_s": 60}
+        },
+        {
+          "name": "uh60_cabin_door_glass_r",
+          "bone": "cabin_door_r",
+          "render": "glass",
+          "material": "glass_cabin",
+          "heat": {"off": 0.16, "idle": 0.17, "flight": 0.17, "tau_s": 60}
+        },
+        {
+          "name": "uh60_gear_main_l",
+          "bone": "gear_main_l",
+          "render": "skeletal",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {
+          "name": "uh60_gear_main_r",
+          "bone": "gear_main_r",
+          "render": "skeletal",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {
+          "name": "uh60_wheel_main_l",
+          "bone": "wheel_main_l",
+          "render": "skeletal",
+          "material": "rubber",
+          "heat": {"off": 0.18, "idle": 0.22, "flight": 0.2, "tau_s": 300}
+        },
+        {
+          "name": "uh60_wheel_main_r",
+          "bone": "wheel_main_r",
+          "render": "skeletal",
+          "material": "rubber",
+          "heat": {"off": 0.18, "idle": 0.22, "flight": 0.2, "tau_s": 300}
+        },
+        {"name": "uh60_gear_tail", "bone": "gear_tail", "render": "skeletal", "material": "paint_olive", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {
+          "name": "uh60_gear_tail_fork",
+          "bone": "gear_tail_swivel",
+          "render": "skeletal",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {"name": "uh60_wheel_tail", "bone": "wheel_tail", "render": "skeletal", "material": "rubber", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {
+          "name": "uh60_esss_wing_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120},
+          "optional": "esss"
+        },
+        {
+          "name": "uh60_esss_wing_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120},
+          "optional": "esss"
+        },
+        {
+          "name": "uh60_esss_pylon_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120},
+          "optional": "esss"
+        },
+        {
+          "name": "uh60_esss_pylon_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_olive",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120},
+          "optional": "esss"
+        },
+        {
+          "name": "uh60_main_rotor_hub",
+          "bone": "main_rotor_hub",
+          "render": "skeletal",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "uh60_swashplate_fixed",
+          "bone": "swashplate_fixed",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "uh60_swashplate_rotating",
+          "bone": "swashplate_rotating",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "uh60_main_blade_1",
+          "bone": "main_blade_1_pitch",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "uh60_main_blade_2",
+          "bone": "main_blade_2_pitch",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "uh60_main_blade_3",
+          "bone": "main_blade_3_pitch",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "uh60_main_blade_4",
+          "bone": "main_blade_4_pitch",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "uh60_main_pitch_link_1",
+          "bone": "main_pitch_link_1",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "uh60_main_pitch_link_2",
+          "bone": "main_pitch_link_2",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "uh60_main_pitch_link_3",
+          "bone": "main_pitch_link_3",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "uh60_main_pitch_link_4",
+          "bone": "main_pitch_link_4",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "uh60_tail_blade_1",
+          "bone": "tail_blade_1",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "uh60_tail_blade_2",
+          "bone": "tail_blade_2",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "uh60_tail_blade_3",
+          "bone": "tail_blade_3",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "uh60_tail_blade_4",
+          "bone": "tail_blade_4",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "uh60_main_rotor_blur",
+          "bone": "main_rotor_hub",
+          "render": "fx",
+          "material": "rotor_blur",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.22, "tau_s": 60},
+          "show_above_rpm_frac": 0.6
+        },
+        {
+          "name": "uh60_tail_rotor_blur",
+          "bone": "tail_rotor_hub",
+          "render": "fx",
+          "material": "rotor_blur",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.22, "tau_s": 60},
+          "show_above_rpm_frac": 0.6
+        }
+      ],
+      "lights": [
+        {"name": "nav_left", "bone": "root", "pos": [1.76746, 1.25, 0.75], "color": "red", "kind": "nav", "basis": "estimate"},
+        {"name": "nav_right", "bone": "root", "pos": [1.76746, -1.25, 0.75], "color": "green", "kind": "nav", "basis": "estimate"},
+        {"name": "nav_tail", "bone": "root", "pos": [-10.63752, 0.0, 3.52679], "color": "white", "kind": "nav", "basis": "estimate"},
+        {"name": "anticollision_upper", "bone": "root", "pos": [-10.07872, 0.0, 4.00939], "color": "red_white", "kind": "strobe", "basis": "estimate", "src": "psmag"},
+        {"name": "anticollision_lower", "bone": "root", "pos": [-4.54152, 0.0, 0.58039], "color": "red_white", "kind": "strobe", "basis": "estimate", "src": "psmag"},
+        {"name": "formation_1", "bone": "root", "pos": [-1.36652, 0.0, 2.73939], "color": "green", "kind": "formation", "basis": "estimate"},
+        {"name": "formation_2", "bone": "root", "pos": [-5.55752, 0.0, 2.15519], "color": "green", "kind": "formation", "basis": "estimate"},
+        {"name": "formation_3", "bone": "stabilator", "pos": [-9.11352, 1.524, 1.79959], "color": "green", "kind": "formation", "basis": "estimate"},
+        {"name": "formation_4", "bone": "stabilator", "pos": [-9.11352, -1.524, 1.79959], "color": "green", "kind": "formation", "basis": "estimate"}
+      ]
+    },
+    "ah64e": {
+      "display_name": "AH-64E Apache Guardian",
+      "part_prefix": "ah64_",
+      "variant_note": "Airframe geometry, turret limits and light positions are from the AH-64A operator's manual; weight, engines and rotor speed are AH-64D/E values. The AH-64E's larger avionics bays are an estimate.",
+      "dimensions": {
+        "main_rotor_diameter": {"value": 14.6304, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "48.00 ft"},
+        "main_rotor_blades": {"value": 4, "unit": "count", "src": "ah64a_tm", "conf": "published"},
+        "main_rotor_chord": {"value": 0.5334, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "AH-64A; AH-64E composite blade assumed equal"},
+        "main_rotor_twist": {"value": -9.0, "unit": "deg", "src": "vertipedia", "conf": "published"},
+        "main_rotor_tip_sweep": {"value": 20.0, "unit": "deg", "src": "ah64a_tm", "conf": "published"},
+        "main_rotor_shaft_tilt": {
+          "value": 0.0,
+          "unit": "deg",
+          "src": "ah64a_tm",
+          "conf": "measured",
+          "note": "Relative to this ground-aligned frame; Fig 2-3 draws the disc level. The mast angle relative to the fuselage waterline was not found"
+        },
+        "main_rotor_hinge_offset": {"value": 0.28, "unit": "m", "src": "none", "conf": "estimate", "note": "Flap; the lead-lag hinge is further out at 0.876 m, also an estimate"},
+        "main_rotor_hub_height": {
+          "value": 3.6068,
+          "unit": "m",
+          "src": "ah64a_tm",
+          "conf": "measured",
+          "note": "11 ft 10 in read from the figure; label placement is ambiguous against 11 ft 8 in and 12 ft 1 in"
+        },
+        "tail_rotor_diameter": {"value": 2.794, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "9 ft 2 in"},
+        "tail_rotor_blades": {"value": 4, "unit": "count", "src": "ah64a_tm", "conf": "published"},
+        "tail_rotor_chord": {"value": 0.253, "unit": "m", "src": "vertipedia", "conf": "published"},
+        "tail_rotor_cant": {"value": 0.0, "unit": "deg", "src": "ah64a_tm", "conf": "measured"},
+        "tail_rotor_blade_spacing": {"value": [0, 55, 180, 235], "unit": "deg", "src": "vertipedia", "conf": "published", "note": "Scissor pairs at 55/125 deg"},
+        "tail_rotor_tip_height": {"value": 4.2926, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "14 ft 1 in"},
+        "overall_length": {"value": 17.5768, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "Rotors turning; other sources list 58.2 ft"},
+        "fuselage_length": {"value": 14.9606, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "49 ft 1 in"},
+        "fuselage_width": {"value": 1.905, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "6 ft 3 in across the AH-64A avionics bays"},
+        "avionics_bay_width_e": {"value": 2.15, "unit": "m", "src": "none", "conf": "estimate", "note": "AH-64E enlarged bays"},
+        "nacelle_width": {"value": 2.7686, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "9 ft 1 in"},
+        "nose_x": {"value": 4.9835, "unit": "m", "src": "ah64a_tm", "conf": "measured"},
+        "wing_span": {"value": 5.2324, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "17 ft 2 in"},
+        "wheelbase": {"value": 10.5918, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "34 ft 9 in"},
+        "wheel_track": {"value": 2.03, "unit": "m", "src": "vertipedia", "conf": "published"},
+        "main_wheel_radius": {"value": 0.31, "unit": "m", "src": "ah64a_tm", "conf": "measured"},
+        "tail_wheel_radius": {"value": 0.2, "unit": "m", "src": "ah64a_tm", "conf": "estimate"},
+        "stabilator_span": {"value": 3.4036, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "11 ft 2 in"},
+        "height_without_radome": {"value": 4.6482, "unit": "m", "src": "ah64a_tm", "conf": "published", "note": "15 ft 3 in to the air data sensor"},
+        "height_with_radome": {"value": 4.95, "unit": "m", "src": "army_recognition", "conf": "published", "note": "Secondary source"},
+        "radome_diameter": {"value": 1.2, "unit": "m", "src": "none", "conf": "estimate"},
+        "pylon_y": {"value": [2.44, 1.71, -1.71, -2.44], "unit": "m", "src": "ah64a_tm", "conf": "measured", "note": "Pylons 1 to 4, left to right"}
+      },
+      "flight": {
+        "mass_empty": {"value": 5165.0, "unit": "kg", "src": "search_secondary", "conf": "published", "note": "Sources disagree: 5,165 to 5,360 kg"},
+        "mass_max": {"value": 10432.6245, "unit": "kg", "src": "vertipedia", "conf": "published"},
+        "ref_mass_for_inertia": {"value": 6985.3225, "unit": "kg", "src": "ah64_nasa", "conf": "derived", "note": "Typical of the test weights the model was compared against"},
+        "inertia_xx": {"value": 9290.0646, "unit": "kg.m2", "src": "ah64_nasa", "conf": "published"},
+        "inertia_yy": {"value": 51468.2051, "unit": "kg.m2", "src": "ah64_nasa", "conf": "published"},
+        "inertia_zz": {"value": 51873.5947, "unit": "kg.m2", "src": "ah64_nasa", "conf": "published"},
+        "inertia_xz": {"value": 5937.1268, "unit": "kg.m2", "src": "ah64_nasa", "conf": "published"},
+        "cg": {
+          "value": [-0.07, 0.0, 1.95],
+          "unit": "m",
+          "src": "none",
+          "conf": "estimate",
+          "note": "CG station 204.7 in is published but the hub station is not, so x and z are estimates"
+        },
+        "main_rotor_rpm": {"value": 284.0, "unit": "rpm", "src": "flightfax", "conf": "published", "note": "AH-64E at 100% Nr; other sources give 289 to 292"},
+        "tail_rotor_rpm": {"value": 1341.0, "unit": "rpm", "src": "flightfax", "conf": "published"},
+        "engines": {"value": 2, "unit": "count", "src": "vertipedia", "conf": "published"},
+        "engine_power_max": {"value": 1488.0, "unit": "kW", "src": "vertipedia", "conf": "published", "note": "T700-GE-701D, 1,994 shp each"},
+        "transmission_limit": {"value": 2535.3796, "unit": "kW", "src": "none", "conf": "estimate", "note": "Tune in Phase 6"},
+        "collective_range": {"value": 18.0, "unit": "deg", "src": "none", "conf": "estimate"},
+        "fuselage_aero_ref": {"value": [0.1, 0.0, 1.7], "unit": "m", "src": "none", "conf": "estimate"},
+        "fin_aero_center": {"value": [-8.6, 0.0, 2.9], "unit": "m", "src": "none", "conf": "estimate"},
+        "max_level_speed": {"value": 81.0, "unit": "m/s", "src": "none", "conf": "estimate", "note": "About 158 kt; tune in Phase 6"}
+      },
+      "sensors": {
+        "tads": {
+          "bone": "tads_pitch",
+          "boresight": "forward (+X) at rest",
+          "modes": {
+            "day_tv": [{"name": "wide", "fov_deg": 4.0}, {"name": "narrow", "fov_deg": 0.9}, {"name": "zoom", "fov_deg": 0.45}],
+            "flir": [{"name": "wide", "fov_deg": 50.0}, {"name": "medium", "fov_deg": 10.0}, {"name": "narrow", "fov_deg": 3.1}, {"name": "zoom", "fov_deg": 1.6}]
+          },
+          "fov_convention": "diagonal",
+          "src": "ah64a_tm",
+          "conf": "published"
+        }
+      },
+      "weapons": {
+        "m230": {
+          "yaw_bone": "gun_yaw",
+          "pitch_bone": "gun_pitch",
+          "slaved_to": "tads",
+          "rounds": {"value": 1200, "unit": "count", "src": "ah64a_tm", "conf": "published"},
+          "rate_of_fire": {"value": 625, "unit": "rounds/min", "src": "ah64a_tm", "conf": "published", "note": "600 to 650"},
+          "max_range": {"value": 4000, "unit": "m", "src": "ah64a_tm", "conf": "published"},
+          "muzzle_velocity": {"value": 805, "unit": "m/s", "src": "none", "conf": "estimate"},
+          "slew_rate": {"value": 60, "unit": "deg/s", "src": "none", "conf": "estimate", "note": "Matches TADS"}
+        }
+      },
+      "bones": [
+        {"name": "root", "parent": null, "head": [0.0, 0.0, 0.0], "basis": "definition", "dofs": []},
+        {
+          "name": "swashplate_fixed",
+          "parent": "root",
+          "head": [0.0, 0.0, 3.0068],
+          "basis": "estimate",
+          "dofs": [
+            {"channel": "swash_pitch", "type": "rotate", "axis": [0.0, 1, 0.0], "unit": "deg", "min": -15, "max": 15, "rest": 0},
+            {"channel": "swash_roll", "type": "rotate", "axis": [1.0, 0.0, 0.0], "unit": "deg", "min": -10, "max": 10, "rest": 0},
+            {"channel": "swash_heave", "type": "translate", "axis": [0.0, 0.0, 1.0], "unit": "m", "min": -0.06, "max": 0.06, "rest": 0}
+          ]
+        },
+        {
+          "name": "swashplate_rotating",
+          "parent": "swashplate_fixed",
+          "head": [0.0, 0.0, 3.0068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_rotor_spin", "type": "spin", "axis": [0.0, 0.0, 1.0], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "main_rotor_hub",
+          "parent": "root",
+          "head": [0.0, 0.0, 3.6068],
+          "basis": "measured",
+          "dofs": [{"channel": "main_rotor_spin", "type": "spin", "axis": [0.0, 0.0, 1.0], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "main_blade_1_flap",
+          "parent": "main_rotor_hub",
+          "head": [-0.28, 0.0, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_1_flap", "type": "rotate", "axis": [0.0, 1.0, 0.0], "unit": "deg", "min": -6, "max": 25, "rest": 0}],
+          "azimuth_deg": 0
+        },
+        {
+          "name": "main_blade_1_lag",
+          "parent": "main_blade_1_flap",
+          "head": [-0.876, 0.0, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_1_lag", "type": "rotate", "axis": [0.0, 0.0, -1.0], "unit": "deg", "min": -10, "max": 10, "rest": 0}],
+          "azimuth_deg": 0
+        },
+        {
+          "name": "main_blade_1_pitch",
+          "parent": "main_blade_1_lag",
+          "head": [-0.876, 0.0, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_1_pitch", "type": "rotate", "axis": [-1.0, 0.0, 0.0], "unit": "deg", "min": -10, "max": 30, "rest": 0}],
+          "azimuth_deg": 0
+        },
+        {
+          "name": "main_pitch_link_1",
+          "parent": "swashplate_rotating",
+          "head": [-0.3, -0.2, 3.0068],
+          "basis": "estimate",
+          "dofs": [],
+          "aim_at": "main_blade_1_pitch",
+          "azimuth_deg": 0
+        },
+        {
+          "name": "main_blade_2_flap",
+          "parent": "main_rotor_hub",
+          "head": [0.0, -0.28, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_2_flap", "type": "rotate", "axis": [-1.0, 0.0, 0.0], "unit": "deg", "min": -6, "max": 25, "rest": 0}],
+          "azimuth_deg": 90
+        },
+        {
+          "name": "main_blade_2_lag",
+          "parent": "main_blade_2_flap",
+          "head": [0.0, -0.876, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_2_lag", "type": "rotate", "axis": [0.0, 0.0, -1.0], "unit": "deg", "min": -10, "max": 10, "rest": 0}],
+          "azimuth_deg": 90
+        },
+        {
+          "name": "main_blade_2_pitch",
+          "parent": "main_blade_2_lag",
+          "head": [0.0, -0.876, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_2_pitch", "type": "rotate", "axis": [0.0, -1.0, 0.0], "unit": "deg", "min": -10, "max": 30, "rest": 0}],
+          "azimuth_deg": 90
+        },
+        {
+          "name": "main_pitch_link_2",
+          "parent": "swashplate_rotating",
+          "head": [0.2, -0.3, 3.0068],
+          "basis": "estimate",
+          "dofs": [],
+          "aim_at": "main_blade_2_pitch",
+          "azimuth_deg": 90
+        },
+        {
+          "name": "main_blade_3_flap",
+          "parent": "main_rotor_hub",
+          "head": [0.28, 0.0, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_3_flap", "type": "rotate", "axis": [0.0, -1.0, 0.0], "unit": "deg", "min": -6, "max": 25, "rest": 0}],
+          "azimuth_deg": 180
+        },
+        {
+          "name": "main_blade_3_lag",
+          "parent": "main_blade_3_flap",
+          "head": [0.876, 0.0, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_3_lag", "type": "rotate", "axis": [0.0, 0.0, -1.0], "unit": "deg", "min": -10, "max": 10, "rest": 0}],
+          "azimuth_deg": 180
+        },
+        {
+          "name": "main_blade_3_pitch",
+          "parent": "main_blade_3_lag",
+          "head": [0.876, 0.0, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_3_pitch", "type": "rotate", "axis": [1.0, 0.0, 0.0], "unit": "deg", "min": -10, "max": 30, "rest": 0}],
+          "azimuth_deg": 180
+        },
+        {
+          "name": "main_pitch_link_3",
+          "parent": "swashplate_rotating",
+          "head": [0.3, 0.2, 3.0068],
+          "basis": "estimate",
+          "dofs": [],
+          "aim_at": "main_blade_3_pitch",
+          "azimuth_deg": 180
+        },
+        {
+          "name": "main_blade_4_flap",
+          "parent": "main_rotor_hub",
+          "head": [0.0, 0.28, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_4_flap", "type": "rotate", "axis": [1.0, 0.0, 0.0], "unit": "deg", "min": -6, "max": 25, "rest": 0}],
+          "azimuth_deg": 270
+        },
+        {
+          "name": "main_blade_4_lag",
+          "parent": "main_blade_4_flap",
+          "head": [0.0, 0.876, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_4_lag", "type": "rotate", "axis": [0.0, 0.0, -1.0], "unit": "deg", "min": -10, "max": 10, "rest": 0}],
+          "azimuth_deg": 270
+        },
+        {
+          "name": "main_blade_4_pitch",
+          "parent": "main_blade_4_lag",
+          "head": [0.0, 0.876, 3.6068],
+          "basis": "estimate",
+          "dofs": [{"channel": "main_blade_4_pitch", "type": "rotate", "axis": [0.0, 1.0, 0.0], "unit": "deg", "min": -10, "max": 30, "rest": 0}],
+          "azimuth_deg": 270
+        },
+        {
+          "name": "main_pitch_link_4",
+          "parent": "swashplate_rotating",
+          "head": [-0.2, 0.3, 3.0068],
+          "basis": "estimate",
+          "dofs": [],
+          "aim_at": "main_blade_4_pitch",
+          "azimuth_deg": 270
+        },
+        {
+          "name": "tail_rotor_hub",
+          "parent": "root",
+          "head": [-8.8646, 0.62, 2.8956],
+          "basis": "derived",
+          "dofs": [{"channel": "tail_rotor_spin", "type": "spin", "axis": [0.0, -1, 0.0], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "tail_teeter_a",
+          "parent": "tail_rotor_hub",
+          "head": [-8.8646, 0.62, 2.8956],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_teeter_a", "type": "rotate", "axis": [1.0, 0.0, 0.0], "unit": "deg", "min": -8, "max": 8, "rest": 0}]
+        },
+        {
+          "name": "tail_teeter_b",
+          "parent": "tail_rotor_hub",
+          "head": [-8.8646, 0.71, 2.8956],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_teeter_b", "type": "rotate", "axis": [0.57358, 0.0, 0.81915], "unit": "deg", "min": -8, "max": 8, "rest": 0}]
+        },
+        {
+          "name": "tail_blade_1",
+          "parent": "tail_teeter_a",
+          "head": [-8.8646, 0.62, 3.0456],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_blade_1_pitch", "type": "rotate", "axis": [0.0, 0.0, 1.0], "unit": "deg", "min": -15, "max": 30, "rest": 0}],
+          "azimuth_deg": 0
+        },
+        {
+          "name": "tail_blade_2",
+          "parent": "tail_teeter_a",
+          "head": [-8.8646, 0.62, 2.7456],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_blade_2_pitch", "type": "rotate", "axis": [0.0, 0.0, -1.0], "unit": "deg", "min": -15, "max": 30, "rest": 0}],
+          "azimuth_deg": 180
+        },
+        {
+          "name": "tail_blade_3",
+          "parent": "tail_teeter_b",
+          "head": [-8.98747, 0.71, 2.98164],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_blade_3_pitch", "type": "rotate", "axis": [-0.81915, 0.0, 0.57358], "unit": "deg", "min": -15, "max": 30, "rest": 0}],
+          "azimuth_deg": 55
+        },
+        {
+          "name": "tail_blade_4",
+          "parent": "tail_teeter_b",
+          "head": [-8.74173, 0.71, 2.80956],
+          "basis": "estimate",
+          "dofs": [{"channel": "tail_blade_4_pitch", "type": "rotate", "axis": [0.81915, 0.0, -0.57358], "unit": "deg", "min": -15, "max": 30, "rest": 0}],
+          "azimuth_deg": 235
+        },
+        {
+          "name": "stabilator",
+          "parent": "root",
+          "head": [-8.95, 0.0, 1.19],
+          "basis": "measured",
+          "dofs": [{"channel": "stabilator", "type": "rotate", "axis": [0.0, -1, 0.0], "unit": "deg", "min": -10, "max": 35, "rest": 0}]
+        },
+        {
+          "name": "gear_main_l",
+          "parent": "root",
+          "head": [1.83, 0.62, 0.8],
+          "basis": "measured",
+          "dofs": [{"channel": "gear_main_compress", "type": "rotate", "axis": [0.0, 1, 0.0], "unit": "deg", "min": 0, "max": 18, "rest": 0}]
+        },
+        {
+          "name": "gear_main_r",
+          "parent": "root",
+          "head": [1.83, -0.62, 0.8],
+          "basis": "measured",
+          "dofs": [{"channel": "gear_main_compress", "type": "rotate", "axis": [0.0, 1, 0.0], "unit": "deg", "min": 0, "max": 18, "rest": 0}]
+        },
+        {
+          "name": "wheel_main_l",
+          "parent": "gear_main_l",
+          "head": [1.18872, 1.015, 0.31],
+          "basis": "published",
+          "dofs": [{"channel": "wheel_main_spin", "type": "spin", "axis": [0.0, 1, 0.0], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "wheel_main_r",
+          "parent": "gear_main_r",
+          "head": [1.18872, -1.015, 0.31],
+          "basis": "published",
+          "dofs": [{"channel": "wheel_main_spin", "type": "spin", "axis": [0.0, 1, 0.0], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "gear_tail",
+          "parent": "root",
+          "head": [-8.80308, 0.0, 0.8],
+          "basis": "estimate",
+          "dofs": [{"channel": "gear_tail_compress", "type": "rotate", "axis": [0.0, 1, 0.0], "unit": "deg", "min": 0, "max": 18, "rest": 0}]
+        },
+        {
+          "name": "gear_tail_swivel",
+          "parent": "gear_tail",
+          "head": [-9.33308, 0.0, 0.48],
+          "basis": "estimate",
+          "dofs": [{"channel": "gear_tail_swivel", "type": "rotate", "axis": [0.0, 0.0, 1], "unit": "deg", "min": -180, "max": 180, "rest": 0}]
+        },
+        {
+          "name": "wheel_tail",
+          "parent": "gear_tail_swivel",
+          "head": [-9.40308, 0.0, 0.2],
+          "basis": "published",
+          "dofs": [{"channel": "wheel_tail_spin", "type": "spin", "axis": [0.0, 1, 0.0], "unit": "rev", "min": null, "max": null, "rest": 0}]
+        },
+        {
+          "name": "gun_yaw",
+          "parent": "root",
+          "head": [2.35, 0.0, 0.98],
+          "basis": "measured",
+          "dofs": [{"channel": "gun_yaw", "type": "rotate", "axis": [0.0, 0.0, 1], "unit": "deg", "min": -86, "max": 86, "rest": 0, "max_rate_deg_s": 60}]
+        },
+        {
+          "name": "gun_pitch",
+          "parent": "gun_yaw",
+          "head": [2.35, 0.0, 0.8],
+          "basis": "measured",
+          "dofs": [{"channel": "gun_pitch", "type": "rotate", "axis": [0.0, -1, 0.0], "unit": "deg", "min": -60, "max": 11, "rest": 11, "max_rate_deg_s": 60}]
+        },
+        {
+          "name": "tads_yaw",
+          "parent": "root",
+          "head": [4.62, 0.0, 1.6],
+          "basis": "measured",
+          "dofs": [{"channel": "tads_yaw", "type": "rotate", "axis": [0.0, 0.0, 1], "unit": "deg", "min": -120, "max": 120, "rest": 0, "max_rate_deg_s": 60}]
+        },
+        {
+          "name": "tads_pitch",
+          "parent": "tads_yaw",
+          "head": [4.67, 0.0, 1.6],
+          "basis": "measured",
+          "dofs": [{"channel": "tads_pitch", "type": "rotate", "axis": [0.0, -1, 0.0], "unit": "deg", "min": -60, "max": 30, "rest": 0, "max_rate_deg_s": 60}]
+        },
+        {
+          "name": "pnvs_yaw",
+          "parent": "root",
+          "head": [4.55, 0.0, 1.93],
+          "basis": "measured",
+          "dofs": [{"channel": "pnvs_yaw", "type": "rotate", "axis": [0.0, 0.0, 1], "unit": "deg", "min": -90, "max": 90, "rest": 0, "max_rate_deg_s": 120}]
+        },
+        {
+          "name": "pnvs_pitch",
+          "parent": "pnvs_yaw",
+          "head": [4.6, 0.0, 2.02],
+          "basis": "measured",
+          "dofs": [{"channel": "pnvs_pitch", "type": "rotate", "axis": [0.0, -1, 0.0], "unit": "deg", "min": -45, "max": 20, "rest": 0, "max_rate_deg_s": 120}]
+        }
+      ],
+      "parts": [
+        {"name": "ah64_fuselage", "bone": "root", "render": "static_nanite", "material": "paint_green", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {"name": "ah64_canopy_glass", "bone": "root", "render": "glass", "material": "glass_cockpit", "heat": {"off": 0.16, "idle": 0.17, "flight": 0.17, "tau_s": 60}},
+        {
+          "name": "ah64_interior",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "interior_dark",
+          "heat": {"off": 0.18, "idle": 0.28, "flight": 0.3, "tau_s": 300}
+        },
+        {"name": "ah64_crew", "bone": "root", "render": "static_nanite", "material": "crew", "heat": {"off": 0.45, "idle": 0.45, "flight": 0.45, "tau_s": 1}},
+        {
+          "name": "ah64_avionics_bay_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.28, "flight": 0.3, "tau_s": 240}
+        },
+        {
+          "name": "ah64_avionics_bay_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.28, "flight": 0.3, "tau_s": 240}
+        },
+        {
+          "name": "ah64_transmission_fairing",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.34, "flight": 0.42, "tau_s": 240}
+        },
+        {
+          "name": "ah64_engine_cowl_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.48, "flight": 0.62, "tau_s": 150}
+        },
+        {
+          "name": "ah64_engine_cowl_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.48, "flight": 0.62, "tau_s": 150}
+        },
+        {
+          "name": "ah64_engine_inlet_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.22, "flight": 0.24, "tau_s": 60}
+        },
+        {
+          "name": "ah64_engine_inlet_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.22, "flight": 0.24, "tau_s": 60}
+        },
+        {
+          "name": "ah64_exhaust_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "exhaust_metal",
+          "heat": {"off": 0.18, "idle": 0.8, "flight": 1.0, "tau_s": 25},
+          "emitter": "exhaust"
+        },
+        {
+          "name": "ah64_exhaust_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "exhaust_metal",
+          "heat": {"off": 0.18, "idle": 0.8, "flight": 1.0, "tau_s": 25},
+          "emitter": "exhaust"
+        },
+        {"name": "ah64_tail_boom", "bone": "root", "render": "static_nanite", "material": "paint_green", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {"name": "ah64_fin", "bone": "root", "render": "static_nanite", "material": "paint_green", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {
+          "name": "ah64_intermediate_gearbox",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.36, "flight": 0.48, "tau_s": 200}
+        },
+        {
+          "name": "ah64_tail_gearbox",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.4, "flight": 0.52, "tau_s": 200}
+        },
+        {
+          "name": "ah64_tail_rotor_hub",
+          "bone": "tail_rotor_hub",
+          "render": "skeletal",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.38, "tau_s": 180}
+        },
+        {
+          "name": "ah64_tail_teeter_a",
+          "bone": "tail_teeter_a",
+          "render": "skeletal",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.28, "flight": 0.34, "tau_s": 180}
+        },
+        {
+          "name": "ah64_tail_teeter_b",
+          "bone": "tail_teeter_b",
+          "render": "skeletal",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.28, "flight": 0.34, "tau_s": 180}
+        },
+        {
+          "name": "ah64_stabilator",
+          "bone": "stabilator",
+          "render": "skeletal",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {
+          "name": "ah64_stub_wing_l",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {
+          "name": "ah64_stub_wing_r",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {"name": "ah64_pylon_1", "bone": "root", "render": "static_nanite", "material": "paint_green", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {"name": "ah64_pylon_2", "bone": "root", "render": "static_nanite", "material": "paint_green", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {"name": "ah64_pylon_3", "bone": "root", "render": "static_nanite", "material": "paint_green", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {"name": "ah64_pylon_4", "bone": "root", "render": "static_nanite", "material": "paint_green", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {
+          "name": "ah64_hellfire_launcher_2",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120},
+          "optional": "stores"
+        },
+        {
+          "name": "ah64_hellfire_launcher_3",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120},
+          "optional": "stores"
+        },
+        {
+          "name": "ah64_rocket_pod_1",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120},
+          "optional": "stores"
+        },
+        {
+          "name": "ah64_rocket_pod_4",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120},
+          "optional": "stores"
+        },
+        {
+          "name": "ah64_gear_main_l",
+          "bone": "gear_main_l",
+          "render": "skeletal",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {
+          "name": "ah64_gear_main_r",
+          "bone": "gear_main_r",
+          "render": "skeletal",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {
+          "name": "ah64_wheel_main_l",
+          "bone": "wheel_main_l",
+          "render": "skeletal",
+          "material": "rubber",
+          "heat": {"off": 0.18, "idle": 0.22, "flight": 0.2, "tau_s": 300}
+        },
+        {
+          "name": "ah64_wheel_main_r",
+          "bone": "wheel_main_r",
+          "render": "skeletal",
+          "material": "rubber",
+          "heat": {"off": 0.18, "idle": 0.22, "flight": 0.2, "tau_s": 300}
+        },
+        {"name": "ah64_gear_tail", "bone": "gear_tail", "render": "skeletal", "material": "paint_green", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {
+          "name": "ah64_gear_tail_fork",
+          "bone": "gear_tail_swivel",
+          "render": "skeletal",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}
+        },
+        {"name": "ah64_wheel_tail", "bone": "wheel_tail", "render": "skeletal", "material": "rubber", "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120}},
+        {"name": "ah64_gun_turret", "bone": "gun_yaw", "render": "skeletal", "material": "metal_dark", "heat": {"off": 0.18, "idle": 0.24, "flight": 0.26, "tau_s": 120}},
+        {
+          "name": "ah64_gun_m230",
+          "bone": "gun_pitch",
+          "render": "skeletal",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.22, "tau_s": 90},
+          "heat_firing": 0.9,
+          "emitter": "muzzle"
+        },
+        {
+          "name": "ah64_tads_turret",
+          "bone": "tads_yaw",
+          "render": "skeletal",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.32, "flight": 0.34, "tau_s": 200}
+        },
+        {
+          "name": "ah64_tads_sensor",
+          "bone": "tads_pitch",
+          "render": "skeletal",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.34, "flight": 0.36, "tau_s": 200}
+        },
+        {"name": "ah64_tads_glass", "bone": "tads_pitch", "render": "glass", "material": "glass_sensor", "heat": {"off": 0.18, "idle": 0.3, "flight": 0.32, "tau_s": 200}},
+        {
+          "name": "ah64_pnvs_turret",
+          "bone": "pnvs_yaw",
+          "render": "skeletal",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.32, "flight": 0.34, "tau_s": 200}
+        },
+        {
+          "name": "ah64_pnvs_sensor",
+          "bone": "pnvs_pitch",
+          "render": "skeletal",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.34, "flight": 0.36, "tau_s": 200}
+        },
+        {"name": "ah64_pnvs_glass", "bone": "pnvs_pitch", "render": "glass", "material": "glass_sensor", "heat": {"off": 0.18, "idle": 0.3, "flight": 0.32, "tau_s": 200}},
+        {
+          "name": "ah64_mast_static",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.28, "flight": 0.36, "tau_s": 240}
+        },
+        {
+          "name": "ah64_longbow_radome",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "paint_green",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.32, "tau_s": 240},
+          "optional": "longbow"
+        },
+        {
+          "name": "ah64_air_data_sensor",
+          "bone": "root",
+          "render": "static_nanite",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.2, "tau_s": 120},
+          "optional": "no_longbow"
+        },
+        {
+          "name": "ah64_main_rotor_hub",
+          "bone": "main_rotor_hub",
+          "render": "skeletal",
+          "material": "metal_dark",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "ah64_swashplate_fixed",
+          "bone": "swashplate_fixed",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "ah64_swashplate_rotating",
+          "bone": "swashplate_rotating",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "ah64_main_blade_1",
+          "bone": "main_blade_1_pitch",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "ah64_main_blade_2",
+          "bone": "main_blade_2_pitch",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "ah64_main_blade_3",
+          "bone": "main_blade_3_pitch",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "ah64_main_blade_4",
+          "bone": "main_blade_4_pitch",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "ah64_main_pitch_link_1",
+          "bone": "main_pitch_link_1",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "ah64_main_pitch_link_2",
+          "bone": "main_pitch_link_2",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "ah64_main_pitch_link_3",
+          "bone": "main_pitch_link_3",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "ah64_main_pitch_link_4",
+          "bone": "main_pitch_link_4",
+          "render": "skeletal",
+          "material": "metal_bare",
+          "heat": {"off": 0.18, "idle": 0.3, "flight": 0.42, "tau_s": 180}
+        },
+        {
+          "name": "ah64_tail_blade_1",
+          "bone": "tail_blade_1",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "ah64_tail_blade_2",
+          "bone": "tail_blade_2",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "ah64_tail_blade_3",
+          "bone": "tail_blade_3",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "ah64_tail_blade_4",
+          "bone": "tail_blade_4",
+          "render": "skeletal",
+          "material": "rotor_blade",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.23, "tau_s": 60},
+          "hide_above_rpm_frac": 0.7
+        },
+        {
+          "name": "ah64_main_rotor_blur",
+          "bone": "main_rotor_hub",
+          "render": "fx",
+          "material": "rotor_blur",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.22, "tau_s": 60},
+          "show_above_rpm_frac": 0.6
+        },
+        {
+          "name": "ah64_tail_rotor_blur",
+          "bone": "tail_rotor_hub",
+          "render": "fx",
+          "material": "rotor_blur",
+          "heat": {"off": 0.18, "idle": 0.2, "flight": 0.22, "tau_s": 60},
+          "show_above_rpm_frac": 0.6
+        }
+      ],
+      "lights": [
+        {"name": "nav_left", "bone": "root", "pos": [-0.1, 2.6162, 1.64], "color": "red", "kind": "nav", "basis": "measured", "src": "ah64a_tm"},
+        {"name": "nav_right", "bone": "root", "pos": [-0.1, -2.6162, 1.64], "color": "green", "kind": "nav", "basis": "measured", "src": "ah64a_tm"},
+        {"name": "nav_tail", "bone": "root", "pos": [-9.1, 0.0, 4.0], "color": "white", "kind": "nav", "basis": "estimate", "src": "ah64a_tm"},
+        {"name": "anticollision_left", "bone": "root", "pos": [-0.25, 2.6162, 1.66], "color": "red_white", "kind": "strobe", "basis": "measured", "src": "ah64a_tm"},
+        {"name": "anticollision_right", "bone": "root", "pos": [-0.25, -2.6162, 1.66], "color": "red_white", "kind": "strobe", "basis": "measured", "src": "ah64a_tm"},
+        {"name": "formation_1", "bone": "root", "pos": [-0.1, 2.1, 1.74], "color": "green", "kind": "formation", "basis": "estimate", "src": "ah64a_tm"},
+        {"name": "formation_2", "bone": "root", "pos": [-0.1, -2.1, 1.74], "color": "green", "kind": "formation", "basis": "estimate", "src": "ah64a_tm"},
+        {"name": "formation_3", "bone": "root", "pos": [-4.6, 0.0, 2.35], "color": "green", "kind": "formation", "basis": "estimate", "src": "ah64a_tm"},
+        {"name": "formation_4", "bone": "root", "pos": [-8.95, 0.0, 4.05], "color": "green", "kind": "formation", "basis": "estimate", "src": "ah64a_tm"},
+        {"name": "searchlight", "bone": "root", "pos": [2.95, 0.0, 0.95], "color": "white", "kind": "searchlight", "basis": "estimate", "src": "ah64a_tm"}
+      ]
+    }
+  }
+}

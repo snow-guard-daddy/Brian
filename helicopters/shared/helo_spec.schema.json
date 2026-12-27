@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Helicopter shared spec",
+  "type": "object",
+  "required": ["spec_version", "conventions", "thermal", "textures", "sources", "aircraft"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "spec_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "conventions": {"type": "object"},
+    "thermal": {
+      "type": "object",
+      "required": ["ambient_background", "stencil_encoding", "states"],
+      "properties": {"ambient_background": {"$ref": "#/$defs/unit"}, "states": {"const": ["off", "idle", "flight"]}}
+    },
+    "textures": {"type": "object", "required": ["resolution", "texel_density_px_per_m", "channels"]},
+    "sources": {
+      "type": "object",
+      "additionalProperties": {"type": "object", "required": ["title", "url"], "additionalProperties": false,
+        "properties": {"title": {"type": "string"}, "url": {"type": ["string", "null"]}}}
+    },
+    "aircraft": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/aircraft"}}
+  },
+  "$defs": {
+    "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 48},
+    "conf": {"enum": ["published", "derived", "measured", "estimate", "definition"]},
+    "quantity": {
+      "type": "object", "required": ["value", "unit", "src", "conf"], "additionalProperties": false,
+      "properties": {
+        "value": {"type": ["number", "array"], "items": {"type": "number"}},
+        "unit": {"type": "string"}, "src": {"type": "string"}, "conf": {"$ref": "#/$defs/conf"}, "note": {"type": "string"}
+      }
+    },
+    "quantities": {"type": "object", "additionalProperties": {"$ref": "#/$defs/quantity"}},
+    "dof": {
+      "type": "object", "required": ["channel", "type", "axis", "unit", "min", "max", "rest"], "additionalProperties": false,
+      "properties": {
+        "channel": {"$ref": "#/$defs/name"}, "type": {"enum": ["rotate", "translate", "spin"]}, "axis": {"$ref": "#/$defs/vec3"},
+        "unit": {"enum": ["deg", "m", "rev"]}, "min": {"type": ["number", "null"]}, "max": {"type": ["number", "null"]},
+        "rest": {"type": "number"}, "max_rate_deg_s": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "bone": {
+      "type": "object", "required": ["name", "parent", "head", "basis", "dofs"], "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"}, "parent": {"type": ["string", "null"]}, "head": {"$ref": "#/$defs/vec3"},
+        "basis": {"$ref": "#/$defs/conf"}, "dofs": {"type": "array", "items": {"$ref": "#/$defs/dof"}},
+        "azimuth_deg": {"type": "number"}, "aim_at": {"$ref": "#/$defs/name"}
+      }
+    },
+    "part": {
+      "type": "object", "required": ["name", "bone", "render", "material", "heat"], "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"}, "bone": {"$ref": "#/$defs/name"},
+        "render": {"enum": ["static_nanite", "skeletal", "glass", "fx"]}, "material": {"$ref": "#/$defs/name"},
+        "heat": {"type": "object", "required": ["off", "idle", "flight", "tau_s"], "additionalProperties": false,
+          "properties": {"off": {"$ref": "#/$defs/unit"}, "idle": {"$ref": "#/$defs/unit"}, "flight": {"$ref": "#/$defs/unit"}, "tau_s": {"type": "number", "exclusiveMinimum": 0}}},
+        "heat_firing": {"$ref": "#/$defs/unit"}, "emitter": {"enum": ["exhaust", "muzzle"]},
+        "optional": {"type": "string"}, "show_above_rpm_frac": {"$ref": "#/$defs/unit"}, "hide_above_rpm_frac": {"$ref": "#/$defs/unit"}
+      }
+    },
+    "light": {
+      "type": "object", "required": ["name", "bone", "pos", "color", "kind", "basis"], "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"}, "bone": {"$ref": "#/$defs/name"}, "pos": {"$ref": "#/$defs/vec3"},
+        "color": {"enum": ["red", "green", "white", "red_white"]}, "kind": {"enum": ["nav", "strobe", "formation", "searchlight"]},
+        "basis": {"$ref": "#/$defs/conf"}, "src": {"type": "string"}
+      }
+    },
+    "aircraft": {
+      "type": "object", "required": ["display_name", "part_prefix", "variant_note", "dimensions", "flight", "bones", "parts", "lights"],
+      "additionalProperties": false,
+      "properties": {
+        "display_name": {"type": "string"}, "part_prefix": {"type": "string"}, "variant_note": {"type": "string"},
+        "dimensions": {"$ref": "#/$defs/quantities"}, "flight": {"$ref": "#/$defs/quantities"},
+        "sensors": {"type": "object"}, "weapons": {"type": "object"},
+        "bones": {"type": "array", "items": {"$ref": "#/$defs/bone"}, "minItems": 1},
+        "parts": {"type": "array", "items": {"$ref": "#/$defs/part"}, "minItems": 1},
+        "lights": {"type": "array", "items": {"$ref": "#/$defs/light"}}
+      }
+    }
+  }
+}
