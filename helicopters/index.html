@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Helicopter review viewer</title>
+<meta name="claude:search" content="3D review viewer for two helicopters, the UH-60M Black Hawk and AH-64E Apache. Orbit the textured models outdoors, spin and tilt the rotors, move the landing gear, doors, gun and sensors, inspect each texture layer and the wireframe, and preview white-hot and black-hot thermal. A large 3D scene with a tabbed control panel. Also called a model viewer or turntable.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efeee8,#1b1d18);--ink:light-dark(#191b15,#eceee2);--soft:light-dark(#5a5d50,#a9ad9a);--line:light-dark(#cfcec3,#383b31);--well:light-dark(#dfded4,#2a2d25);--on:#c6ce3c;--onink:#16180f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 348px;background:var(--bg);color:var(--ink);font:15px/1.45 B612,Verdana,sans-serif;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:#8d99a6}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-3px}
+h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+button,select{font:inherit;color:inherit;min-height:44px;border:0;border-radius:3px;background:var(--well);padding:0 13px;cursor:pointer}
+select{width:100%;font-size:16px}
+button:hover{filter:brightness(1.07)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--on);color:var(--onink)}
+:focus-visible{outline:3px solid #7d8a00;outline-offset:2px}
+.seg{display:flex;gap:2px}.seg button{flex:1}
+#pick{position:absolute;left:16px;top:16px;box-shadow:0 2px 10px #0004;border-radius:3px}
+#pick button{flex:none;padding:0 18px;white-space:nowrap;font-weight:700;background:var(--bg)}#pick [aria-pressed=true]{background:var(--on)}
+#views{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+#views button{flex:none;background:var(--bg)}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:var(--bg);padding:24px}
+#load[hidden]{display:none}
+#load b{font-size:22px}#bar{width:min(320px,70vw);height:8px;background:var(--well);margin:auto}#bar i{display:block;height:100%;width:0;background:var(--on)}
+#panel{display:grid;grid-template-rows:auto minmax(0,1fr);border-left:1px solid var(--line)}
+#tabs{display:flex;gap:2px;padding:16px 16px 0}#tabs button{flex:1;padding:0 4px}
+.tab{overflow-y:auto;padding:18px 16px 28px}.tab[hidden]{display:none}
+h2{font-size:15px;margin:22px 0 8px}h2:first-child{margin-top:0}
+p{margin:8px 0;color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.row output{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px}
+input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--on);cursor:pointer}
+.check{display:flex;gap:11px;align-items:center;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--on);margin:0;flex:none}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:12px 0;font-size:14px}dt{color:var(--soft)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.scale{height:14px;background:linear-gradient(90deg,#000,#fff);margin-top:8px}.black .scale{background:linear-gradient(90deg,#fff,#000)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+@media(max-width:860px){body{grid-template:minmax(0,54fr) minmax(0,46fr)/minmax(0,1fr)}#panel{border-left:0;border-top:1px solid var(--line)}#tabs{padding-top:8px}.tab{padding-top:14px}#pick,#views{left:8px}#pick{top:8px}#views{right:8px;bottom:8px}#pick button{padding:0 14px}}
+@media(min-width:560px) and (max-width:860px){.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+</style></head><body>
+<main id="stage"><h1>Helicopter review viewer</h1>
+<canvas id="view" tabindex="0" aria-label="3D view. Drag to orbit, scroll or pinch to zoom, right-drag to pan, click a part to identify it."></canvas>
+<div id="pick" class="seg" role="group" aria-label="Helicopter"></div>
+<div id="views" role="group" aria-label="Camera"></div>
+<div id="load"><b id="loadname">Loading the helicopter</b><div id="bar"><i></i></div><span id="loadnote">Starting</span></div>
+</main>
+<aside id="panel" aria-label="Controls">
+<div id="tabs" role="tablist"></div>
+<section class="tab" id="tab-move" role="tabpanel">
+<div class="grid" id="poses"></div>
+<label class="check"><input type="checkbox" id="solid">Keep rotor blades solid at speed</label>
+<div id="motion"></div>
+</section>
+<section class="tab" id="tab-surface" role="tabpanel" hidden>
+<h2>Show</h2><div class="grid" id="channels"></div>
+<label class="check"><input type="checkbox" id="wire">Wireframe</label>
+<h2>Lighting</h2><div class="sliders" id="lighting"></div>
+<label class="check"><input type="checkbox" id="lamps" checked>Aircraft lights</label>
+</section>
+<section class="tab" id="tab-thermal" role="tabpanel" hidden>
+<div class="seg" id="thermal"></div>
+<div id="heatscale"><div class="scale"></div><div class="ends"><span>Cold</span><span>Hot</span></div></div>
+<h2>Engines have been</h2><div class="seg" id="engine"></div>
+<p>Parts heat and cool at their own speed. Exhausts react in seconds, gearboxes take minutes.</p>
+<label class="check"><input type="checkbox" id="fast" checked>Speed up heating and cooling 20 times</label>
+<button id="settle">Jump to final temperature</button>
+<h2>Hottest parts now</h2><dl id="hot"></dl>
+</section>
+<section class="tab" id="tab-parts" role="tabpanel" hidden>
+<div id="fit"></div>
+<h2>Part</h2><select id="part" aria-label="Part"></select>
+<p>Or click a part on the helicopter.</p>
+<dl id="about"></dl>
+<h2>Whole model</h2><dl id="stats"></dl>
+</section>
+</aside>
+<script type="importmap">{"imports":{"three":"./viewer/lib/three.module.js"}}</script>
+<script type="module" src="./viewer/app.js"></script>
+</body></html>

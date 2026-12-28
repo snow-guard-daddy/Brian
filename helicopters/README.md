@@ -15,8 +15,8 @@ Two flyable third-person helicopters for Unreal Engine 5.8. They are modelled in
 0. Shared spec (done)
 1. UH-60M in Blender (done)
 2. AH-64E in Blender (done)
-3. **Textures and export (GLB, FBX)** (this phase, awaiting review)
-4. Three.js viewer and look approval
+3. Textures and export (done)
+4. **Three.js viewer and look approval** (this phase, awaiting your approval of the look)
 5. Unreal import and animation
 6. Flight model
 7. Apache gunner terminal
@@ -53,6 +53,24 @@ python plot_spec.py            # needs matplotlib; redraws docs/phase0_*.png
 | `check_export.py` | Compares textures and exported files with the spec |
 | `render.py` | Review images; works on the plain and the `_textured` .blend |
 
-`common/rig.py` has `solve_links`, which works out blade pitch from swashplate position so the pitch links stay attached. The viewer and Unreal will use the same method.
+`common/rig.py` has `solve_links`, which works out blade pitch from swashplate position so the pitch links stay attached. The viewer uses the same method, and Unreal will too.
 
 `blender/assets/preview_sky.hdr` is "Kloofendal 48d Partly Cloudy (Pure Sky)" from Poly Haven, CC0. It only lights the review images.
+
+## Viewer
+`index.html` is the review page. It reads the spec, the `.glb` files and the sky straight from this folder, so it always shows the current export.
+
+```
+cd helicopters
+python -m http.server 8000        # then open http://localhost:8000
+```
+
+| File | Job |
+|---|---|
+| `index.html` | Layout and styling |
+| `viewer/aircraft.js` | Loads a `.glb` and poses it from the spec: channels, pitch links, standing on the wheels, warming up |
+| `viewer/surface.js` | Finished paint, single texture channels, wireframe, thermal, rotor blur, glass, lights |
+| `viewer/app.js` | Controls, camera, daylight, frame loop |
+| `viewer/check.js` | Headless browser checks |
+| `viewer/pose_reference.py` | Poses the rig in Blender and records where each bone lands, for `check.js` to compare |
+| `viewer/lib/` | Three.js 0.187.0, MIT licence |
