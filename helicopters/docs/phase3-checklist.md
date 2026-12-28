@@ -14,7 +14,7 @@ Each aircraft has seven texture sets: hull, tail, upper, stores, mechanical, rot
 - [ ] `docs/uh60m_textured_hero.jpg` and `docs/ah64e_textured_hero.jpg`: the paint is the right green, not too clean and not too worn
 - [ ] Close-ups (`*_textured_nose.jpg`, `*_textured_engine.jpg`): panel lines, rivets and stencils hold up at the closest camera you plan
 - [ ] Markings are what you want. They are low-visibility black "UNITED STATES ARMY", and the serials (26714 and 27045) are invented
-- [ ] Hellfires with yellow and brown bands, and rocket pods, read correctly (`docs/ah64e_textured_stores.jpg`)
+- [ ] Rocket pods and Hellfires read correctly (`docs/ah64e_textured_stores.jpg`). The pod hides the Hellfires' yellow and brown bands in that image; look at them in `ah64e.glb`
 
 ## Files open correctly
 - [ ] Drag each `.glb` into any glTF viewer. The helicopter is upright, faces +X, and the windows are see-through
