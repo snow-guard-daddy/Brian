@@ -73,7 +73,7 @@
       "type": "object", "required": ["display_name", "part_prefix", "variant_note", "dimensions", "flight", "bones", "parts", "lights"],
       "additionalProperties": false,
       "properties": {
-        "display_name": {"type": "string"}, "part_prefix": {"type": "string"}, "variant_note": {"type": "string"},
+        "display_name": {"type": "string"}, "part_prefix": {"type": "string"}, "variant_note": {"type": "string"}, "default_options": {"type": "array", "items": {"type": "string"}, "description": "Optional part groups shown by default"},
         "dimensions": {"$ref": "#/$defs/quantities"}, "flight": {"$ref": "#/$defs/quantities"},
         "sensors": {"type": "object"}, "weapons": {"type": "object"},
         "bones": {"type": "array", "items": {"$ref": "#/$defs/bone"}, "minItems": 1},

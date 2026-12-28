@@ -9,9 +9,9 @@ SETS = {   # first match wins; anything unlisted goes to the last set
     "interior": lambda n, p: n.endswith(("interior", "crew")),
     "hull": lambda n, p: n.endswith("fuselage"),
     "rotors": lambda n, p: "blade" in n,
-    "stores": lambda n, p: "esss" in n or "stub_wing" in n or "pylon_" in n,
-    "tail": lambda n, p: any(s in n for s in ("tail_boom", "tail_pylon", "stabilator", "intermediate_gearbox", "tail_gearbox")),
-    "upper": lambda n, p: any(s in n for s in ("transmission", "engine", "exhaust")),
+    "stores": lambda n, p: any(s in n for s in ("esss", "stub_wing", "pylon_", "hellfire", "rocket_pod")),
+    "tail": lambda n, p: any(s in n for s in ("tail_boom", "tail_pylon", "_fin", "stabilator", "intermediate_gearbox", "tail_gearbox")),
+    "upper": lambda n, p: any(s in n for s in ("transmission", "engine", "exhaust", "avionics_bay")),
     "mechanical": lambda n, p: True,
 }
 
@@ -31,7 +31,7 @@ def _select(obs):
     bpy.context.view_layer.objects.active = obs[0]
 
 
-SPLIT_X = {"uh60_fuselage": (2.44, 0.98, -0.82, -2.25)}   # fuselage frames where long islands are cut, so seams sit on panel joints
+SPLIT_X = {"ah64_fuselage": (.62, -1.02, -2.72), "uh60_fuselage": (2.44, 0.98, -0.82, -2.25)}   # fuselage frames where long islands are cut, so seams sit on panel joints
 
 
 def _prepare_hull(o):

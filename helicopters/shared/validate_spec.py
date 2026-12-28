@@ -104,6 +104,8 @@ def aircraft_errors(key, ac, sources):
             err.append(f"part '{p['name']}' is static but attached to moving bone '{p['bone']}'")
         if p["render"] == "skeletal" and p["bone"] == "root":
             err.append(f"part '{p['name']}' is skeletal but attached to 'root'")
+    groups = {p["optional"] for p in ac["parts"] if "optional" in p}
+    err += [f"default option '{o}' matches no optional part" for o in ac.get("default_options", []) if o not in groups]
     names = set()
     for light in ac["lights"]:
         if light["name"] in names:

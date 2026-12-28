@@ -14,6 +14,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 GROUPS = ("rig", "size", "motion", "uv", "export")
 results = []
+# Where to probe each airframe: intake ray (y, z), the x it must pass, tail joint stations, and the parts that differ.
+SITE = {
+    "uh60m": {"intake": (1.0, 2.69), "past": .5, "lip": .60, "joints": ((-3.70, -3.60), (-8.00, -7.90)), "joint_z": 1.15, "aftmost": "tail_pylon", "width": ("fuselage", (-1.47, -1.23), (1.20, 1.50), "fuselage_width"), "mirror": ("engine_cowl", "cabin_door", "gear_main", "exhaust")},
+    # The Apache's engine nose gearbox fills the middle of the inlet, so its ray runs beside it.
+    "ah64e": {"intake": (1.205, 2.34), "past": -.50, "lip": -.35, "joints": ((-3.50, -3.40), (-7.85, -7.55)), "joint_z": 1.00, "aftmost": "fin", "width": ("avionics_bay_l", (1.5, 3.0), (1.1, 1.6), "avionics_bay_width_e"), "mirror": ("engine_cowl", "engine_inlet", "exhaust", "avionics_bay", "stub_wing", "gear_main")},
+}
 
 
 def ok(cond, name, detail=""):
@@ -68,10 +74,10 @@ def rig(blend):
     ok(sum(deg.values()) < 0.002 * sum(len(o.data.polygons) for o in me.values()), "under 0.2% zero-area faces", sum(deg.values()))
     ok(all(np.isfinite(verts(o)).all() for o in me.values()), "no invalid vertices")
     # Intake bore must be open: a ray down the engine axis should reach well inside before hitting anything but the spinner
-    dg = bpy.context.evaluated_depsgraph_get()
+    dg, site = bpy.context.evaluated_depsgraph_get(), SITE[Path(blend).stem]
     for side, s in (("l", 1), ("r", -1)):
-        hit = bpy.context.scene.ray_cast(dg, Vector((3, s * 1.0, 2.69)), Vector((-1, 0, 0)))
-        ok(hit[0] and hit[1].x < .5, f"engine intake {side} is open", f"first surface at x {hit[1].x:.2f}, lip at 0.60")
+        hit = bpy.context.scene.ray_cast(dg, Vector((3, s * site["intake"][0], site["intake"][1])), Vector((-1, 0, 0)))
+        ok(hit[0] and hit[1].x < site["past"], f"engine intake {side} is open", f"first surface at x {hit[1].x:.2f}, lip at {site['lip']:.2f}")
     # A part is buried if no sampled face can see the sky along its own normal
     buried = []
     for n, o in me.items():
@@ -89,7 +95,7 @@ def rig(blend):
         if not d or min(d) > .06:
             off[n] = round(min(d), 2) if d else "no lens"
     ok(not off, "every spec light sits on a lens of its colour", off)
-    leaks = [x for x in np.concatenate([np.arange(-3.70, -3.60, .001), np.arange(-8.00, -7.90, .001)]) if not bpy.context.scene.ray_cast(dg, Vector((x, 5, 1.15)), Vector((0, -1, 0)))[0]]
+    leaks = [x for x in np.concatenate([np.arange(*j, .001) for j in site["joints"]]) if not bpy.context.scene.ray_cast(dg, Vector((x, 5, site["joint_z"])), Vector((0, -1, 0)))[0]]
     ok(not leaks, "no daylight through the tail joints", f"{len(leaks)} open rays" if leaks else "")
     count = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
     tri = {n: count(o) for n, o in me.items()}
@@ -100,7 +106,7 @@ def size(blend):
     import numpy as np
     bpy, ac, arm, me = load(blend)
     P = lambda n: verts(me[ac.raw["part_prefix"] + n])
-    d = ac.dim
+    d, site = ac.dim, SITE[Path(blend).stem]
 
     def radius(part, pitch_bone, hub):   # measured along the span, which is how rotor diameter is published
         return ((P(part) - np.array(ac.head(hub))) @ np.array(ac.axis(pitch_bone))).max()
@@ -110,9 +116,12 @@ def size(blend):
     mid = b[np.abs(np.abs(b[:, 0]) - .45 * d("main_rotor_diameter") / 2) < .12]
     near(math.hypot(np.ptp(mid[:, 1]), np.ptp(mid[:, 2])), d("main_rotor_chord"), .02, "main blade chord")
     f = P("fuselage")
-    near(f[:, 0].max(), d("nose_x"), .06, "nose station")
-    w = f[np.abs(f[:, 0] + 1.35) < .12]
-    near(np.ptp(w[np.abs(w[:, 2] - 1.35) < .15][:, 1]), d("fuselage_width"), .06, "fuselage width")
+    nose = max(o[:, 0].max() for o in (f, *(P(n) for n in ("tads_sensor",) if ac.raw["part_prefix"] + n in me)))
+    near(nose, d("nose_x"), .06, "nose station")
+    part, (x0, x1), (z0, z1), key = site["width"]
+    w = P(part)
+    w = w[(w[:, 0] > x0) & (w[:, 0] < x1) & (w[:, 2] > z0) & (w[:, 2] < z1)]
+    near(np.ptp(w[:, 1]) if part == "fuselage" else 2 * np.percentile(w[:, 1], 80), d(key), .06, key.replace("_", " "))
     s = P("stabilator")
     near(np.ptp(s[:, 1]), d("stabilator_span"), .01, "stabilator span")
     mw, tw = P("wheel_main_l"), P("wheel_tail")
@@ -122,9 +131,16 @@ def size(blend):
     tip = np.array(ac.head("tail_rotor_hub"))
     ground = (tw[:, 2].min() - mw[:, 2].min()) / (mw[:, 0].mean() - tw[:, 0].mean()) * (mw[:, 0].mean() - tip[0])   # published heights are above the sloped static ground line
     near(tip[2] - ground + d("tail_rotor_diameter") / 2 * math.cos(math.radians(d("tail_rotor_cant"))), d("tail_rotor_tip_height"), .03, "tail rotor tip height")
-    pyl = P("tail_pylon")
-    near(f[:, 0].max() - pyl[:, 0].min(), d("fuselage_length"), .10, "fuselage length")
-    for a, b2 in (("engine_cowl", "z"), ("cabin_door", "z"), ("gear_main", "z"), ("exhaust", "z")):
+    near(nose - P(site["aftmost"])[:, 0].min(), d("fuselage_length"), .10, "fuselage length")
+    if ac.raw["part_prefix"] == "ah64_":
+        near(np.ptp(np.concatenate([P("stub_wing_l"), P("stub_wing_r")])[:, 1]), d("wing_span"), .05, "wing span")
+        near(np.ptp(np.concatenate([P("engine_cowl_l"), P("engine_cowl_r")])[:, 1]), d("nacelle_width"), .05, "width across the nacelles")
+        near(P("air_data_sensor")[:, 2].max(), d("height_without_radome"), .03, "height without the radar")
+        near(P("longbow_radome")[:, 2].max(), d("height_with_radome"), .03, "height with the radar")
+        near(np.ptp(P("longbow_radome")[:, 0]), d("radome_diameter"), .03, "radar dome diameter")
+        for i, y in enumerate(d("pylon_y"), 1):
+            near(P(f"pylon_{i}")[:, 1].mean(), y, .02, f"pylon {i} station")
+    for a in site["mirror"]:
         l, r = P(a + "_l"), P(a + "_r")
         ok(np.allclose([l[:, 0].min(), l[:, 1].max(), l[:, 2].max()], [r[:, 0].min(), -r[:, 1].min(), r[:, 2].max()], atol=.003), f"{a} left and right mirror each other")
 
@@ -161,10 +177,14 @@ def motion(blend):
     for side in "lr":
         m = move("gear_main_compress", 10, f"wheel_main_{side}", lambda v: v[:, 2])
         ok(m.z > .1, f"main gear {side} compression lifts the wheel", f"{m.z:+.2f} m")
+        if pre != "uh60_":
+            continue
         m = move("cabin_door", 1.6, f"cabin_door_{side}", fwd)
         ok(m.x < -1.55 and abs(m.y) < .01, f"cabin door {side} slides aft", f"{m.x:+.2f} m")
         m = move("cabin_door", 1.6, f"cabin_door_glass_{side}", fwd)
         ok(m.x < -1.55, f"cabin door glass {side} follows its door", f"{m.x:+.2f} m")
+    if pre == "ah64_":
+        turrets(bpy, ac, arm, me, move, R)
     m = move("gear_tail_compress", 10, "wheel_tail", lambda v: v[:, 2])
     ok(m.z > .05, "tail gear compression lifts the wheel", f"{m.z:+.2f} m")
     m = move("swash_pitch", 10, "swashplate_rotating", fwd)
@@ -211,12 +231,47 @@ def motion(blend):
     e = me[pre + "main_blade_1"].evaluated_get(bpy.context.evaluated_depsgraph_get())
     v = verts(e)
     over = v[v[:, 0] < -4.2]
-    body = np.concatenate([verts(me[pre + n]) for n in ("tail_boom", "transmission_fairing", "intermediate_gearbox")])
+    body = np.concatenate([verts(me[pre + n]) for n in ("tail_boom", "transmission_fairing", "intermediate_gearbox") if pre + n in me])
     body = body[np.abs(body[:, 1]) < .5]
-    gap = min((over[np.abs(over[:, 0] - x) < .3][:, 2].min() - body[np.abs(body[:, 0] - x) < .3][:, 2].max()) for x in np.arange(-7.6, -4.4, .4))
+    gap = min((over[np.abs(over[:, 0] - x) < .3][:, 2].min() - body[np.abs(body[:, 0] - x) < .3][:, 2].max()) for x in np.arange(max(-7.6, .1 - ac.dim("main_rotor_diameter") / 2), -4.4, .4))
     ok(gap > .25, "drooped blade clears the tail boom", f"{gap:.2f} m")
     tr = np.array(ac.head("tail_rotor_hub"))
     ok(abs(tr[0]) - ac.dim("tail_rotor_diameter") / 2 - ac.dim("main_rotor_diameter") / 2 > 0, "main and tail rotor discs do not overlap", f"{abs(tr[0]) - ac.dim('tail_rotor_diameter') / 2 - ac.dim('main_rotor_diameter') / 2:.3f} m")
+
+
+def turrets(bpy, ac, arm, me, move, R):
+    """Apache gun and sensors: right directions, and nothing passes through its neighbours over the full sweep."""
+    from mathutils.bvhtree import BVHTree
+    fwd = lambda v: v[:, 0]
+    for part, yaw, pitch in (("gun_m230", "gun_yaw", "gun_pitch"), ("tads_sensor", "tads_yaw", "tads_pitch"), ("pnvs_sensor", "pnvs_yaw", "pnvs_pitch")):
+        ok(move(yaw, 20, part, fwd).y > .02, f"{part}: positive yaw turns left")
+        ok(move(pitch, 10, part, fwd).z > .01, f"{part}: positive pitch looks up")
+    for part in ("tads_glass", "pnvs_glass"):
+        ok(move(part[:4] + "_yaw", 20, part, fwd).y > .02, f"{part} follows its sensor")
+
+    def tree(name):
+        e = me["ah64_" + name].evaluated_get(bpy.context.evaluated_depsgraph_get())
+        return BVHTree.FromPolygons([v.co for v in e.data.vertices], [p.vertices for p in e.data.polygons])
+    # Moving part, its channels, and the parts it must never touch. The turret drum is checked in yaw only: pitch does not move it.
+    sweeps = (("gun_m230", ("gun_yaw", "gun_pitch"), (0, 40, 86), (-60, -30, 0, 11), ("fuselage", "avionics_bay_l", "avionics_bay_r", "gear_main_l", "gear_main_r", "wheel_main_l", "wheel_main_r")),
+              ("tads_sensor", ("tads_yaw", "tads_pitch"), (0, 40, 80, 120), (-60, -30, 0, 30), ("fuselage", "pnvs_turret", "pnvs_sensor")),
+              ("pnvs_sensor", ("pnvs_yaw", "pnvs_pitch"), (0, 45, 90), (-45, 0, 20), ("fuselage", "tads_sensor")))
+    for part, (cy, cp), yaws, pitches, others in sweeps:
+        R.reset(arm)
+        bpy.context.view_layer.update()
+        fixed, hits, top = {n: tree(n) for n in others}, [], 0
+        for y in sorted({s * y for y in yaws for s in (1, -1)}):
+            for p in pitches:
+                R.reset(arm)
+                R.drive(arm, ac, cy, y)
+                R.drive(arm, ac, cp, p)
+                bpy.context.view_layer.update()
+                t = tree(part)
+                hits += [(n, y, p) for n, f in fixed.items() if t.overlap(f)]
+                top = max(top, max(v.co.z for v in me["ah64_" + part].evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices))
+        ok(not hits, f"{part} clears its neighbours over the full sweep", hits[:8])
+        if part == "gun_m230":
+            ok(top < ac.head("gun_yaw")[2] + .035, "gun receiver stays below its mounting ring", f"highest point {top:.3f} m")
 
 
 def _slot(ob, name):

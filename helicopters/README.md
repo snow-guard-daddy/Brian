@@ -13,8 +13,8 @@ Two flyable third-person helicopters for Unreal Engine 5.8. They are modelled in
 
 ## Phases
 0. Shared spec (done)
-1. **UH-60M in Blender** (this phase, awaiting review)
-2. AH-64E in Blender
+1. UH-60M in Blender (done)
+2. **AH-64E in Blender** (this phase, awaiting review)
 3. Textures and export (GLB, FBX)
 4. Three.js viewer and look approval
 5. Unreal import and animation
@@ -38,11 +38,12 @@ python plot_spec.py            # needs matplotlib; redraws docs/phase0_*.png
 ```
 
 ## Blender
-`blender/` builds each helicopter from the spec. Steps to run it are in `docs/phase1-checklist.md`.
+`blender/` builds each helicopter from the spec. Steps to run it are in `docs/phase1-checklist.md` and `docs/phase2-checklist.md`.
 
 | File | Job |
 |---|---|
 | `uh60m_airframe.py`, `uh60m_moving.py` | Black Hawk shapes |
+| `ah64e_airframe.py`, `ah64e_moving.py` | Apache shapes |
 | `common/` | Shared modelling tools, rig, materials, UVs and spec reader |
 | `build.py` | Builds and saves `export/blend/<aircraft>.blend` |
 | `check_build.py` | Compares the result with the spec |

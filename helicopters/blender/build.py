@@ -49,7 +49,8 @@ def main(key, out=None):
         else:
             rig.bind(ob, arm, p["bone"])
         sc.collection.objects.unlink(ob)
-        dest = "optional" if p.get("optional") else "fx" if p["render"] == "fx" else "static" if p["bone"] == "root" else "moving"
+        hidden = p.get("optional") and p["optional"] not in ac.raw["default_options"]
+        dest = "optional" if hidden else "fx" if p["render"] == "fx" else "static" if p["bone"] == "root" else "moving"
         cols[dest].objects.link(ob)
         if dest in ("fx", "optional"):
             ob.hide_render = True

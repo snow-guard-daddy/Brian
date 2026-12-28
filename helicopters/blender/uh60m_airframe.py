@@ -9,8 +9,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from common import kit as k
-
-INTERIOR, SEAL, DARK, RED, GREEN, WHITE, BARE = 1, 2, 3, 4, 5, 6, 7
+from common.shapes import BARE, DARK, GREEN, INTERIOR, RED, SEAL, WHITE, blade_antenna, body_loft, pilot, seat
 
 # ---------------------------------------------------------------- fuselage control curves: (x, value)
 Z_TOP = [(4.711, 1.06), (4.69, 1.14), (4.64, 1.22), (4.50, 1.35), (4.20, 1.53), (3.86, 1.65), (3.74, 1.72), (3.10, 2.26), (2.92, 2.34),
@@ -217,11 +216,6 @@ def side_details(s):
     return o
 
 
-def blade_antenna(x, y, z, h, c, up=1, mat=0):
-    f = k.airfoil(1, .12, n=10)
-    return k.loft([[(x + px * c * (1 - .35 * t) - .35 * h * t, y + pz * c, z + up * h * t) for px, pz in f] for t in (0, .5, .92, 1)], mat, name="antenna")
-
-
 def belly_and_nose():
     o = [blade_antenna(1.9, 0, .575, .24, .24, -1), blade_antenna(-1.9, .25, .56, .20, .22, -1), blade_antenna(-2.7, 0, .60, .22, .26, -1)]
     # Wire-strike cutters above and below the cockpit
@@ -241,14 +235,6 @@ def belly_and_nose():
 
 
 # ---------------------------------------------------------------- upper deck
-def body_loft(rows, count=64, mat=0, ycurve=1.0):
-    """rows: (x, y_center, z_center, half_w, h_up, h_dn, n_up, n_dn), interpolated smoothly along x."""
-    rows = np.array(rows, float)
-    xs = np.linspace(rows[0, 0], rows[-1, 0], max(12, int(abs(rows[0, 0] - rows[-1, 0]) / .06)))
-    cols = [k.pchip(rows[:, 0], rows[:, i], xs) for i in range(1, 8)]
-    return k.loft([[(x, y0 + y, z) for y, z in k.section(hw, hu, hd, z0, nu, nd, count)] for x, y0, z0, hw, hu, hd, nu, nd in zip(xs, *cols)], mat)
-
-
 def transmission_fairing(ac):
     d = body_loft([(2.62, 0, 2.25, .20, .10, .1, 2.2, 3), (2.52, 0, 2.25, .40, .21, .1, 2.4, 3), (2.25, 0, 2.25, .56, .36, .1, 2.7, 3), (1.7, 0, 2.25, .68, .50, .1, 3.0, 3),
                    (1.0, 0, 2.22, .77, .62, .15, 3.4, 3), (.5, 0, 2.20, .80, .67, .15, 3.6, 3), (-.9, 0, 2.20, .80, .675, .15, 3.6, 3), (-1.7, 0, 2.15, .78, .70, .15, 3.2, 3),
@@ -431,13 +417,6 @@ def esss(s):
 
 
 # ---------------------------------------------------------------- interior and crew
-def seat(x, y, z, armoured=True):
-    o = [k.box((x, y, z + .06), (.46, .48, .12), .035, SEAL), k.box((x - .25, y, z + .46), (.10, .48, .82), .035, SEAL, Matrix.Rotation(math.radians(-9), 3, "Y")), k.box((x, y, z - .10), (.36, .34, .20), .02, DARK)]
-    if armoured:
-        o += [k.box((x - .02, y + e * .285, z + .30), (.50, .035, .50), .015, 0) for e in (1, -1)] + [k.box((x - .30, y, z + .52), (.035, .56, .96), .015, 0, Matrix.Rotation(math.radians(-9), 3, "Y"))]
-    return o
-
-
 def interior():
     o = [k.box((1.2, 0, .74), (4.9, 1.90, .05), .01), k.box((2.20, 0, 1.02), (.06, 1.7, .55), .02), k.box((-2.24, 0, 1.4), (.05, 1.9, 1.5), .02)]
     for s in (1, -1):
@@ -456,18 +435,4 @@ def interior():
 
 
 def crew():
-    """Two seated pilots: enough shape and colour break-up to read through the canopy."""
-    o = []
-    for s in (1, -1):
-        x, y, z = 2.72, s * .50, 1.18
-        t = Matrix.Rotation(math.radians(-7), 3, "Y")
-        o += [k.ellipsoid((x - .10, y, z + .30), (.135, .205, .33), 24, 0, t), k.box((x - .02, y, z + .34), (.20, .34, .34), .07, DARK, t), k.ellipsoid((x - .05, y, z + .03), (.19, .20, .13), 20, 0)]
-        hx, hz = x - .09, z + .80
-        o += [k.ellipsoid((hx, y, hz), (.150, .128, .150), 28, SEAL), k.ellipsoid((hx + .055, y, hz + .005), (.115, .112, .080), 24, DARK), k.ellipsoid((hx + .06, y, hz - .075), (.075, .066, .072), 18, 0),
-              k.cyl((hx, y, hz - .20), (hx, y, hz - .05), .055, seg=16), k.pipe([(hx + .06, y - s * .10, hz - .10), (hx + .15, y - s * .05, hz - .115), (hx + .16, y, hz - .115)], .006, 6, SEAL)]
-        for e in (1, -1):
-            hand = (3.05, y - e * .02, 1.33) if e == s else (2.92, y - s * .25, 1.16)
-            sh, el = (x - .08, y + e * .22, z + .50), (x + .10, y + e * .27, z + .18)
-            o += [k.pipe([sh, el, hand], .050, 14), k.ellipsoid(hand, (.05, .045, .05), 14, DARK), k.ellipsoid(sh, (.075, .075, .08), 16),
-                  k.pipe([(x, y + e * .09, z + .02), (x + .42, y + e * .13, z + .08), (x + .60, y + e * .11, z - .32)], .072, 14), k.ellipsoid((x + .42, y + e * .13, z + .08), (.082, .080, .082), 14), k.box((x + .68, y + e * .11, z - .36), (.27, .10, .10), .035, SEAL)]
-    return o
+    return pilot(2.72, .50, 1.18, 1) + pilot(2.72, -.50, 1.18, -1)

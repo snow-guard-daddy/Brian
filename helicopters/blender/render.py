@@ -34,9 +34,28 @@ VIEWS = {
     "front": ((40, 0, 2.3), (0, 0, 2.3), None, 9.0),
     "top": ((-1.0, 0, 40), (-1.0, 0, 0), None, 21.5),
 }
+# Apache views that differ from the ones above.
+AH64_VIEWS = {
+    "hero": ((14.6, 9.4, 3.0), (-1.0, 0, 2.2), 62, None),
+    "rear": ((-17.0, -9.5, 4.6), (-3.0, 0, 1.95), 70, None),
+    "nose": ((9.4, 3.6, 2.2), (3.1, .1, 1.65), 78, None),
+    "sensors": ((8.4, 2.3, 2.3), (4.5, 0, 1.75), 110, None),
+    "gun": ((6.6, 4.2, 1.0), (2.5, .1, .95), 80, None),
+    "rotor": ((3.4, 3.7, 4.9), (0, 0, 3.55), 56, None),
+    "linkage": ((2.6, 2.7, 4.1), (0, 0, 3.45), 75, None),
+    "tail": ((-4.6, 6.2, 3.3), (-8.9, .2, 2.35), 62, None),
+    "canopy": ((6.2, 5.6, 3.1), (2.3, .2, 2.2), 85, None),
+    "stores": ((5.0, 6.2, 1.5), (-.1, 1.7, 1.35), 74, None),
+    "engine": ((3.6, 5.4, 3.5), (-.6, .7, 2.4), 62, None),
+    "aft_deck": ((-7.2, 4.6, 4.0), (-1.9, .4, 2.3), 62, None),
+    "gear": ((4.6, 4.6, 1.1), (1.5, .8, .75), 70, None),
+    "moving": ((11.5, 9.5, 3.4), (-.8, 0, 2.0), 54, None),
+}
+
 # The "moving" view poses every kind of moving part at once: doors open, coned and pitched rotor, tilted swashplate,
 # stabilator down, tail wheel turned.
-DEMO = {"main_rotor_spin": 38, "tail_rotor_spin": 25, "cabin_door": 1.6, "stabilator": 38, "swash_pitch": 5, "swash_heave": .045, "gear_tail_swivel": 50}
+DEMO = {"main_rotor_spin": 38, "tail_rotor_spin": 25, "cabin_door": 1.6, "stabilator": 38, "swash_pitch": 5, "swash_heave": .045, "gear_tail_swivel": 50,
+        "gun_yaw": 40, "gun_pitch": -18, "tads_yaw": 40, "tads_pitch": -12, "pnvs_yaw": 25, "tail_teeter_a": 5, "tail_teeter_b": -5}
 DEMO.update({f"main_blade_{i}_flap": 6 for i in range(1, 5)})
 PARKED = {"main_rotor_spin": 38, "tail_rotor_spin": 25} | {f"main_blade_{i}_flap": -2.2 for i in range(1, 5)}   # slight blade droop
 LIT_RIGHT = {"rear", "tail", "side_r"}
@@ -96,6 +115,9 @@ def main(blend, out, views="hero,rear,side,front", width="1280", samples="40"):
     bpy.ops.wm.open_mainfile(filepath=str(Path(blend).resolve()))
     key = Path(blend).stem
     ac = Aircraft(key)
+    if key == "ah64e":
+        VIEWS.update(AH64_VIEWS)
+        LIT_RIGHT.difference_update({"tail", "aft_deck", "linkage", "nose"})
     arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     g = world()
     w, t = Vector(ac.head("wheel_main_l")), Vector(ac.head("wheel_tail"))
