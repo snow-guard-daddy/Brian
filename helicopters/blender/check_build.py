@@ -253,7 +253,8 @@ def turrets(bpy, ac, arm, me, move, R):
         e = me["ah64_" + name].evaluated_get(bpy.context.evaluated_depsgraph_get())
         return BVHTree.FromPolygons([v.co for v in e.data.vertices], [p.vertices for p in e.data.polygons])
     # Moving part, its channels, and the parts it must never touch. The turret drum is checked in yaw only: pitch does not move it.
-    sweeps = (("gun_m230", ("gun_yaw", "gun_pitch"), (0, 40, 86), (-60, -30, 0, 11), ("fuselage", "avionics_bay_l", "avionics_bay_r", "gear_main_l", "gear_main_r", "wheel_main_l", "wheel_main_r")),
+    sweeps = (("tads_turret", ("tads_yaw", "tads_pitch"), (0, 40, 80, 120), (0,), ("fuselage",)),
+              ("gun_m230", ("gun_yaw", "gun_pitch"), (0, 40, 86), (-60, -30, 0, 11), ("fuselage", "avionics_bay_l", "avionics_bay_r", "gear_main_l", "gear_main_r", "wheel_main_l", "wheel_main_r")),
               ("tads_sensor", ("tads_yaw", "tads_pitch"), (0, 40, 80, 120), (-60, -30, 0, 30), ("fuselage", "pnvs_turret", "pnvs_sensor")),
               ("pnvs_sensor", ("pnvs_yaw", "pnvs_pitch"), (0, 45, 90), (-45, 0, 20), ("fuselage", "tads_sensor")))
     for part, (cy, cp), yaws, pitches, others in sweeps:

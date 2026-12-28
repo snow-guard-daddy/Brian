@@ -37,7 +37,7 @@ VIEWS = {
 # Apache views that differ from the ones above.
 AH64_VIEWS = {
     "hero": ((14.6, 9.4, 3.0), (-1.0, 0, 2.2), 62, None),
-    "rear": ((-17.0, -9.5, 4.6), (-3.0, 0, 1.95), 70, None),
+    "rear": ((-19.0, -10.5, 4.8), (-3.0, 0, 2.35), 58, None),
     "nose": ((9.4, 3.6, 2.2), (3.1, .1, 1.65), 78, None),
     "sensors": ((8.4, 2.3, 2.3), (4.5, 0, 1.75), 110, None),
     "gun": ((6.6, 4.2, 1.0), (2.5, .1, .95), 80, None),
@@ -49,7 +49,7 @@ AH64_VIEWS = {
     "engine": ((3.6, 5.4, 3.5), (-.6, .7, 2.4), 62, None),
     "aft_deck": ((-7.2, 4.6, 4.0), (-1.9, .4, 2.3), 62, None),
     "gear": ((4.6, 4.6, 1.1), (1.5, .8, .75), 70, None),
-    "moving": ((11.5, 9.5, 3.4), (-.8, 0, 2.0), 54, None),
+    "moving": ((14.6, 9.4, 3.0), (-.8, 0, 2.35), 58, None),
 }
 
 # The "moving" view poses every kind of moving part at once: doors open, coned and pitched rotor, tilted swashplate,

@@ -62,7 +62,7 @@ def get(name):
         n2.inputs["Scale"].default_value, n2.inputs["Detail"].default_value = 24, 4
         ramp, rr = nt.nodes.new("ShaderNodeMapRange"), nt.nodes.new("ShaderNodeMapRange")
         ramp.inputs["To Min"].default_value, ramp.inputs["To Max"].default_value = 0.72, 1.28
-        rr.inputs["To Min"].default_value, rr.inputs["To Max"].default_value = max(0.05, rough - 0.10), min(1, rough + 0.10)
+        rr.inputs["To Min"].default_value, rr.inputs["To Max"].default_value = max(0.05, rough - 0.03), min(1, rough + 0.03)
         mul = nt.nodes.new("ShaderNodeVectorMath")
         mul.operation = "SCALE"
         mul.inputs[0].default_value = col

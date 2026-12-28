@@ -158,8 +158,10 @@ def side_details(s):
         zt, wt = _st(x)[:2]
         o.append(k.box((x, s * (wt + .012), zt - .015), (.075, .035, .028), .008, DARK))
     # Cockpit air vent grille, fuel cap, static port, hoist points
-    y = hull_y(1.02, 2.30)
-    o += [k.box((1.0, s * (y + .003), 2.20 + i * .045), (.16, .018, .022), .004, DARK) for i in range(6)]
+    for i in range(6):          # each slat follows the skin at its own height
+        z = 2.20 + i * .045
+        ya, yb = hull_y(1.08, z), hull_y(.92, z)
+        o.append(k.box((1.0, s * ((ya + yb) / 2 + .003), z), (math.hypot(.16, ya - yb), .018, .022), .004, DARK, Matrix.Rotation(s * math.atan2(ya - yb, .16), 3, "Z")))
     for x, z, r in ((-.72, 1.62, .06), (4.02, 1.55, .022), (.25, 1.70, .035)):
         yy = hull_y(x, z)
         o.append(k.cyl((x, s * (yy - .02), z), (x, s * (yy + .007), z), r, mat=DARK, seg=28))
@@ -186,7 +188,7 @@ def nose_and_belly(ac):
     # Windscreen wiper
     o += [k.cyl((3.60, .0, 2.20), (3.60, .0, 2.245), .02, mat=DARK), k.pipe([(3.60, 0, 2.24), (3.47, .10, 2.355), (3.36, .14, 2.46)], .007, 6, DARK)]
     # Belly: Doppler fairing, blade antennas, tie-downs
-    o += [body_loft([(-2.10, 0, .70, .10, .05, .02, 2.4, 2.4), (-2.45, 0, .70, .20, .05, .11, 2.6, 2.8), (-3.35, 0, .69, .20, .05, .125, 2.6, 2.8)], 40),
+    o += [body_loft([(-2.10, 0, .70, .10, .05, .02, 2.4, 2.4), (-2.45, 0, .70, .20, .05, .11, 2.6, 2.8), (-3.35, 0, .69, .20, .05, .125, 2.6, 2.8), (-3.85, 0, .69, .16, .05, .095, 2.5, 2.6), (-4.25, 0, .685, .06, .04, .04, 2.2, 2.2)], 40),
           blade_antenna(-1.55, 0, .72, .20, .20, -1), blade_antenna(1.0, 0, .95, .16, .18, -1)]
     return o
 
@@ -205,14 +207,14 @@ def avionics_bay(ac, s):
     outer = k.copy(b)
     outer.data.transform(Matrix.Translation(c) @ Matrix.Diagonal((1.05, 1.05, 1.05, 1)) @ Matrix.Translation(-c))
     skin = k.boolean(outer, shrunk)
-    for x0, x1 in ((3.30, 2.42), (2.34, 1.56), (1.48, .98)):      # hinged access doors
+    for x0, x1 in ((3.02, 2.42), (2.34, 1.56), (1.48, .98)):      # hinged access doors
         band = k.boolean(side_cut(rect(x1, x0, 1.16, 1.565), .05, s, .0035), side_cut(rect(x1, x0, 1.16, 1.565), .05, s, -.0035))
         k.boolean(b, k.boolean(k.copy(skin), band, "INTERSECT"))
     k.delete(skin)
     o = [b]
-    for x in (3.12, 2.60, 2.16, 1.74, 1.34, 1.12):
+    for x in (2.92, 2.54, 2.16, 1.74, 1.34, 1.12):
         o.append(k.box((x, s * (hw - .004), 1.20), (.055, .016, .028), .005, DARK))
-    o += [handle(1.52, hw - .006, 1.40, s, .06), k.box((2.70, s * (hw - .16), 1.622), (.42, .16, .014), .005, DARK), k.box((1.90, s * (hw - .16), 1.622), (.42, .16, .014), .005, DARK)]
+    o += [handle(1.52, hw - .006, 1.40, s, .06), k.box((2.66, s * (hw - .16), 1.622), (.42, .16, .014), .005, DARK), k.box((1.90, s * (hw - .16), 1.622), (.42, .16, .014), .005, DARK)]
     return o
 
 

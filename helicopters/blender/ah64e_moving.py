@@ -150,7 +150,7 @@ def gear_main(ac, s):
     axis = Vector((0, .15 * s, 0))
     return [arm, k.cyl(p - axis, p + axis, .058, seg=24, mat=DARK), k.cyl(inb - Vector((0, .04 * s, 0)), w + Vector((0, .07 * s, 0)), .034, seg=20, mat=BARE),
             k.cyl((1.39, s * .742, .82), (1.262, s * .885, .40), .034, seg=22, mat=BARE), k.box((1.262, s * .875, .40), (.10, .09, .10), .02), k.lathe([(.07, 0), (.125, 0), (.13, .01), (.13, .045), (.07, .05)], w - Vector((0, .155 * s, 0)), (0, s, 0), 36, DARK),
-            k.pipe([p + Vector((-.10, .02 * s, .07)), p.lerp(inb, .5) + Vector((0, .02 * s, .085)), inb + Vector((.04, .03 * s, .10))], .009, 8, SEAL)]
+            k.pipe([p.lerp(inb, t) + Vector((0, 0, h)) for t, h in ((.12, .088), (.25, .084), (.45, .078), (.70, .073), (.92, .072))], .009, 8, SEAL)]
 
 
 def gear_tail(ac):
@@ -199,12 +199,14 @@ SY = .225           # lateral offset of the day and night barrels
 
 def tads_turret(ac):
     y, p = Vector(ac.head("tads_yaw")), Vector(ac.head("tads_pitch"))
-    o = [k.lathe([(0, -.30), (.15, -.30), (.15, -.262), (.105, -.25), (.105, -.19), (.125, -.17), (.125, .17), (.105, .19), (.105, .225), (.15, .232), (.15, .248), (0, .248)], y, (0, 0, 1), 40)]
+    o = [k.lathe([(0, -.215), (.095, -.215), (.105, -.205), (.105, -.19), (.125, -.17), (.125, .17), (.105, .19), (.105, .225), (.15, .232), (.15, .248), (0, .248)], y, (0, 0, 1), 40)]
     o += [k.cyl((p.x, -.115, p.z), (p.x, .115, p.z), .115, seg=32), k.box((y.x + .10, 0, y.z), (.16, .16, .30), .035)]
     # Round housing behind the barrels. It turns with them inside the scoop in the nose.
-    r, back = .365, .135
-    a0 = math.acos(-back / r)
-    o.append(k.bevel(k.prism([(y.x + r * math.cos(a), r * math.sin(a)) for a in np.linspace(a0, math.tau - a0, 40)], "xy", y.z - .205, y.z + .205), .035, 3))
+    r, w = .488, .385
+    a0 = math.pi - math.asin(w / r)
+    arc = [(y.x + r * math.cos(a), r * math.sin(a)) for a in np.linspace(a0, math.tau - a0, 40)]
+    o.append(k.bevel(k.prism([(y.x - .225, w), *arc, (y.x - .225, -w)], "xy", y.z - .290, y.z + .240), .030, 3))
+    o.append(k.bevel(k.prism([(y.x - .135, .335), (y.x - .26, .335), (y.x - .26, -.335), (y.x - .135, -.335)], "xy", y.z - .205, y.z + .205), .030, 3))
     return o
 
 

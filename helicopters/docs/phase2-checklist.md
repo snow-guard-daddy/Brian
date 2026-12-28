@@ -26,10 +26,10 @@ python render.py ../export/blend/ah64e.blend some_folder hero,moving 1440 64
 ## Known gaps
 - Shape was traced from the AH-64A manual (TM 1-1520-238-10, Figs 2-2 to 2-4). The E-model differences are from general knowledge, not a drawing: the wider side bays (2.15 m), the radar dome shape and the composite blade, which uses the A-model planform.
 - Overall length is 17.74 m, a figure from secondary sources. The A-model manual prints 17.58 m, but its own drawing scales to 17.76 m.
-- The scoop in the nose behind the targeting turret is sized so the barrels can turn the published 120 degrees each way. Its exact shape is my estimate.
+- The scoop in the nose behind the targeting turret is sized so the barrels can turn the published 120 degrees each way. Its exact shape, and the housing that fills it, are my estimate.
 - At full depression (-60 degrees) the gun muzzle goes below ground level when parked. The game will need to limit depression on the ground (Phase 7).
 - The gun's ammunition chute is a short stub that moves with the gun, not a flexible belt.
 - Each part follows one bone, so the upper half of the main shock strut stays still while the lower half moves, and the lag dampers do not stretch when a blade lags.
-- About 301,000 triangles in total with no LODs yet. LODs and Nanite settings are Phase 5.
+- About 303,000 triangles in total with no LODs yet. LODs and Nanite settings are Phase 5.
 - Hull texture density is 394 px/m on a 4K sheet, close to the Black Hawk's 378.
 - Window glass is a render-only shader. Phase 3 replaces it with one that exports.
