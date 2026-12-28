@@ -31,5 +31,5 @@ python render.py ../export/blend/ah64e.blend some_folder hero,moving 1440 64
 - The gun's ammunition chute is a short stub that moves with the gun, not a flexible belt.
 - Each part follows one bone, so the upper half of the main shock strut stays still while the lower half moves, and the lag dampers do not stretch when a blade lags.
 - About 303,000 triangles in total with no LODs yet. LODs and Nanite settings are Phase 5.
-- Hull texture density is 394 px/m on a 4K sheet, close to the Black Hawk's 378.
+- Hull texture density is 391 px/m on a 4K sheet, close to the Black Hawk's 378.
 - Window glass is a render-only shader. Phase 3 replaces it with one that exports.
