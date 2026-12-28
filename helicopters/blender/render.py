@@ -113,7 +113,7 @@ def camera(view):
 
 def main(blend, out, views="hero,rear,side,front", width="1280", samples="40"):
     bpy.ops.wm.open_mainfile(filepath=str(Path(blend).resolve()))
-    key = Path(blend).stem
+    key = Path(blend).stem.removesuffix("_textured")
     ac = Aircraft(key)
     if key == "ah64e":
         VIEWS.update(AH64_VIEWS)

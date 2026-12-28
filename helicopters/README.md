@@ -14,8 +14,8 @@ Two flyable third-person helicopters for Unreal Engine 5.8. They are modelled in
 ## Phases
 0. Shared spec (done)
 1. UH-60M in Blender (done)
-2. **AH-64E in Blender** (this phase, awaiting review)
-3. Textures and export (GLB, FBX)
+2. AH-64E in Blender (done)
+3. **Textures and export (GLB, FBX)** (this phase, awaiting review)
 4. Three.js viewer and look approval
 5. Unreal import and animation
 6. Flight model
@@ -38,7 +38,7 @@ python plot_spec.py            # needs matplotlib; redraws docs/phase0_*.png
 ```
 
 ## Blender
-`blender/` builds each helicopter from the spec. Steps to run it are in `docs/phase1-checklist.md` and `docs/phase2-checklist.md`.
+`blender/` builds each helicopter from the spec. Steps to run it are in the checklists under `docs/`.
 
 | File | Job |
 |---|---|
@@ -47,7 +47,11 @@ python plot_spec.py            # needs matplotlib; redraws docs/phase0_*.png
 | `common/` | Shared modelling tools, rig, materials, UVs and spec reader |
 | `build.py` | Builds and saves `export/blend/<aircraft>.blend` |
 | `check_build.py` | Compares the result with the spec |
-| `render.py` | Review images |
+| `texture.py` | Paints the 4K textures into `export/textures/<aircraft>/` |
+| `livery_uh60m.py`, `livery_ah64e.py` | What gets painted on each aircraft: panel lines, rivets, markings, stains, displays |
+| `export.py` | Puts the textures on the model and writes the `.glb` and `.fbx` files |
+| `check_export.py` | Compares textures and exported files with the spec |
+| `render.py` | Review images; works on the plain and the `_textured` .blend |
 
 `common/rig.py` has `solve_links`, which works out blade pitch from swashplate position so the pitch links stay attached. The viewer and Unreal will use the same method.
 

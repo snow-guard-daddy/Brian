@@ -24,6 +24,7 @@
     "ambient_background": 0.2,
     "stencil_encoding": "stencil = clamp(round(heat * 255), 1, 255); 0 means untagged",
     "states": ["off", "idle", "flight"],
+    "mask": "Heatmask texture m, 0 to 1: heat shown = part heat * (0.5 + m), so 0.5 leaves the part value unchanged",
     "response": "first-order: heat += (target - heat) * (1 - exp(-dt / tau_s))",
     "display": {"white_hot": "luminance = heat", "black_hot": "luminance = 1 - heat"}
   },
@@ -31,7 +32,14 @@
     "resolution": 4096,
     "texel_density_px_per_m": 512,
     "channels": ["basecolor", "normal", "orm", "emissive", "heatmask"],
-    "orm": "R = ambient occlusion, G = roughness, B = metallic"
+    "texel_density_min_px_per_m": 350,
+    "file_name": "export/textures/<aircraft>/<part_prefix><set>_<channel>.png",
+    "sets": ["hull", "tail", "upper", "stores", "mechanical", "rotors", "interior"],
+    "normal": "Tangent space, OpenGL convention (+Y up). In Unreal, turn on Flip Green Channel",
+    "orm": "R = ambient occlusion, G = roughness, B = metallic",
+    "emissive": "Only for sets that carry lights or displays. Link it only in the _light_ materials and the interior: at a distance it would leak onto nearby paint",
+    "materials": "One per set, named <part_prefix><set>. Faces of lights use <part_prefix><set>_light_<kind>, so each kind can be switched or flashed on its own",
+    "vertex_colour": "FBX only: R, G, B = the part's heat off, idle, flight (linear)"
   },
   "sources": {
     "howlett": {"title": "UH-60A Black Hawk Engineering Simulation Program, Vol. I (NASA CR-166309), Table 4.1", "url": "https://ntrs.nasa.gov/citations/19840020737"},
