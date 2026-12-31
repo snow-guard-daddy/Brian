@@ -416,7 +416,9 @@ def shell(m):
     """The fuselage: skin, doors, glazing. Returns the surface to hang details on."""
     full = outer()
     S = Surf(full)
-    body = K.boolean(K.copy(full), grown(thinned(full, .35), -SKIN, INTERIOR))
+    thin = thinned(full, .35)
+    body = K.boolean(K.copy(full), grown(thin, -SKIN, INTERIOR))
+    K.delete(thin)
     frames, glass, doors = {0: [], 1: [], -1: []}, {}, {}
     pane = K.boolean(grown(full, -.010), grown(full, -.017))
     lip = K.boolean(grown(full, .0035), grown(full, -.022))
@@ -1565,7 +1567,7 @@ def collision(m):
             for x in (a, b):
                 q = section(min(x, 4.5))
                 for z in np.linspace(float(cv(TOP, min(x, 4.5))) - .44, float(cv(TOP, min(x, 4.5))) - .015, 4):
-                    y = float(np.interp(z, q[:21, 1][::-1], q[:21, 0][::-1]))
+                    y = float(np.interp(z, q[:NT + NM, 1][::-1], q[:NT + NM, 0][::-1]))
                     pts += [(x, s * y, z), (x, s * max(0, y - .10), z - .06)]
             hull(f"RoofEdge_{n}_{i}", pts, "rounded roof corner")
         # Fuel pods in four pieces
