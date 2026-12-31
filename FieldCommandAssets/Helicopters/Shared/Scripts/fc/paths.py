@@ -17,7 +17,18 @@ def work_blend(key):
 
 
 def textures(key):
-    return ROOT / FOLDER[key] / "Textures"
+    """The deliverable folder with FC_FINAL=1 or without FC_CACHE; otherwise the worker's own draft folder, so drafts never mix."""
+    final = ROOT / FOLDER[key] / "Textures"
+    if "FC_CACHE" not in os.environ or os.environ.get("FC_FINAL"):
+        return final
+    draft = CACHE / "tex" / FOLDER[key]
+    return draft if draft.exists() else final
+
+
+def claim(key):
+    """Before painting: from now on this worker's drafts of the asset live in its own folder."""
+    if "FC_CACHE" in os.environ and not os.environ.get("FC_FINAL"):
+        (CACHE / "tex" / FOLDER[key]).mkdir(parents=True, exist_ok=True)
 
 
 @contextmanager

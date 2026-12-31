@@ -10,7 +10,7 @@ FLOOR_Z = .80                                                     # cockpit and 
 CEIL_Z = 1.95
 BULKHEAD_X = .02                                                  # seat bulkhead between cockpit and cabin; seat backs lean on it. It carries the mast load up to the rotor
 CABIN_AFT_X = -.80                                                # firewall; the engine bay is behind it
-SEAT_REF = (.36, .33, 1.08)                                       # copilot (left) seat cushion top, centre; pilot is mirrored on the right (y < 0)
+SEAT_REF = (.36, .33, 1.02)                                       # copilot (left) seat cushion top, centre; pilot is mirrored on the right (y < 0)
 EYE_PILOT, EYE_COPILOT = (.47, -.33, 1.80), (.47, .33, 1.80)
 PANEL_X = (1.02, 1.20)                                            # instrument console: face about x = 1.02, body forward of it, half width .23, top z = 1.50, stands on the floor on the centreline
 NOSE_BOX = dict(x=1.45, half_w=.17, z=(.80, 1.48))                # solid nose fairing between the lower windows; the airframe module models it

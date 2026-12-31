@@ -208,8 +208,8 @@ def aluminum(level):
             ld.put(ing(i), T((x, -.225, D)) @ m)
     t = T((0, .365, D))
     ld.put(lib("xbox2", I.extrusion_stack, "box", 7, 5, 1.97, 4), t)
-    ld.put(lib("xslot2", I.extrusion_stack, "tslot", 8, 5, 1.97, 5), t @ T((0, 0, .2525)))
-    ld.put(lib("xtube2", I.extrusion_stack, "tube", 6, 2, 1.97, 6), t @ T((0, 0, .4540)))
+    ld.put(lib("xslot2", I.extrusion_stack, "tslot", 8, 3, 1.97, 5), t @ T((0, 0, .2525)))
+    ld.put(lib("xtube2", I.extrusion_stack, "tube", 6, 3, 1.97, 6), t @ T((0, 0, .3735)))
     z = D + 8 * .0772 + .001
     for i, x in enumerate((-.75, 0, .75)):
         ld.put(lib(("abat", i), I.board, .66, .06, .035, 370 + i, set="cargo_equip", stain=.3), T((x, -.225, z)) @ R(90))

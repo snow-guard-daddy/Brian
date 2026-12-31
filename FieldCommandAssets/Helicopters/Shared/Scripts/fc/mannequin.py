@@ -257,10 +257,10 @@ def figure(pose="stand", kit=True, z=0):
     if pose not in POSES:
         raise ValueError(f"pose must be one of {POSES}")
     seated, pilot = pose != "stand", pose == "sit_pilot"
-    lean = {"stand": 2, "sit": -5, "sit_pilot": -7, "sit_bench": -8}[pose]        # degrees, forward positive
+    lean = {"stand": 2, "sit": -5, "sit_pilot": -13, "sit_bench": -8}[pose]        # degrees, forward positive
     H = V((0, 0, .107 + SHIN + THIGH - .010)) if not seated else V((0, 0, 0))
     B = Matrix.Translation(H) @ Matrix.Rotation(math.radians(lean), 4, "Y")
-    neck, nod = B @ V((-.012, 0, .650)), {"stand": 6, "sit": 4, "sit_pilot": 2, "sit_bench": 10}[pose]
+    neck, nod = B @ V((-.012, 0, .632 if pilot else .650)), {"stand": 6, "sit": 4, "sit_pilot": 3, "sit_bench": 10}[pose]
     HM = _at(neck, (Matrix.Rotation(math.radians(nod), 3, "Y") @ Matrix.Rotation(math.radians({"stand": 10, "sit_bench": -14}.get(pose, 0)), 3, "Z")))
     sh = {s: B @ V((SHOULDER[0], s * SHOULDER[1], SHOULDER[2])) for s in (1, -1)}
     hip = {s: B @ V((0, s * HIP, 0)) for s in (1, -1)}
@@ -275,13 +275,13 @@ def figure(pose="stand", kit=True, z=0):
             legs[s], feet[s] = (kn, an), Matrix.Rotation(math.radians(toes[s]), 3, "Z")
     else:
         for s in (1, -1):
-            wide = {"sit": .185, "sit_pilot": .200, "sit_bench": .165}[pose]
+            wide = {"sit": .185, "sit_pilot": .140, "sit_bench": .165}[pose]
             kn = V((math.sqrt(THIGH ** 2 - (wide - HIP) ** 2 - .012 ** 2), s * wide, .012 if pose == "sit" else {"sit_pilot": .055, "sit_bench": .0}[pose]))
             kn = hip[s] + (kn - hip[s]).normalized() * THIGH
             if pose == "sit":
                 an = V((kn.x + (.02 if s > 0 else -.05), s * .175, FLOOR + .107))
             elif pose == "sit_pilot":
-                an = V((kn.x + .235, s * .175, kn.z - .345))
+                an = V((kn.x + .235, s * .095, kn.z - .345))
             else:
                 an = V((kn.x + (.03 if s > 0 else -.025), s * .150, RAIL + .107))
             an = kn + (an - kn).normalized() * SHIN if pose == "sit_pilot" else an

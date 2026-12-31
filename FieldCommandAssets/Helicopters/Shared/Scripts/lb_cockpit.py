@@ -15,8 +15,8 @@ SX, SY, SZ = D.SEAT_REF
 SIDES = {"": -1, "_Copilot": 1}                     # pilot sits on the right (y < 0)
 V, R = Vector, K.round_poly
 CYC_X, CYC_Z = .690, .850                            # cyclic pivot
-COL = {-1: (.085, -.088, .905), 1: (.085, .588, .905)}       # collective pivots: each on its pilot's left
-PED = (1.150, .245, .405, .845)                      # pedal pivots: x, inner y, outer y, z
+COL = {-1: (.085, -.068, .905), 1: (.085, .591, .945)}       # collective pivots: each on its pilot's left
+PED = (1.150, .245, .375, .874)                      # pedal pivots: x, inner y, outer y, z
 
 
 def hw(x, z):
@@ -158,6 +158,11 @@ def boards():
 
 
 # ================================================================ description
+def pedal_y(s, e):
+    """The outer pedal stands a little closer in, clear of the narrowing hull."""
+    return s * SY + e * (.050 if e == s else .080)
+
+
 def spec(m):
     m.texset("panel", 4096, "Instrument panel, pedestal, overhead breakers: dials, displays, legends", ao_dist=.4)
     m.texset("cockpit", 4096, "Cockpit and rear cabin: seats, controls, floor, bulkhead, inside of shell and doors", ao_dist=.6)
@@ -168,9 +173,9 @@ def spec(m):
         m.bone("Control_Cyclic" + sfx, "Fuselage", (CYC_X, s * SY, CYC_Z), (0, 1, 0), .15)
         m.bone("Control_Collective" + sfx, "Fuselage", COL[s], (0, -1, 0), .15)
         for side, e in (("Left", 1), ("Right", -1)):
-            y = s * SY + e * .080
+            y = pedal_y(s, e)
             m.bone(f"Pedal_{side}{sfx}", "Fuselage", (PED[0], y, PED[3]), (0, 1, 0), .08)
-        m.socket("Seat_%s_Mount" % n, (BX + .012, s * SY, 1.02), (0, 0, 0), "Fuselage", f"{n} seat hangs here: on the guide tubes of the bulkhead")
+        m.socket("Seat_%s_Mount" % n, (BX + .012, s * SY, SZ - .06), (0, 0, 0), "Fuselage", f"{n} seat hangs here: on the guide tubes of the bulkhead")
         m.module("Seat_" + n, f"Seat_{n}_Mount", f"Removable {n.lower()} seat with armour, struts and harness")
         m.socket(n, (.250, s * SY, SZ + .085), (0, 0, 0), "Fuselage", f"{n} hip point, facing forward")
         m.socket(n + "Camera", D.EYE_PILOT if s < 0 else D.EYE_COPILOT, (0, 0, 0), "Fuselage", f"{n} first-person eye point")
@@ -180,7 +185,7 @@ def spec(m):
         x, y, z = COL[s]
         m.socket(n + "Hand_Collective", (x + .345, y, z + .118), (0, -17, 0), "Control_Collective" + sfx, f"{n} left hand on the twist grip")
         for side, e, t in (("Left", 1, "L"), ("Right", -1, "R")):
-            m.socket(f"{n}Foot_{t}", (PED[0] - .035, s * SY + e * .080, .965), (0, -34, 0), f"Pedal_{side}{sfx}", f"{n} {side.lower()} foot on the pedal")
+            m.socket(f"{n}Foot_{t}", (PED[0] - .035, pedal_y(s, e), .965), (0, -34, 0), f"Pedal_{side}{sfx}", f"{n} {side.lower()} foot on the pedal")
     rot = lambda b, ax, g=1: (b, "rot", ax, g)
     m.channel("cyclic_pitch", *[rot("Control_Cyclic" + s, (0, 1, 0)) for s in SIDES], lo=-11, hi=11)             # + = stick forward
     m.channel("cyclic_roll", *[rot("Control_Cyclic" + s, (1, 0, 0)) for s in SIDES], lo=-10, hi=10)              # + = stick right
@@ -228,13 +233,13 @@ def floor(m):
     # avionics boxes under the seats
     b = []
     for s in (1, -1):
-        c = V((.300, s * SY, FZ + .062))
-        b.append(I.box(c, (.40, .36, .120), .008, 0, seg=2))
+        c = V((.300, s * SY, FZ + .044))
+        b.append(I.box(c, (.40, .36, .084), .008, 0, seg=2))
         for k in range(5):
-            b.append(I.box(c + V((.2005, (k - 2) * .052, .012)), (.004, .038, .060), .0015, DARK))
+            b.append(I.box(c + V((.2005, (k - 2) * .052, .006)), (.004, .038, .040), .0015, DARK))
         for e in (1, -1):
-            b.append(K.pipe([c + V((.200, e * .155, -.02)), c + V((.224, e * .155, -.02)), c + V((.224, e * .155, .035)), c + V((.200, e * .155, .035))], .0045, 8, BARE))
-        b += I.bolts([c + V((.201, e * .172, z)) for e in (1, -1) for z in (-.045, .045)], (1, 0, 0), .0045, .003)
+            b.append(K.pipe([c + V((.200, e * .155, -.02)), c + V((.224, e * .155, -.02)), c + V((.224, e * .155, .024)), c + V((.200, e * .155, .024))], .0045, 8, BARE))
+        b += I.bolts([c + V((.201, e * .172, z)) for e in (1, -1) for z in (-.032, .032)], (1, 0, 0), .0045, .003)
         for e in (1, -1):
             b.append(I.box((.30, s * SY + e * .187, FZ + .008), (.36, .026, .005), .001, BARE)), b.append(I.box((.30, s * SY + e * .1815, FZ + .024), (.36, .004, .034), .001, BARE))
     m.part("UnderSeatBoxes", b, "Fuselage", "metal_dark", "cockpit", lod=2)
@@ -242,7 +247,7 @@ def floor(m):
     t = []
     for s in (1, -1):
         L = []
-        for x in np.linspace(1.17, AX + .02, 30):
+        for x in np.linspace(1.105, AX + .02, 30):
             y0, zt = min(.562 if x > BX else .600, hw(x, FZ - .01) - .012), .905
             y1 = hw(x, zt) - .012
             sec = [(y0 - .010, FZ + .002), (y0 - .006, FZ + .030), (y1 - .052, zt - .018), (y1 - .036, zt), (y1, zt), (y1 - .004, zt - .012), (y1 - .03, zt - .02), (y0 + .004, FZ + .002)]
@@ -479,30 +484,36 @@ def bench(m):
     m.part("BenchBelts", [*w_, b.obj()], "Fuselage", "webbing", "cockpit", module="Bench_Rear", lod=1)
 
 
+def lowered(objs):
+    """The shared seat is drawn with its cushion top at 1.08; bring it to this aircraft's seat height."""
+    T = Matrix.Translation((0, 0, SZ - 1.08))
+    return [q for o in objs for q in (lowered(o) if isinstance(o, (list, tuple)) else [K.transform(o, T)])]
+
+
 def seat(m, s):
     n = "Seat_Pilot" if s < 0 else "Seat_Copilot"
     y0 = s * SY
     part = lambda nm, objs, mat, **k: m.part(n + "_" + nm, objs, "Fuselage", mat, k.pop("set", "cockpit"), module=n, **k)
     out = [(.075, .990), (.500, .990), (.530, 1.045), (.500, 1.095), (.330, 1.130), (.250, 1.300), (.225, 1.470), (.155, 1.540), (.085, 1.520)]
     inn = [(.085, .990), (.470, .990), (.500, 1.040), (.470, 1.085), (.300, 1.110), (.200, 1.150), (.105, 1.155)]
-    part("Shell", I.seat_shell(s, y0, out, inn), "metal_dark")
+    part("Shell", lowered(I.seat_shell(s, y0, out, inn)), "metal_dark")
     # frame: sliders on the guide tubes, side tubes, energy-absorbing struts, adjusting lever
-    f = []
+    f, legs = [], []
     for e in (1, -1):
         y = y0 + e * .125
         for z in (1.02, 1.500):
             f += [K.cyl((BX + .040, y, z - .030), (BX + .040, y, z + .030), .021, seg=16, mat=DARK, bev=.003), I.box((BX + .066, y, z), (.040, .026, .040), .004, DARK)]
         f += [K.pipe([(BX + .070, y, 1.02), (.150, y, .975), (.520, y, .982), (.545, y, .995)], .0125, 12, 0)]
-        f += [K.cyl((.520, y, .984), (.612, y, FZ + .024), .0105, seg=12, mat=0, bev=.002), I.box((.614, y, FZ + .015), (.040, .030, .022), .004, DARK), K.cyl((.614, y - .020, FZ + .022), (.614, y + .020, FZ + .022), .005, seg=8, mat=BARE, bev=.001)]
+        legs += [K.cyl((.520, y, SZ - .096), (.612, y, FZ + .024), .0105, seg=12, mat=0, bev=.002), I.box((.614, y, FZ + .015), (.040, .030, .022), .004, DARK), K.cyl((.614, y - .020, FZ + .022), (.614, y + .020, FZ + .022), .005, seg=8, mat=BARE, bev=.001)]
         a, b = V((BX + .072, y + e * .028, 1.470)), V((.245, y + e * .028, .990))      # crash strut: cylinder, polished rod, end fittings
         f += [K.cyl(a, a.lerp(b, .58), .0145, seg=14, mat=0, bev=.003), K.cyl(a.lerp(b, .56), b, .0085, seg=12, mat=BARE, bev=.001), K.cyl(a.lerp(b, .54), a.lerp(b, .59), .0175, seg=14, mat=DARK, bev=.003)]
         f += [K.cyl(q - V((0, .034 * (e > 0) + .008, 0)), q + V((0, .034 * (e < 0) + .008, 0)), .008, seg=10, mat=BARE, bev=.001) for q in (a, b)]
     f += [K.cyl((.150, y0 - .125, .975), (.150, y0 + .125, .975), .010, seg=12, mat=0, bev=.002), K.cyl((.500, y0 - .125, .982), (.500, y0 + .125, .982), .010, seg=12, mat=0, bev=.002)]
     f += [K.pipe([(.36, y0 - s * .150, .972), (.44, y0 - s * .165, .962), (.525, y0 - s * .170, .962)], .0055, 8, BARE), K.cyl((.505, y0 - s * .170, .962), (.548, y0 - s * .170, .962), .0085, seg=10, mat=RUBBER, bev=.003)]
     f += [I.box((BX + .062, y0, 1.560), (.040, .085, .060), .008, DARK), K.cyl((BX + .062, y0 - .050, 1.560), (BX + .062, y0 + .050, 1.560), .022, seg=16, mat=DARK, bev=.003)]      # inertia reel
-    part("Frame", f, "metal_dark", lod=2)
-    part("Cushions", I.seat_cushions(y0), "cushion", sharp=60)
-    part("Harness", I.harness(s, y0, (.318, .012) if s < 0 else (.292, -.006), s), "webbing", lod=1, sharp=50)
+    part("Frame", [*lowered(f), *legs], "metal_dark", lod=2)
+    part("Cushions", lowered(I.seat_cushions(y0)), "cushion", sharp=60)
+    part("Harness", lowered(I.harness(s, y0, (.318, .012) if s < 0 else (.292, -.006), s)), "webbing", lod=1, sharp=50)
 
 
 def cyclic(m, s, sfx):
@@ -530,6 +541,7 @@ def collective(m, s, sfx):
     d = V((.955, 0, .297)).normalized()
     p = V((x, y, z))
     at = lambda q: p + d * q
+    hb = .030 if s < 0 else .017
     g = I.Mesh()
     I.twist_grip(g, at(.300), at(.408), .0165)
     up = V((-d.z, 0, d.x))
@@ -541,21 +553,22 @@ def collective(m, s, sfx):
         for k, (u, v) in enumerate(((-.014, -.004), (.014, -.002), (0, -.020))):
             g.turn([(.0048, 0), (.0048, .0016), (.0030, .0020), (.0030, .0044)], 6, BARE, A(u, v))
             g.turn([(.0013, 0), (.0022, .011), (.0013, .013)], 7, BARE, A(u, v) @ I.tilt(0, 0, .003, (17, -17, 17)[k]))
-        g.raised(I.rrect(.007, .0016, .0004, 1, 0, .006), [(0, 0), (0, .0004)], WHITE if False else BARE, A(0, 0))
-    o = [K.cyl(p, at(.302), .0115, seg=14, mat=0, bev=.002), K.cyl(at(.404), at(.420), .0135, seg=14, mat=BARE, bev=.002), g.obj(), K.cyl(p - V((0, .030, 0)), p + V((0, .030, 0)), .022, seg=18, mat=DARK, bev=.003), K.cyl(at(.085), at(.115), .0195, seg=16, mat=DARK, bev=.003), K.cyl(at(.24), at(.262), .0165, seg=14, mat=SEAL, bev=.002)]
-    o.append(K.cyl(at(.10) + V((0, -.030, 0)), at(.10) + V((0, .030, 0)), .0060, seg=10, mat=BARE, bev=.001))
-    o.append(K.cyl(at(.10) + V((0, s * .026, 0)), at(.10) + V((0, s * .040, 0)), .0155, seg=12, mat=SEAL, bev=.003))                # friction knob
+        g.raised(I.rrect(.007, .0016, .0004, 1, 0, .006), [(0, 0), (0, .0004)], BARE, A(0, 0))
+    o = [K.cyl(p, at(.302), .0115, seg=14, mat=0, bev=.002), K.cyl(at(.404), at(.420), .0135, seg=14, mat=BARE, bev=.002), g.obj(), K.cyl(p - V((0, hb, 0)), p + V((0, hb, 0)), .022, seg=18, mat=DARK, bev=.003), K.cyl(at(.085), at(.115), .0195, seg=16, mat=DARK, bev=.003), K.cyl(at(.24), at(.262), .0165, seg=14, mat=SEAL, bev=.002)]
+    o.append(K.cyl(at(.10) - V((0, .030, 0)), at(.10) + V((0, .022, 0)), .0060, seg=10, mat=BARE, bev=.001))
+    o.append(K.cyl(at(.10) - V((0, .026, 0)), at(.10) - V((0, .040, 0)), .0135, seg=12, mat=SEAL, bev=.003))                # friction knob
     o.append(I.cable([at(.424) + V((0, .015, -.016)), at(.36) + V((0, .024, -.018)), at(.22) + V((0, .020, -.016)), at(.12) + V((0, .022, -.012)), at(.03) + V((0, .016, .012))], .0036, 7, SEAL, 16))
     m.part("Collective" + sfx, o, B, "metal_dark", "panel")
     # fixed bracket and stop quadrant
-    q = [I.box((x, y + e * .040, FZ + .060), (.060, .010, .115), .003, 0) for e in (1, -1)] + [I.box((x, y, FZ + .006), (.090, .110, .012), .003, 0), K.cyl(p - V((0, .050, 0)), p + V((0, .050, 0)), .0085, seg=12, mat=BARE, bev=.002)]
+    h = z - FZ
+    q = [I.box((x, y + e * (hb + .009), FZ + h * .60), (.060, .010, h * 1.12), .003, 0) for e in (1, -1)] + [I.box((x, y, FZ + .006), (.090, 2 * hb + .050, .012), .003, 0), K.cyl(p - V((0, hb + .020, 0)), p + V((0, hb + .018, 0)), .0085, seg=12, mat=BARE, bev=.002)]
     q += I.bolts([(x + a * .036, y + e * .030, FZ + .012) for a in (1, -1) for e in (1, -1)], (0, 0, 1), .005, .003)
     m.part("CollectiveMount" + sfx, q, "Fuselage", "metal_dark", "cockpit", lod=2)
 
 
 def pedals(m, s, sfx):
     for side, e in (("Left", 1), ("Right", -1)):
-        y = s * SY + e * .080
+        y = pedal_y(s, e)
         g = I.Mesh()
         o = I.pedal(g, (PED[0] - .022, y, .962), (PED[0], y, PED[3]), .086, .108, 34)
         m.part(f"Pedal_{side}{sfx}", [g.obj(), *o], f"Pedal_{side}{sfx}", "metal_bare", "cockpit", lod=2)
@@ -587,7 +600,7 @@ def fittings(m):
     more = [K.pipe([c + V((.012, 0, .024)), c + V((.020, 0, .050)), (cx + .012, 0, zt(cx + .012) + .001)], .0060, 10, DARK), I.box((cx + .010, 0, zt(cx + .010) - .004), (.040, .036, .008), .002, DARK, Matrix.Rotation(.75, 3, "Y"))]
     b.build(m, more=more, lod=2)
     # fire extinguisher on the front of the console, where it is seen through the nose glass
-    e = V((1.290, -.215, .985)) if False else V((-.055, .420, FZ + .245))
+    e = V((-.055, .420, FZ + .245))
     # on the aft side of the seat bulkhead, left: clear of feet, reachable from both doors
     b0 = e - V((0, 0, .165))
     m.part("Extinguisher", I.extinguisher(b0), "Fuselage", "red", "cockpit", lod=2)
@@ -729,7 +742,7 @@ def late(c):
     # cushions fade where men sit and grey along the edges
     i = c.at("Seat_*_Cushions", mat="cushion")
     if len(i):
-        d = np.minimum(np.hypot((P[i, 0] - .32) / 1.2, np.abs(P[i, 1]) - SY), np.hypot((P[i, 2] - 1.36) / 1.5, np.abs(P[i, 1]) - SY))
+        d = np.minimum(np.hypot((P[i, 0] - .32) / 1.2, np.abs(P[i, 1]) - SY), np.hypot((P[i, 2] - SZ - .28) / 1.5, np.abs(P[i, 1]) - SY))
         c.blend(i, lin("66675c"), .42 * smooth(.20, .02, d) * smooth(.25, .7, fbm(P[i], 9, 4, 86)), .95)
         c.blend(i, lin("8a7c66"), .16 * smooth(.60, .76, fbm(P[i], 14, 4, 87)))
 

@@ -98,22 +98,20 @@ def sack(seed=0, L=.60, W=.40, H=.112):
     vs, fs = [], []
     f = lambda t, e: math.copysign(abs(t) ** e, t)
     seg = 16
-    a = K.superbox((0, 0, H / 2), (L, W, H), 4.6, 0, seg=seg)
+    a = K.superbox((0, 0, H / 2), (L, W, H), 5.2, 0, seg=seg)
     p = verts(a)
     from mathutils import noise
     for i, c in enumerate(p):
         u, w, h = c[0] / (L / 2), c[1] / (W / 2), (c[2] - H / 2) / (H / 2)
         edge = max(abs(u), abs(w))
         c[2] += .007 * noise.noise(V((c[0] * 9 + seed, c[1] * 9, seed * 3.1))) * (1 if h > 0 else .25) - .006 * (h > 0) * (edge > .8)
-        c[0] += .006 * noise.noise(V((seed * 2.3, c[1] * 12, c[2] * 14)))
+        c[0] = math.copysign(min(abs(c[0]), L * .478), c[0]) * (1 + .012 * abs(w) * (1 - h * h)) * 1.03 + .005 * noise.noise(V((seed * 2.3, c[1] * 12, c[2] * 14)))   # flat glued ends
         c[1] += .006 * noise.noise(V((c[0] * 10, seed * 1.7, c[2] * 14)))
         p[i] = c
     p[:, 2] = np.maximum(p[:, 2], 0)
     set_verts(a, p)
-    # the folded, glued ends stand a little proud
-    ends = [K.box((e * (L / 2 - .004), 0, H * .5), (.010, W * .80, H * .52), 0, 0) for e in (1, -1)]
     top = H + .001
-    return Item([a, *ends], "cardboard", "sack", "cargo_a", seed, [label("cement", (0, 0, top), X, Y, .46, .28, tol=.02), label("cement_end", (L / 2 + .001, 0, H * .5), Y, Z, .27, .05, tol=.012), label("cement_end", (-L / 2 - .001, 0, H * .5), NY, Z, .27, .05, tol=.012),
+    return Item([a], "cardboard", "sack", "cargo_a", seed, [label("cement", (0, 0, top), X, Y, .46, .28, tol=.02), label("cement_end", (L / 2 + .001, 0, H * .5), Y, Z, .27, .05, tol=.012), label("cement_end", (-L / 2 - .001, 0, H * .5), NY, Z, .27, .05, tol=.012),
                                                                        label("cement_side", (0, W / 2, H * .5), NX, Z, .40, .05, tol=.02), label("cement_side", (0, -W / 2, H * .5), X, Z, .40, .05, tol=.02)])
 
 
@@ -300,7 +298,7 @@ def channel_stack(n, L, seed=0):
 
 
 # ---------------------------------------------------------------- food
-def carton(L, W, H, seed=0, kind="ration", bulge=.003, set="cargo_a", main="cardboard", **p):
+def carton(L, W, H, seed=0, kind="ration", bulge=.0022, set="cargo_a", main="cardboard", **p):
     """Glued shipping carton with bulged sides, taped flaps and knocked corners."""
     q = rng(seed + 900)
     n = 3
@@ -433,7 +431,7 @@ def jerrycan(seed=0, col="6b1c14", grade="DIESEL"):
     o += [K.cyl(p, p + d * .044, .027, seg=12, bev=0, mat=0), K.cyl(p + d * .040, p + d * .058, .031, .029, 12, .003, DARK)]
     o += [K.sweep([(-.012, -.002), (.012, -.002), (.012, .002), (-.012, .002)], [p + d * .058 + V((-.02, 0, .026)), p + d * .066, p + d * .058 + V((.028, 0, -.020)), p + d * .02 + V((.035, 0, -.028))], DARK, d)]
     dec = [text(grade, (-.004, -s * W / 2, H * .80), X if s > 0 else NX, Z, .030, "dad5c4", .85, tol=.014) for s in (1, -1)] + [text("20 L", (-.004, -s * W / 2, H * .13), X if s > 0 else NX, Z, .026, "dad5c4", .85, tol=.014) for s in (1, -1)] + [
-        label("un1202", (-.004, -s * (W / 2 + .004), H * .46), X if s > 0 else NX, Z, .105, .105, tol=.010, rot=0) for s in (1, -1)]
+        label("un1202" if grade == "DIESEL" else "un1203", (-.004, -s * (W / 2 + .004), H * .46), X if s > 0 else NX, Z, .105, .105, tol=.010, rot=0) for s in (1, -1)]
     return Item(o, "crate", "can", "cargo_c", seed, dec, col=col)
 
 
@@ -465,10 +463,10 @@ def can_rack(nx=6, L=1.12, D_=.74, H=.56):
 def fuel_drum(ro=.66, L=1.52, seed=0):
     """500 US gal collapsible drum: rubber-coated fabric cylinder, dished ends with closing plates and tow shackles, settled on its underside. Axis X, bottom at z = 0."""
     half = L / 2
-    prof = [(half - .045, .115), (half - .030, .20), (half - .015, .33), (half - .030, .47), (half - .085, .585), (half - .17, .645), (half - .30, .665), (half - .50, .668), (0, .668)]
+    prof = [(half - .045, .115), (half - .030, .20), (half - .015, .33), (half - .024, .43), (half - .048, .52), (half - .092, .588), (half - .150, .632), (half - .225, .656), (half - .34, .667), (0, .668)]
     prof = [(x, r * ro / .668) for x, r in prof]
     xs = [(-x, r) for x, r in prof] + [(x, r) for x, r in prof[:-1][::-1]]
-    seg, loops = 60, []
+    seg, loops = 52, []
     for x, r in xs:
         e = max(0, (abs(x) - half + .33) / .33)
         lp = []
@@ -551,7 +549,7 @@ def hose(coils=3, r=.019, R_=.17, seed=0):
 def latch(p, out, up, w=.030):
     """Butterfly latch on a case seam."""
     n, u = V(out), V(up)
-    r = u.cross(n)
+    r = n.cross(u)
     m = Matrix((r, n, u)).transposed().to_4x4()
     m.translation = V(p)
     o = [K.box((0, .003, -.018), (w * 1.35, .005, .046), 0, BARE), K.box((0, .003, .024), (w * 1.1, .005, .020), 0, BARE), K.box((0, .009, .010), (w * .60, .007, .040), .002, BARE, seg=1), K.box((0, .012, -.022), (w * .95, .006, .012), 0, BARE)]
@@ -561,7 +559,7 @@ def latch(p, out, up, w=.030):
 def grip(p, out, w=.11, mat=SEAL):
     """Folding handle in a dished plate."""
     n, u = V(out), V(Z)
-    r = u.cross(n)
+    r = n.cross(u)
     m = Matrix((r, n, u)).transposed().to_4x4()
     m.translation = V(p)
     o = [K.box((0, .002, 0), (w + .05, .004, .085), 0, BARE), K.pipe([(-w / 2, .004, .018), (-w / 2, .014, .008), (-w / 2, .017, -.022), (w / 2, .017, -.022), (w / 2, .014, .008), (w / 2, .004, .018)], .0055, 5, mat), K.cyl((-w * .36, .017, -.022), (w * .36, .017, -.022), .009, seg=7, bev=0, mat=mat)]
@@ -579,8 +577,8 @@ def case(L=.80, W=.58, H=.40, seed=0, col="33383d", lid=.30, name="RADIO SET", r
     for i in range(ribs):                                          # moulded ribs run up the long sides and over the lid
         x = (i - (ribs - 1) / 2) * (L - .16) / max(1, ribs - 1)
         for s in (1, -1):
-            o.append(K.box((x, s * (W / 2 + .001), (zs - .02) / 2 + .010), (.030, .014, zs - .050), .005, 0, seg=1))
-            o.append(K.box((x, s * (W / 2 - .002), (zs + H) / 2 + .002), (.030, .014, H - zs - .040), .005, 0, seg=1))
+            o.append(K.box((x, s * (W / 2 + .001), (zs - .02) / 2 + .010), (.030, .014, zs - .050), 0, 0))
+            o.append(K.box((x, s * (W / 2 - .002), (zs + H) / 2 + .002), (.030, .014, H - zs - .040), 0, 0))
         o.append(K.box((x, 0, H - .005), (.030, W - .10, .010), .004, 0, seg=1))
     for s in (1, -1):
         for x in ((-L * .30, L * .30) if L > .5 else (0,)):
@@ -656,10 +654,13 @@ def crate(L, W, H, seed=0, set="cargo_c", frame=.022, stencil=("SPARE PARTS", "G
         for z in (sk + fw / 2, H - fw / 2):
             b(L, fw, frame, T((0, s * (W / 2 - frame), z)) @ R(-90 * s, "X"), nails=[(x * L, d) for x in (-.47, -.2, .2, .47) for d in (-.018, .018)])
             b(W - 2 * frame - .001, fw, frame, T((s * (L / 2 - frame), 0, z)) @ R(90) @ R(90 * s, "X"), nails=[(x * W, d) for x in (-.4, 0, .4) for d in (-.018, .018)])
-        for x in ((-1, 0, 1) if L > .9 else (-1, 1)):
-            b(H - sk - 2 * fw - .001, fw, frame, T((x * (L / 2 - fw / 2), s * (W / 2 - frame), (sk + H) / 2)) @ R(90, "Y") @ R(-90 * s if False else 0, "X") @ (R(90 * s, "X")), nails=[(d * (H - sk - 2 * fw) * .44, e) for d in (-1, 1) for e in (-.018, .018)])
+        up = H - sk - 2 * fw - .001
+        for x in ((-1, 0, 1) if L > .9 else (-1, 1)):              # stiles: length down, face outward
+            b(up, fw, frame, T((x * (L / 2 - fw / 2), s * (W / 2 - frame), (sk + H) / 2)) @ Matrix(((0, -s, 0, 0), (0, 0, s, 0), (-1, 0, 0, 0), (0, 0, 0, 1))), nails=[(d * up * .44, e) for d in (-1, 1) for e in (-.018, .018)])
         for y in (-1, 1):
-            b(H - sk - 2 * fw - .001, fw, frame, T((s * (L / 2 - frame), y * (W / 2 - frame - fw / 2 - .001), (sk + H) / 2)) @ R(90, "Y") @ R(90 if s > 0 else -90, "Z") @ Matrix() if False else T((s * (L / 2 - frame), y * (W / 2 - frame - fw / 2 - .001), (sk + H) / 2)) @ Matrix(((0, 0, s, 0), (0, s, 0, 0), (-1, 0, 0, 0), (0, 0, 0, 1))))
+            b(up, fw, frame, T((s * (L / 2 - frame), y * (W / 2 - frame - fw / 2 - .001), (sk + H) / 2)) @ Matrix(((0, 0, s, 0), (0, s, 0, 0), (-1, 0, 0, 0), (0, 0, 0, 1))))
+        if rope:                                                   # cleat the rope handle is spliced through
+            b(W - 2 * frame - 2 * fw - .004, .070, frame, T((s * (L / 2 - frame), 0, sk + (H - sk) * .70)) @ R(90) @ R(90 * s, "X"), nails=[(d, e) for d in (-.15, .15) for e in (-.018, .018)])
         b(L - .002, fw, frame, T((0, s * (W / 2 - fw / 2 - .001), H - frame)), nails=[(x * L, d) for x in (-.46, 0, .46) for d in (-.018, .018)])
     k = max(2, round((L - .1) / .45))
     for i in range(k):

@@ -92,15 +92,15 @@ def _join(obs, name):
     return obs[0]
 
 
-def bake_ao(groups, blockers, out, n=1024, samples=32, distance=1.2):
-    """Ambient occlusion with Cycles. groups: {set name: objects}; blockers: objects that shade others.
+def bake_ao(groups, blockers, out, n=1024, samples=32, distance=1.2, near=.22):
+    """Ambient occlusion with Cycles, baked twice: near contact, and the wide surroundings. A closed cabin is fully enclosed on the wide scale, which would
+    make it black, so the wide part only darkens to 45 %. groups: {set name: objects}; blockers: objects that shade others.
 
     Parts are merged first, because Blender rebuilds the scene for every baked object. The scene is not usable afterwards."""
     sc = bpy.context.scene
     sc.render.engine, sc.cycles.device, sc.cycles.samples = "CYCLES", "CPU", samples
     sc.render.use_persistent_data = True
     sc.world = sc.world or bpy.data.worlds.new("w")
-    sc.world.light_settings.distance = distance
     todo = []
     for name, obs in groups.items():
         for solid in (True, False):
@@ -112,7 +112,9 @@ def bake_ao(groups, blockers, out, n=1024, samples=32, distance=1.2):
     for o in bpy.data.objects:
         if o.type == "MESH" and (o not in merged or o.name.endswith("False")):
             o.hide_render = o.hide_viewport = True
-    for name in groups:
+    got = {}
+    for (reach, count), name in [(r, g) for r in ((near, max(16, samples // 2)), (distance, samples)) for g in groups]:
+        sc.world.light_settings.distance, sc.cycles.samples = reach, count
         im = bpy.data.images.new("bake_" + name, n, n, float_buffer=True, is_data=True)
         for nm, solid, o in todo:
             if nm != name:
@@ -130,5 +132,7 @@ def bake_ao(groups, blockers, out, n=1024, samples=32, distance=1.2):
             o.hide_render = o.hide_viewport = not solid
         a = np.empty(n * n * 4, np.float32)
         im.pixels.foreach_get(a)
-        np.save(out / f"ao_{name}.npy", a.reshape(n, n, 4)[::-1, :, 0].astype(np.float16))
+        a = a.reshape(n, n, 4)[::-1, :, 0].copy()
+        got[name] = got[name] * (.45 + .55 * a) if name in got else a
+        np.save(out / f"ao_{name}.npy", got[name].astype(np.float16))
         bpy.data.images.remove(im)

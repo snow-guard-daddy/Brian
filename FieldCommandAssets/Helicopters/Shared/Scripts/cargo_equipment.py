@@ -90,7 +90,7 @@ def binder():
         return Item([K.transform(x, m) for x in o], "steel", "forged", "cargo_equip", 9, col="8c2f1e", scale=1.4)
     for s in (1, -1):
         a, b = V((s * .215, 0, z)), V((s * .86, 0, z))
-        ob, reg = chain(a, b, .054, .038, .0056)
+        ob, reg = chain(a, b, .054, .038, .0056, seg=(10, 5))
         ld.put(Item(ob, "steel", set="cargo_equip", regions=reg, scale=1.4))
         ld.put(hook(T((s * .858, 0, z)) @ R(0 if s > 0 else 180) @ R(90, "X")))
         ld.put(hook(T((s * .150, 0, z)) @ R(0 if s > 0 else 180)))

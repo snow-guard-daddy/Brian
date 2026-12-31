@@ -17,7 +17,8 @@ def paint(c):
         i = c.at(f"Armor_{side}", mat="paint")
         c.text(i, ["CREW ARMOR"], (.54, .955), .018, v)
         i = c.at("Ammo_Containers", mat="crate")
-        c.text(i, ["7.62 MM LINKED", "1500 RDS"], (-.46, 1.02), .034, v, colour=YELLOW_INK), c.text(i, ["DUMMY AMMUNITION"], (-.46, .895), .016, v, colour=WHITE_INK)
+        c.text(i, ["7.62 MM", "LINKED"], (-.46 + .085, 1.02), .024, v, colour=YELLOW_INK), c.text(i, ["1500", "RDS"], (-.46 - .085, 1.02), .024, v, colour=YELLOW_INK)
+        c.text(i, ["DUMMY", "AMMUNITION"], (-.46 + .085, .900), .012, v, colour=WHITE_INK), c.text(i, ["BOX 2 OF 4"], (-.46 - .085, .900), .012, v, colour=WHITE_INK)
         i = c.at(f"GunBarrels_{side}")
         c.blend(i, lin("3a3f4a"), .5 * smooth(.45, .8, c.P[i, 0]), .40)                      # heat-tinted muzzles
         c.blend(i, lin("12110f"), .8 * smooth(.74, .80, c.P[i, 0]), .8)

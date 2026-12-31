@@ -217,6 +217,8 @@ def hide(obs, fixed, ground):
             nrm, c = p.normal, p.center
             u, w, _ = K._frame(nrm)
             pts = [c] + [c.lerp(o.data.vertices[i].co, .82) for i in p.vertices]
+            if len(p.vertices) > 4 or p.area > .05:
+                pts += [c.lerp(o.data.vertices[i].co, k) for i in p.vertices for k in (.25, .55, .95)]
             if len(p.vertices) == 4 and p.area > .02:
                 q = [o.data.vertices[i].co for i in p.vertices]
                 pts += [q[i].lerp(q[(i + 1) % 4], .5).lerp(c, .12) for i in range(4)] + [c.lerp(x, .45) for x in q]

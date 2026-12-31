@@ -353,8 +353,9 @@ UPPER_A = [at_s(6.755, 2.80), (6.405, 2.80), (6.255, 2.55), (6.40, 2.185), at_s(
 UPPER_B = [(6.32, 2.80), (6.08, 2.80), (5.965, 2.565), (6.105, 2.185), (6.325, 2.185), (6.18, 2.55)]
 LOWER = [at_s(6.755, 2.115), (6.14, 2.115), (6.395, 1.485), at_s(6.755, 1.485)]
 PILOT_DOOR = [at_s(6.805, 2.847), (6.045, 2.847), (5.905, 2.567), (6.06, 2.15), (6.345, 1.435), at_s(6.805, 1.435)]
-_chin = [(6.99, 2.185), (7.24, 2.105), (7.50, 1.945), (7.68, 1.78), (7.752, 1.62), (7.705, 1.48), (7.56, 1.355)]
-CHIN = [(6.905, 2.16)] + [(p.x, p.y) for p in K.spline([(x, z, 0) for x, z in _chin], 22)] + [at_s(6.878, 1.235)]
+CHIN = [at_s(6.878, 2.160), (8.4, 2.160), (8.4, .70), at_s(6.878, .70)]
+_edge = [(p.x, p.y) for p in K.spline([(y, z, 0) for y, z in ((1.10, 2.235), (.94, 2.105), (.755, 1.955), (.565, 1.79), (.405, 1.63), (.305, 1.50))], 14)]
+CHIN_FRONT = [(1.7, 2.45)] + _edge + [(.290, 1.44), (.290, .6), (1.7, .6)]
 CENTRE_PANE = [(-.205, 2.440), (.205, 2.440), (.205, 2.80), (-.205, 2.80)]
 SIDE_PANE = [(.272, 2.438), (.50, 2.431), (.75, 2.414), (.95, 2.386), (1.055, 2.368), (.957, 2.80), (.272, 2.80)]
 BROW_SIDE = [(6.150, 2.888), (6.168, 2.99), (6.24, 3.12), (6.40, 3.40), (7.20, 3.40), (7.20, 2.864), (6.62, 2.864), (6.52, 2.888)]
@@ -380,8 +381,8 @@ def front_cut(p, r, g=0.0, x=(6.35, 7.7), s=1):
 
 
 def chin_cut(s, g):
-    q = [(a, b) for a, b in CHIN]
-    return K.prism(K.offset_poly(q, g) if g else q, "xz", *sorted((s * (.30 - g), s * 1.7)))
+    """Chin window: its inboard edge is drawn in the front view, the rear edge follows the slanted post."""
+    return K.boolean(front_cut(CHIN_FRONT, .035, g, (6.3, 8.3), s), side_cut(CHIN, .03, s, g, (.1, 1.7)), "INTERSECT")
 
 
 def brow_cut(s, g):
@@ -506,10 +507,10 @@ def pod_out(x):
 
 def pod_section(x, d=0.0):
     """Outer curve of the left pod, from its top seam down and round to the belly."""
-    top, bot, zc = float(cv(POD_TOP, x)), float(cv(POD_BOTTOM, x)), 1.36
+    top, bot, zc = float(cv(POD_TOP, x)), float(cv(POD_BOTTOM, x)), 1.40
     y0, a = 1.262, (D.SPONSON["half_w"] - 1.262) * pod_out(x) + .004 + d
     zc = min(zc, bot + .55 * (top - bot))
-    up = _arc(a, zc, top - zc + d, 2.25, 0, math.pi / 2, 15)[::-1]
+    up = _arc(a, zc, top - zc + d, 1.95, 0, math.pi / 2, 15)[::-1]
     dn = _arc(a, zc, bot - zc - d, 7 if x > -4.3 else float(np.interp(x, [-5.42, -4.3], [3, 7])), 0, math.pi / 2, 14)[1:]
     return [(y0 + y, z) for y, z in np.vstack([up, dn])]
 
@@ -1270,11 +1271,11 @@ def nose_fittings(S):
     o, g = [], []
     for s in (1, -1):
         # Pitot-static probe on its cone, radar-warning antenna above it
-        p, n = S.cast((9, s * .60, 1.945), (-1, 0, 0))
+        p, n = S.cast((9, s * .545, 1.955), (-1, 0, 0))
         d = V((1, 0, .035)).normalized()
         o += [lathe([(.078, -.05), (.078, .0), (.066, .02), (.048, .075), (.030, .125), (.024, .150), (.0, .15)], p, (d * .75 + n * .25).normalized(), 28, 0), cyl(p + d * .10 + n * .02, p + d * .44 + n * .02, .0165, .0125, seg=16, mat=BARE, bev=.003), cyl(p + d * .438 + n * .02, p + d * .4405 + n * .02, .006, seg=10, mat=SEAL, bev=0), cyl(p + d * .15 + n * .02, p + d * .175 + n * .02, .022, seg=16, mat=DARK)]
-        o += [pad((p, n), .19, .17, .005, .002), *bolts([p + frame(n) @ V((a * .08, b * .07, .005)) for a in (1, -1) for b in (1, -1)], n, .005, .002, BARE)]
-        p, n = S.cast((9, s * .70, 2.125), (-1, 0, 0))
+        o += [pad((p, n), .165, .165, .005, .002), *bolts([p + frame(n) @ V((a * .070, b * .070, .005)) for a in (1, -1) for b in (1, -1)], n, .005, .002, BARE)]
+        p, n = S.cast((9, s * .68, 2.135), (-1, 0, 0))
         d = V((.72, s * .60, .10)).normalized()
         o += [lathe([(.082, -.09), (.078, .0), (.064, .030), (.055, .040), (0, .040)], p, d, 28, 0), lathe([(.046, .035), (.046, .068), (.040, .078), (0, .080)], p, d, 24, DARK)] + [box(p + frame(d) @ R3(t, "Z") @ V((.046, 0, .055)), (.006, .008, .024), .001, DARK, frame(d) @ R3(t, "Z"), 1) for t in range(0, 360, 30)]
         # Windscreen wiper: motor boss on the header, arm, blade lying on the glass
@@ -1432,21 +1433,21 @@ def stair_parts(S):
         o.append(K.plate(poly_, "yz", x, .008, .001, 0))
     p, n = S.side(4.52, 1.70, -1)
     o += latch((p, n), (1, 0, 0), .08, .036)
-    for x in (D.DOOR_X[0] + .14, D.DOOR_X[1] - .14):
+    for x in (min(D.DOOR_X) + .14, max(D.DOOR_X) - .14):
         o += hinge(S.side(x, D.DOOR_Z[0] + .022, -1), .14, up=(1, 0, 0), leaf=.026)
     return o
 
 
 def hatch_parts(S):
     o = []
-    for x in (D.DOOR_X[0] + .16, D.DOOR_X[1] - .16):                   # goose-neck hinges inside
+    for x in (min(D.DOOR_X) + .16, max(D.DOOR_X) - .16):                   # goose-neck hinges inside
         y = -half_width(4.5, 2.70) + SKIN
         o += [K.pipe([(x, y + .012, 2.52), (x, y + .045, 2.60), (x, y + .055, 2.72), (HATCH_HINGE[0] + x - 4.79, HATCH_HINGE[1], HATCH_HINGE[2])], .013, 10, DARK), box((x, y + .006, 2.50), (.05, .014, .10), .004, 0)]
     p, n = S.side(4.79, 1.90, -1)
     o += [pad((p, n), .20, .06, .005, .002), box(p + n * .014, (.13, .016, .022), .006, DARK, frame(n)), cyl(p, p + n * .016, .014, seg=14, mat=DARK)]
     y = -half_width(4.5, 1.92) + SKIN
     o += handle((V((4.79, y, 1.95)), V((0, 1, 0))), .30, turn=90)
-    for x in (D.DOOR_X[0] + .05, D.DOOR_X[1] - .05):                   # stiffeners on the inner face
+    for x in (min(D.DOOR_X) + .05, max(D.DOOR_X) - .05):                   # stiffeners on the inner face
         o.append(K.sweep([(-.016, -.004), (.016, -.004), (.016, .016), (-.016, .016)], [(x, -half_width(4.5, z) + SKIN + .004, z) for z in np.linspace(1.86, 2.66, 9)], INTERIOR, (0, 1, 0)))
     return o
 
@@ -1848,8 +1849,8 @@ def paint_shell(c):
         for a in (1, -1):
             f = nose[(c.P[nose, 1] * a > .1) & (c.P[nose, 0] > 6.6) & (c.P[nose, 2] > 2.3)]
             row(c, f, [(a * y, z) for y, z in poly(SIDE_PANE, g, .03)], "front", st)
-            row(c, nose[c.P[nose, 1] * a > .45], poly(BROW_SIDE[:3] + [(6.40, 3.16), (6.95, 2.888)], .015, .03), "side", st)
-            row(c, nose[(c.P[nose, 1] * a > .2)], K.offset_poly(CHIN, .017), "side", .040)
+            row(c, nose[c.P[nose, 1] * a > .45], poly(BROW_SIDE[:3] + [(6.40, 3.16), (6.95, 2.864), (6.62, 2.864), (6.52, 2.888)], .015, .03), "side", st)
+            row(c, nose[(c.P[nose, 1] * a > .2) & (c.P[nose, 0] > 6.95) & (c.N[nose, 0] > .15)], [(a * y, z) for y, z in K.offset_poly(CHIN_FRONT, .017)[1:-2]], "front", .040, False), row(c, nose[c.P[nose, 1] * a > .28], [at_s(6.861, 2.18), at_s(6.861, .9)], "side", .040, False)
         row(c, nose[c.P[nose, 0] > 6.8], poly(CENTRE_PANE, g, .02), "front", st)
     row(c, nose, poly(PILOT_DOOR, .018, .05), "side", .055), row(c, nose, poly(PILOT_DOOR, -.012, .05), "side", .055)
     # Access panels, each side its own set

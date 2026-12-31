@@ -4,7 +4,7 @@
     python texture.py mh6                  every set, full size
     python texture.py mh6 hull,panel 2048  some sets, quick draft
 
-Per set, in the asset's Textures folder:
+Per set, in the asset's Textures folder (FC_FINAL=1) or in $FC_CACHE/tex (drafts):
   T_<asset>_<set>_BaseColor_<scheme>.png   sRGB, one per paint scheme (only one if the set has no paint)
   T_<asset>_<set>_Normal.png               OpenGL (+Y up): turn on Flip Green Channel in Unreal
   T_<asset>_<set>_ORM.png                  occlusion, roughness, metallic (linear)
@@ -68,6 +68,7 @@ def paint(key, name, size=None):
     c.weather(**getattr(liv, "WEATHER", {}))
     liv.late(c)
     c.joints()
+    paths.claim(key)
     out = paths.textures(key)
     out.mkdir(parents=True, exist_ok=True)
     stem = f"T_{paths.NAME[key]}_{name}"
