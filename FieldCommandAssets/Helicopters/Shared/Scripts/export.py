@@ -30,7 +30,7 @@ import bmesh                                            # noqa: E402
 import numpy as np                                      # noqa: E402
 from mathutils import Matrix, Vector                    # noqa: E402
 from PIL import Image                                   # noqa: E402
-from fc import kit, materials, model, paths, rig, textured  # noqa: E402
+from fc import kit, materials, model, paths, rig, textured, uv  # noqa: E402
 
 CM = 100.0
 # share of triangles kept, and the smallest loose piece (metres across) still shown
@@ -52,11 +52,23 @@ class Job:
         for o in bpy.data.objects:
             o.hide_viewport = o.hide_render = False
         if tex:
+            self.match()
             textured.apply(self.meshes, self.key, scheme)
         for mt in bpy.data.materials:
             if mt.name in materials.GLASS or mt.name == "rotor_blur":
                 mt.name = {"glass": "M_Glass", "glass_dark": "M_Glass_Dark", "rotor_blur": "M_RotorBlur"}[mt.name]
         self.arm = bpy.data.objects.get("Armature")
+
+    def match(self):
+        """The painted sheets must belong to exactly this unwrapped model."""
+        sets = {}
+        for o in self.meshes:
+            if o["set"] not in ("fx", "glass"):
+                sets.setdefault((o.get("owner", self.key), o["set"]), []).append(o)
+        for (k, s), objs in sets.items():
+            f = paths.CACHE / f"ao_{k}" / f"{s}.json"
+            if not f.exists() or json.loads(f.read_text()).get("layout") != uv.fingerprint(objs):
+                sys.exit(f"{self.key}: texture set {k}/{s} was painted for another build of the model. Run texture.py {k} {s}")
 
     def parts(self, module, level=0):
         """Folder of a module's file. Cargo is sorted by resource; an aircraft keeps its modules together."""

@@ -349,6 +349,9 @@ def loop_round(tri, axis, v, half, off, step=30, tol=.002):
 STRAP_LONG, STRAP_SHORT = 14, 8
 
 
+BENDS = (.075, .040, .020, .009, .004)                           # length classes of the short pieces round a corner
+
+
 def ribbon(pn, axis, width, thick, cls, closed=True, mat=0, look="strap", step=.16, **p):
     """Flat band through (point, normal) pairs, cut into pieces that share texels. axis: direction across the band."""
     ax = V(axis).normalized()
@@ -360,22 +363,25 @@ def ribbon(pn, axis, width, thick, cls, closed=True, mat=0, look="strap", step=.
         seq += [(a.lerp(b, j / k), na.lerp(nb, j / k).normalized()) for j in range(k)]
     if not closed:
         seq.append(pn[-1])
+    if sum((seq[i + 1][0] - seq[i][0]).cross(ax).dot(seq[i][1]) for i in range(len(seq) - 1)) < 0:
+        ax = -ax                                           # always the same handedness, or the shared texels land turned by 90 degrees on every other strap
     w, t = ax * width / 2, thick / 2
     vs = [q for c, nn in seq for q in (c - w - nn * t, c + w - nn * t, c + w + nn * t, c - w + nn * t)]
     m = len(seq)
     fs, ids, reg = [], [], []
-    base, new = fids(cls, (STRAP_LONG + STRAP_SHORT) * 4 + 2)
-    cnt = {0: 0, 1: 0}
+    total = STRAP_LONG + STRAP_SHORT * len(BENDS)
+    base, new = fids(cls, total * 4 + 2)
+    cnt = [0] * (len(BENDS) + 1)
     for i in range(m if closed else m - 1):
         j = (i + 1) % m
         d = seq[j][0] - seq[i][0]
-        s = 0 if d.length > step * .45 else 1
-        per = (STRAP_LONG, STRAP_SHORT)[s]
+        s = sum(d.length < b for b in BENDS)                 # pieces only share texels with pieces of about their own length
+        per = STRAP_SHORT if s else STRAP_LONG
         c = cnt[s]
         cnt[s] += 1
         for f in range(4):
             fs.append((i * 4 + f, i * 4 + (f + 1) % 4, j * 4 + (f + 1) % 4, j * 4 + f))
-            ids.append(base + (s * STRAP_LONG + c % per) * 4 + f)
+            ids.append(base + ((STRAP_LONG + (s - 1) * STRAP_SHORT if s else 0) + c % per) * 4 + f)
         if d.length > 1e-5:                                # any copy may turn out to own the texels, so each piece says which way the webbing runs
             nn = ((seq[i][1] + seq[j][1]) - d.normalized() * d.normalized().dot(seq[i][1] + seq[j][1])).normalized()
             yy = (ax - d.normalized() * d.normalized().dot(ax)).normalized()
@@ -384,7 +390,7 @@ def ribbon(pn, axis, width, thick, cls, closed=True, mat=0, look="strap", step=.
             reg.append(region(look, (0, -width / 2, -thick), (d.length, width / 2, thick), mm, c % per, s0=float(c % per * step), w=width, **p))
     if not closed:
         fs += [(0, 1, 2, 3), ((m - 1) * 4 + 3, (m - 1) * 4 + 2, (m - 1) * 4 + 1, (m - 1) * 4)]
-        ids += [base + (STRAP_LONG + STRAP_SHORT) * 4, base + (STRAP_LONG + STRAP_SHORT) * 4 + 1]
+        ids += [base + total * 4, base + total * 4 + 1]
     me = bpy.data.meshes.new("ribbon")
     me.from_pydata(vs, [], fs)
     ob = bpy.data.objects.new("ribbon", me)

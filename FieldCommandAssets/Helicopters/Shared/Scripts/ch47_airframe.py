@@ -1961,7 +1961,7 @@ def paint_marks(c):
     engine_ = c.at("Engine_?_Cowl", "Engine_?_Intake", mat="paint")
     tri, arr, cor = triangle(), arrow(), corners()
     for v, s in (("left", 1), ("right", -1)):
-        c.text(pod, "UNITED STATES ARMY", (.10, 1.63), .165, v)
+        c.text(pod, "UNITED STATES ARMY", (.10, 1.49), .165, v)
         c.text(pr, SERIAL, (-6.90, 5.17), .150, v)
         fw = lambda a: a if s > 0 else [t.replace("<", ">") for t in a]
         # Emergency exits and rescue
@@ -1972,15 +1972,15 @@ def paint_marks(c):
         x = 5.76
         c.image(both, arr if s < 0 else arr[:, ::-1], (x if s < 0 else 5.72, 1.70 if s < 0 else 1.76), (.30, .105), v, YEL, .9, .6)
         c.text(both, "RESCUE", (5.755 if s < 0 else 5.735, 1.70 if s < 0 else 1.76), .038, v, lin("191a17"))
-        c.text(both, ["EXIT RELEASE", "PULL HANDLE  PUSH DOOR OUT"], (5.76, 2.12), .046, v)
+        c.text(both, ["EXIT RELEASE", "PULL HANDLE", "PUSH DOOR"], (5.76, 2.11), .066, v)
         c.text(door, ["PULL TO", "OPEN"], (6.10, 2.150), .026, v) if False else None
-        c.text(both, ["DANGER", "ROTOR DROOPS", "KEEP LOW"], (5.74, 2.68), .056, v, WARN)
-        c.text(both, ["US ARMY CH-47F", SERIAL.replace("-", " - "), "JP-8  MIL-DTL-83133"], (6.17, 1.285), .056, v)
+        c.text(both, ["DANGER", "ROTOR DROOPS", "KEEP LOW"], (5.66, 2.60), .062, v, WARN)
+        c.text(both, ["US ARMY CH-47F", SERIAL, "FUEL JP-8"], (6.12, 1.285), .056, v)
         c.text(both, ["STATIC PORT", "KEEP CLEAR"], (6.64, 1.095), .024, v)
         c.text(both, ["JACK", "POINT"], (3.92 if s > 0 else 3.72, 2.30), .040, v)
         for x in (4.0, 1.6, -.9, -3.9):
             c.text(both, ["GROUND HERE"], (x, 2.135), .017, v)
-        c.image(both, tri, (-5.36, 2.86), (.12, .11), v, WARN, .95, .55), c.text(both, ["DANGER", "FLARES", "NO TOUCH"], (-5.34, 2.72), .070, v, WARN)
+        c.image(both, tri, (-6.22, 2.75), (.11, .10), v, WARN, .95, .55), c.text(both, ["DANGER", "FLARES", "NO TOUCH"], (-6.22, 2.62), .066, v, WARN)
         c.text(both, ["DRAIN", "DAILY"], (-3.95, 2.40), .035, v)
         # Fuel pods
         for x in (3.02, .92, -2.42):
@@ -2087,8 +2087,8 @@ def late_hull(c):
         r = np.hypot(np.abs(q[:, 1]) - e["y"], q[:, 2] - e["z"])
         out = (r > .2355) & (np.abs(c.N[x, 0]) < .97)
         t, n = q[:, 0], fbm(q, (9, 5, 5), 3, 60)
-        c.blend(x, lin("6f675b"), .8 * out, .50, 1)
-        for a, w, col, k in ((-5.84, .05, "6b5136", .75), (-5.96, .035, "7a6a8c", .45), (-6.04, .04, "6f8296", .55), (-6.13, .04, "8a6a42", .60), (-6.22, .03, "4a4152", .55)):
+        c.blend(x, lin("5f594f"), .8 * out, .50, 1)
+        for a, w, col, k in ((-5.84, .06, "5d4a36", .60), (-5.97, .045, "625a68", .30), (-6.06, .05, "5d6872", .35), (-6.15, .05, "6d583d", .45), (-6.23, .03, "3d3840", .45)):
             c.blend(x, lin(col), out * np.exp(-((t - a - (n - .5) * .05) / w) ** 2) * k, .48)
         c.blend(x, lin("1b1815"), .82 * (~out) * smooth(-6.26, -6.05, t), .85, .2)
     # Fluids
@@ -2121,11 +2121,11 @@ def late_hull(c):
         t = smooth(.52, .66, fbm(q, (14, 40, 60), 4, seed))
         c.blend(i, lin("76776d"), .55 * k * smooth(.38, .6, fbm(q, 18, 3, seed + 1)) * amount, .48), c.blend(i, alu, k * t * amount, .38, 1)
     R = c.at("Shell_Fwd", "Door_Right*", mat=["paint", "interior"], where=lambda P, N: P[:, 1] < -.8)
-    scuff(R, (4.40, 5.18, .985, 1.055)), scuff(R, (5.22, 5.27, 1.55, 2.05), .45)
+    scuff(R, (4.40, 5.18, .985, 1.055), .6), scuff(R, (5.22, 5.27, 1.55, 2.05), .22)
     for s, zs in ((-1, (1.38, 1.86, 2.36)), (1, (1.40, 2.36))):
         j = sh[(P[sh, 1] * s > 0) & (P[sh, 0] > 5.3) & (P[sh, 0] < 5.9)]
         for z in zs:
-            scuff(j, (5.53, 5.70, z - .16, z - .06), .55, 65)
+            scuff(j, (5.53, 5.70, z - .16, z - .06), .28, 65)
     for s in (1, -1):
         d_ = c.at("Door_Left_Cockpit" if s > 0 else "Door_Right_Cockpit", mat="paint")
         scuff(d_, (6.18, 6.42, 2.12, 2.19), .5, 67)
@@ -2133,7 +2133,7 @@ def late_hull(c):
         c.footwear(pod, [(3.2, s * 1.42), (.8, s * 1.42)], .16, .20), c.footwear(pod, [(-3.4, s * 1.42), (-4.8, s * 1.42)], .16, .20)
         c.footwear(c.at("Shell_Aft", mat="paint"), [(-5.4, s * .80), (-7.2, s * .55)], .25, .10)
     inc = c.at("Engine_?_Intake", mat="paint", where=lambda P, N: P[:, 0] > -4.42)
-    c.blend(inc, lin("7d7f74"), .5 * smooth(.62, .74, fbm(P[inc], 60, 3, 70)), .5)                                          # stone chips
+    c.blend(inc, lin("7d7f74"), .20 * smooth(.74, .80, fbm(P[inc], 130, 3, 70)), .5)                                          # stone chips
 
 
 def late_rotor(c):
@@ -2143,7 +2143,8 @@ def late_rotor(c):
             n = f"Blade_{which}_{b}"
             if len(c.at(n)):
                 sh = V(a) if which == "Front" else -V(a)             # the canvas finds the leading edge as shaft x span
-                c.blade(n, h, blade_dir(which, b), sh, (.235, .985), .085)
+                i, _, chord = c.blade(n, h, blade_dir(which, b), sh, (.235, .985), .085)
+                c.blend(i[chord < .083], lin("5f5e5a"), .55, .48)                       # calmer than bare sand polish; the bright flecks flicker at a distance
     i = c.at("Rotor_*_Hub", "Blade_Root_*", mat="metal_dark")
     q = c.P[i]
     c.blend(i, lin("2f2618"), .45 * smooth(.55, .75, fbm(q, 14, 4, 71)), .34)                                             # grease thrown from the bearings

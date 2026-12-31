@@ -120,7 +120,7 @@ def planks():
                 for e in (-1, 1):
                     q = Vector((PX + k * .150, y + e * .066, PZ - .054))
                     o += [K.cyl(q + Vector((0, 0, .022)), q + Vector((0, 0, -.014)), .0062, seg=12, mat=BARE), K.cyl(q + Vector((0, 0, -.014)), q + Vector((0, 0, -.020)), .012, seg=14, mat=RUBBER), K.cyl(q + Vector((0, 0, .008)), q + Vector((0, 0, .015)), .010, seg=6, mat=BARE)]
-                o += K.bolts([(PX + k * .085, y + e * .020, PZ + .031) for e in (-1, 1)], (0, 0, 1), .007, .007)
+                o += K.bolts([(PX + k * .085, y + e * .020, PZ + .026 * (1 - .28 * max(0, abs(y + e * .020) - 1.05) / .47)) for e in (-1, 1)], (0, 0, 1), .007, .007)
         # cable run along the front spar with clips
         run = K.spline([(PX + .160, s * .50, PZ + .01), (PX + .163, s * .75, PZ + .006), (PX + .161, s * 1.0, PZ + .010), (PX + .162, s * 1.25, PZ + .004), (PX + .10, s * POD_Y, PZ - .03)], 26)
         o.append(K.pipe(run, .0065, 8, RUBBER))
@@ -145,7 +145,7 @@ def gun(s):
         o += [K.box((x, y, z + .080), (.036, .064, .034), .005, DARK), K.cyl((x, y - .040, z + .092), (x, y + .040, z + .092), .008, seg=12, mat=BARE)]
     o += [K.box((.0925, y, z + .112), (.330, .044, .022), .005, DARK), *lug(PX + .10 + .02, y, z + .130), *lug(PX + .30, y, z + .130)]
     o += [K.lathe([(.060, 0), (.074, 0), (.074, .020), (.060, .020)], (.200, y, z), X, 36, BARE)]
-    o += K.bolts(K.ring_points((.2855, y, z), X, .040, 0), X) + K.bolts([(x, y + .034, z + .115) for x in (-.05, .02, .16, .23)], (0, 1, 0), .005, .004)
+    o += K.bolts(K.ring_points((.2855, y, z), X, .040, 0), X) + K.bolts([(x, y + .022, z + .115) for x in (-.05, .02, .16, .23)], (0, 1, 0), .005, .004)
     # flexible feed chute: overlapping links from the feeder back over the door sill into the cabin
     path = K.spline([(.045, y - .118, z + .008), (.060, y - .165, z + .070), (.062, .748, PZ + .015), (.005, .690, PZ + .085), (-.075, .615, PZ + .108), (-.165, .53, PZ + .110), (-.24, .44, PZ + .090)], 48)
     o += chute(path)
@@ -186,7 +186,7 @@ def pod():
         o.append(K.lathe([(.0348, 0), (.0385, 0), (.0385, .006), (.0348, .006)], (x0 + 1.262, y + a, z + b), X, 26, BARE))
         if i not in (2, 5):
             o.append(K.lathe([(0, -.36), (.0335, -.36), (.0340, -.10), (.0300, -.055), (.0190, -.015), (.0100, .002), (.0070, .004), (0, .004)], (x0 + 1.262 - .012, y + a, z + b), X, 24, (0, YELLOW, 0, 0, DARK, YELLOW, 0)[i]))
-        o += [K.lathe([(0, 0), (.022, 0), (.024, .010), (.012, .022), (0, .022)], (x0 + .150, y + a, z + b), (-1, 0, 0), 18, BARE)]
+        o += [K.lathe([(0, 0), (.022, 0), (.024, .010), (.012, .022), (0, .022)], (x0 + .161, y + a, z + b), (-1, 0, 0), 18, BARE)]
     for x in (.16, .52, .90):
         o.append(K.lathe([(r - .001, 0), (r + .0035, .002), (r + .0035, .020), (r - .001, .022)], (x0 + x, y, z), X, 56, 0))
     for x in (.46, .82):
@@ -227,7 +227,7 @@ def ammo():
             o += [K.box(c + Vector((k, s * .223, 0)), (.022, .010, .290), .004, 0), K.box(c + Vector((.213, k, 0)), (.010, .022, .290), .004, 0)]
         for k in (-.13, .13):                       # over-centre latches and carrying handles
             o += [K.box(c + Vector((k, s * .232, .135)), (.034, .012, .062), .003, BARE), K.box(c + Vector((k, s * .238, .165)), (.026, .010, .018), .002, DARK)]
-        o.append(K.pipe([c + Vector((.216, -.07, .06)), c + Vector((.246, -.065, .06)), c + Vector((.246, .065, .06)), c + Vector((.216, .07, .06))], .007, 10, DARK))
+        o.append(K.pipe([c + Vector((.206, -.07, .06)), c + Vector((.246, -.065, .06)), c + Vector((.246, .065, .06)), c + Vector((.206, .07, .06))], .007, 10, DARK))
         o += [K.superbox(c + Vector((.10, s * .06, .196)), (.130, .130, .055), 5, DARK)]
         o += chute(K.spline([c + Vector((.10, s * .06, .20)), c + Vector((.13, s * .09, .245)), (-.27, s * .41, PZ + .175), (-.245, s * .438, PZ + .095)], 24))
         for a in (-.17, .17):

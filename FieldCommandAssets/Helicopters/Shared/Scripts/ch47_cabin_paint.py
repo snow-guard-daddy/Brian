@@ -459,7 +459,7 @@ def ramp(c):
         t, lw, lh = lettering.render(["UNFOLD AFT", "HOOK BEFORE FLIGHT"], 60)
         c.image(i, t, (0, 0), (.022 * lw, .022 * lh), (tuple(rp(D.RAMP_LEN - .20, yy + .12, .026)), rt, up), colour=PALE, alpha=.8)
     # skin outside
-    i = c.at("Ramp_Skin", "Ramp_SideBeams", "Ramp_CargoDoor", "RampBay_Ledges", mat="paint")
+    i = c.at("Ramp_Skin", "Ramp_SideBeams", "Ramp_CargoDoor", "Ramp_Ears", mat="paint")
     dn = i[c.N[i, 2] < -.3]
     c.plane(dn, "x", [-4.45, -5.05, -5.65, -6.17], rivets=.045, inset=.014)
     c.plane(dn, "x", [-6.72, -7.18], rivets=.045, inset=.014)
@@ -507,14 +507,15 @@ def ramp(c):
     c.blend(i, lin("4b4e48"), .9, .48)
 
 
-def floor_wear(c, i, mud=.0):
+def floor_wear(c, i, mud=.0, Q=None):
     """Weathering of the walked surfaces: finer and quieter than the general one, because the player looks at it all the time."""
     P, up = c.P[i], np.clip(c.N[i, 2], 0, 1)
+    Q = P if Q is None else Q                                                # positions in the plane of the floor, so that scratches run along it
     b, f, cav = fbm(P, 1.6, 4, 1), fbm(P, 46, 3, 3), 1 - c.ao[i]
     c.col[i] *= (1 + .26 * (b - .5) + .14 * (f - .5))[:, None]
     c.blend(i, lin("6f6d66"), (.30 + mud) * smooth(.45, .8, fbm(P, 7, 4, 19)) * up, .88, 0)
-    for sc, seed, a in (((5, 190, 190), 23, .45), ((190, 7, 190), 24, .22), ((30, 150, 150), 25, .30)):                                         # drag marks: mostly fore and aft
-        c.blend(i, lin("9b9c9a"), a * smooth(.745, .80, fbm(P, sc, 3, seed)) * smooth(.45, .65, fbm(P, 1.9, 3, seed)) * up, .40, .8)
+    for sc, seed, a in (((5, 190, 190), 23, .45), ((190, 7, 190), 24, .13), ((30, 150, 150), 25, .30)):                                         # drag marks: mostly fore and aft
+        c.blend(i, lin("9b9c9a"), a * smooth(.745, .80, fbm(Q, sc, 3, seed)) * smooth(.45, .65, fbm(P, 1.9, 3, seed)) * up, .40, .8)
     c.blend(i, lin("24211c"), np.clip(1.2 * cav, 0, .75), .85, 0)
     c.col[i] *= (1 - np.clip(.6 * cav ** 1.5, 0, .5))[:, None]
     c.rough[i] = np.clip(c.rough[i] + .16 * (f - .5) + .08 * (b - .5), .2, 1)
@@ -551,13 +552,13 @@ def late(c):
         if len(i):
             P = c.P[i]
             u, y, w = to_ramp(P)
-            floor_wear(c, i, .15)
+            floor_wear(c, i, .15, np.stack([u, y, w], 1).astype(np.float32))
             c.blend(i, lin("8b887f"), .30 * smooth(.62, .15, np.abs(y)) * smooth(.36, .68, fbm(P, (4, 12, 4), 4, 33)), .55, .4)
             c.blend(i, lin("7b6f5e"), .38 * smooth(.6, 2.3, u) * smooth(.3, .75, fbm(P, 6, 4, 8)), .9, 0)                                              # dried mud carried up from outside
             c.blend(i, lin("1a1713"), .65 * smooth(.13, .04, u) * smooth(.25, .6, fbm(P, 18, 3, 5)), .42, 0)
         i = c.at("Ramp_ToeFlaps", mat="floor")
         if len(i):
-            floor_wear(c, i, .25)
+            floor_wear(c, i, .25, np.stack(to_ramp(c.P[i]), 1).astype(np.float32))
         for pat in (("Ramp_HingeFixed",), ("Ramp_Hardware",), ("Ramp_ToeHardware",)):
             j = c.at(*pat, mat="metal_dark")
             c.blend(j, lin("1b1712"), .5 * smooth(.35, .7, fbm(c.P[j], 26, 3, 15)), .38, 0)

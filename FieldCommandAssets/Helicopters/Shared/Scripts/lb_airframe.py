@@ -297,7 +297,7 @@ def doors(m):
             else:
                 o += lever(.20, 1.02 - .035, s) + hinge(.985, 1.42, s, w=.045) + hinge(.985, 1.18, s, w=.045)
                 p, nn = surf(.30, 1.10, s, -.04)
-                o.append(K.pipe([p, p + Vector((.05, -s * .035, 0)), p + Vector((.20, -s * .035, 0)), p + Vector((.25, 0, 0))], .007, 10, DARK))      # pull handle inside
+                o.append(K.pipe([p + Vector((0, s * .013, 0)), p + Vector((.05, -s * .035, 0)), p + Vector((.20, -s * .035, 0)), p + Vector((.25, s * .013, 0))], .007, 10, DARK))      # pull handle inside
             m.part(n, o, n, module=n, inner="cockpit")
             g = layer(-.008, -.012)
             g = K.boolean(g, side_prism(K.offset_poly(win, .012), lo, hi, 0), "INTERSECT")
@@ -320,7 +320,7 @@ def nose(m):
     m.part("NoseFairing", a, "Fuselage")
     c, ax = Vector((1.800, 0, .955)), Vector((1, 0, -.15)).normalized()
     m.part("LandingLight", [K.lathe([(0, 0), (.058, 0), (.064, .006), (.064, .030), (.057, .034), (.055, .020), (.030, .006), (0, .004)], c, ax, 40, BARE), K.lathe([(0, .024), (.055, .021), (.055, .026), (0, .031)], c, ax, 40, WHITE),
-                            K.lathe([(0, 0), (.042, 0), (.042, .05), (.038, .05), (.038, .004), (0, .004)], (1.70, 0, 1.335), (1, 0, 0), 32, DARK), *[K.box((1.735, 0, 1.335 + k * .013), (.004, .078 * math.cos(k * .55), .003), 0, BARE) for k in (-2, -1, 0, 1, 2)]], "Fuselage", "metal_dark", "hull", lod=1)
+                            K.lathe([(0, 0), (.042, 0), (.042, .05), (.038, .05), (.038, .004), (0, .004)], (1.70, 0, 1.335), (1, 0, 0), 32, DARK), *[K.box((1.735, 0, 1.335 + k * .013), (.004, 2 * math.sqrt(.039 ** 2 - (k * .013) ** 2), .003), 0, BARE) for k in (-2, -1, 0, 1, 2)]], "Fuselage", "metal_dark", "hull", lod=1)
     # windscreen centre post and wire-strike cutters above and below
     cut = []
     up = R([(.02, 0), (.30, 0), (.17, .10), (.24, .215), (.205, .222), (.06, .06)], [0, 0, .01, .004, .004, .02], 4)
@@ -400,7 +400,7 @@ def engine(m):
     x = K.lathe([(.100, .0), (.112, .03), (.118, .28), (.124, .44), (.130, .52), (.1255, .52), (.119, .44), (.113, .28), (.107, .03), (.094, .0)], (-1.38, 0, 1.17), (-1, 0, -.02), 48, 0)
     m.part("Exhaust", [x, K.lathe([(0, .05), (.112, .05), (.112, .052), (0, .054)], (-1.38, 0, 1.17), (-1, 0, 0), 32, DARK), K.lathe([(0, .20), (.030, .10), (.042, .055), (0, .05)], (-1.38, 0, 1.17), (-1, 0, 0), 24, 0),
                        *[K.box((-1.45, math.cos(a) * .07, 1.17 + math.sin(a) * .07), (.05, .008, .09), .002, 0, Matrix.Rotation(-a + math.pi / 2, 3, "X")) for a in (.3, 2.4, 4.5)],
-                       K.lathe([(.131, .40), (.137, .40), (.137, .425), (.131, .425)], (-1.38, 0, 1.17), (-1, 0, -.02), 48, BARE)], "Fuselage", "exhaust", "engine")
+                       K.lathe([(.121, .40), (.137, .40), (.137, .425), (.121, .425)], (-1.38, 0, 1.17), (-1, 0, -.02), 48, BARE)], "Fuselage", "exhaust", "engine")
 
 
 def fin_loft(rows, thick=.11, mat=0):
@@ -440,7 +440,7 @@ def tail(m):
         e = K.bevel(K.prism(R(P, .012, 4), "xz", -.010, .010), .004, 2, 50)
         t.append(K.transform(e, Matrix.Translation((-4.50, s * .805, 2.835)) @ Matrix.Rotation(math.radians(-4 * s), 4, "Z")))
         t += [K.box((-4.70, s * .795, 2.835 + k * .018), (.17, .022, .012), .003, 0) for k in (1, -1)]
-    t += K.bolts([(-4.60 - k * .07, s * .035, 2.858) for k in range(3) for s in (1, -1)], (0, 0, 1), .006, .004, DARK)
+    t += K.bolts([(-4.60 - k * .07, s * .035, 2.858 - .0022 * k) for k in range(3) for s in (1, -1)], (0, 0, 1), .006, .004, DARK)
     m.part("Tailplane", t, "Fuselage", set="tail")
     m.part("TailLights", [K.lathe([(0, -.03), (.022, -.03), (.024, 0), (.022, .012), (.012, .026), (0, .030)], (-4.885, 0, 2.885), (-1, 0, .2), 20, WHITE), K.box((-4.84, 0, 2.868), (.08, .05, .03), .006),
                           K.box((-4.545, 0, 1.395), (.10, .042, .030), .006), K.lathe([(0, 0), (.030, 0), (.030, .008), (.026, .012), (.026, .048), (.018, .064), (0, .068)], (-4.575, 0, 1.41), (0, 0, 1), 24, RED), K.lathe([(.031, .0), (.034, .0), (.034, .012), (.031, .012)], (-4.575, 0, 1.41), (0, 0, 1), 24, BARE)], "Fuselage", set="tail", lod=1)
@@ -633,7 +633,7 @@ def hardware(m):
         # lower door-step grab handles
         p0, n0 = surf(.02, 1.90, s)
     # antennas: VHF blade on the roof aft of the glass, whip, GPS dome, belly blades and transponder stubs
-    ant = [blade_antenna(-2.05, 0, 1.955, .21, .11), blade_antenna(.05 - .30, 0, .612, .17, .10, up=-1), blade_antenna(-.72, .14, .685, .10, .06, up=-1), K.lathe([(0, 0), (.045, 0), (.045, .012), (.030, .024), (0, .027)], (-1.62, 0, 1.984), (0, 0, 1), 28, WHITE if False else 0),
+    ant = [blade_antenna(-2.05, 0, 1.955, .21, .11), blade_antenna(.05 - .30, 0, .612, .17, .10, up=-1), blade_antenna(-.72, .14, .694, .10, .06, up=-1), K.lathe([(0, 0), (.045, 0), (.045, .012), (.030, .024), (0, .027)], (-1.62, 0, 1.984), (0, 0, 1), 28, WHITE if False else 0),
            K.lathe([(0, 0), (.034, 0), (.034, .010), (.022, .019), (0, .021)], (-1.86, 0, 1.966), (0, 0, 1), 24, 0), K.cyl((-1.42, .10, 1.99), (-1.42, .10, 2.012), .012, seg=14, mat=DARK), K.cyl((-1.42, .10, 2.01), (-1.72, .16, 2.52), .0028, .0014, seg=6, bev=0, mat=DARK)]
     ant += [K.cyl((.42, 0, .604), (.42, 0, .565), .010, .007, seg=12, mat=DARK), K.lathe([(0, 0), (.036, 0), (.036, .006), (.030, .010), (.030, .040), (.018, .058), (0, .062)], (.15, 0, .602), (0, 0, -1), 24, RED)]
     m.part("Antennas", ant, "Fuselage", set="hull", lod=1)
@@ -642,7 +642,7 @@ def hardware(m):
     # oil cooler inlet scoop behind the mast fairing and its outlet grille on the right side of the boom fairing
     o += [K.superbox((-1.05, -.262, 1.86), (.20, .050, .115), 5, 0)] + [K.box((-1.05, -.289, 1.82 + k * .020), (.15, .008, .006), .001, DARK) for k in range(5)]
     # engine drain masts and belly access latch row, cargo hook hard point
-    o += [K.pipe([(-1.10, y, .79), (-1.12, y, .74), (-1.15, y, .715)], .006, 10, BARE) for y in (-.05, .03, .08)]
+    o += [K.pipe([(-1.09, y, .83), (-1.12, y, .74), (-1.15, y, .715)], .006, 10, BARE) for y in (-.05, .03, .08)]
     o += [K.superbox((.02, 0, .598), (.17, .13, .030), 6, 0), K.lathe([(.016, -.007), (.030, -.007), (.030, .007), (.016, .007)], (.02, 0, .562), (0, 1, 0), 22, BARE), *K.bolts([(.02 + a, b, .581) for a in (-.06, .06) for b in (-.045, .045)], (0, 0, -1), .007, .005)]
     # hard points on the sides that carry benches, planks and weapons
     for s in (1, -1):
@@ -742,7 +742,7 @@ def paint(c):
     # stencils. Letters use the marking colour so they follow the paint scheme
     both_ = ("left", "right")
     for v in both_:
-        c.text(c.at("TailBoom", mat="paint"), ["UNITED STATES ARMY"], (-3.36 + .22, 1.808), .060, v)
+        c.text(c.at("TailBoom", mat="paint"), ["UNITED STATES", "ARMY"], (-3.232, 1.822), .036, v)
         c.text(c.at("Fins", mat="paint"), ["11-25368"], (-4.45, 2.30), .055, v, angle=0)
         c.text(c.at("MastFairing", mat="paint"), ["368"], (-.60, 2.135), .110, v)
         c.text(c.at("TailBoom", mat="paint"), ["DANGER", "TAIL ROTOR"], (-4.12, 1.826), .026, v, colour=RED_INK)

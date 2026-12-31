@@ -236,7 +236,7 @@ def floor(m):
         c = V((.300, s * SY, FZ + .044))
         b.append(I.box(c, (.40, .36, .084), .008, 0, seg=2))
         for k in range(5):
-            b.append(I.box(c + V((.2005, (k - 2) * .052, .006)), (.004, .038, .040), .0015, DARK))
+            b.append(I.box(c + V((.2005, (k - 2) * .052, .006)), (.004, .038, .040), 0, DARK))
         for e in (1, -1):
             b.append(K.pipe([c + V((.200, e * .155, -.02)), c + V((.224, e * .155, -.02)), c + V((.224, e * .155, .024)), c + V((.200, e * .155, .024))], .0045, 8, BARE))
         b += I.bolts([c + V((.201, e * .172, z)) for e in (1, -1) for z in (-.032, .032)], (1, 0, 0), .0045, .003)
@@ -260,7 +260,7 @@ def floor(m):
     w = []
     for s in (1, -1):
         for k, (r, d) in enumerate(((.0065, 0), (.0045, .013), (.0035, .022))):
-            w.append(I.cable([(x, s * (hw(x, .905) - .070 - d), .892 - d * .62) for x in np.linspace(1.10, -.74, 9)], r, 5, SEAL, 20))
+            w.append(I.cable([(x, s * (hw(x, .905) - .070 - d), .892 - d * .62) for x in np.linspace(1.10, -.74, 9)], r, 5, SEAL, 13))
     m.part("SillWiring", w, "Fuselage", "rubber", "cockpit", lod=1)
 
 
@@ -320,7 +320,7 @@ def looms(m):
         o.append(I.box((1.207, y, z), (.030, a, b), .004, 0))
         for k in range(4):
             c = V((1.222, y + a * (-.36 + .24 * k), z - b * .30))
-            o += [K.cyl(c, c + V((.018, 0, 0)), .0095, seg=12, mat=BARE, bev=.002), K.cyl(c + V((.016, 0, 0)), c + V((.034, 0, 0)), .0080, seg=12, mat=DARK, bev=.002)]
+            o += [K.cyl(c, c + V((.018, 0, 0)), .0095, seg=10, mat=BARE, bev=.002), K.cyl(c + V((.016, 0, 0)), c + V((.034, 0, 0)), .0080, seg=10, mat=DARK, bev=.002)]
             t = 1 if y > 0 or (y == 0 and k > 1) else -1
             j = rnd.uniform(-1, 1, 6) * .012
             w.append(I.cable([c + V((.030, 0, 0)), c + V((.058, j[0], -.022)), (1.262 + j[1], c.y * .7 + t * .02, c.z - .10), (1.248 + j[2], t * (.090 + .008 * k), 1.04 + j[3]), (1.190 + j[4], t * (.110 + .007 * k), .93), (1.166, t * (.112 + .008 * k), FZ + .035)], (.0042, .0055, .0036, .0048)[k], 6, (SEAL, WEB, SEAL, SEAL)[(i + k) % 4], 14))
@@ -330,7 +330,7 @@ def looms(m):
             o.append(I.box((x, t * .112, z), (.040, .058, .010), .004, BARE if z > 1 else SEAL, Matrix.Rotation(.5, 3, "Y")))
         o.append(I.box((1.166, t * .124, FZ + .018), (.040, .064, .034), .004, 0))
     m.part("ConsoleRear", o, "Fuselage", "metal_dark", "cockpit", lod=1), m.part("ConsoleLooms", w, "Fuselage", "rubber", "cockpit", lod=1)
-    h = [I.hose([(1.205, s * .195, 1.115), (1.27, s * .200, 1.10), (1.36, s * .155, 1.16), (1.44, s * .125, 1.235), (1.50, s * .120, 1.24)], .021, 9, SEAL, .017) for s in (1, -1)]
+    h = [I.hose([(1.205, s * .195, 1.115), (1.27, s * .200, 1.10), (1.36, s * .155, 1.16), (1.44, s * .125, 1.235), (1.50, s * .120, 1.24)], 0.021, 8, SEAL, .024) for s in (1, -1)]
     h += [K.cyl((1.190, s * .195, 1.120), (1.214, s * .195, 1.114), .024, seg=16, mat=BARE, bev=.002) for s in (1, -1)]
     m.part("AirHoses", h, "Fuselage", "rubber", "cockpit", lod=1)
 
@@ -360,7 +360,7 @@ def overhead(m):
 def bulkhead(m):
     """Seat bulkhead: a pressed lower panel, side posts and the box beam that carries the rotor mast."""
     z1 = 1.965
-    zs = np.linspace(FZ + .002, z1, 30)
+    zs = np.linspace(FZ + .002, z1, 20)
     prof = [(hw(BX, z) - .010, z) for z in zs]
     outer = [*prof, *[(-y, z) for y, z in reversed(prof)]]
     p = K.prism(outer, "yz", BX - .011, BX + .011, 0)
@@ -375,7 +375,7 @@ def bulkhead(m):
         ring = [(BX + .011, s * y, z) for y, z in op]
         o.append(K.sweep([(-.007, -.002), (.007, -.002), (.007, .005), (-.007, .005)], ring, 0, (1, 0, 0), closed=True))
         for y, z, r in ((.300, 1.085, .070), (.470, 1.085, .052), (.360, .925, .040)):       # flanged holes
-            o.append(K.lathe([(r + .012, 0), (r + .001, .009), (r - .004, .009), (r - .004, -.012), (r + .001, -.012)], (BX + .010, s * y, z), (1, 0, 0), 24, 0))
+            o.append(K.lathe([(r + .012, 0), (r + .001, .009), (r - .004, .009), (r - .004, -.012), (r + .001, -.012)], (BX + .010, s * y, z), (1, 0, 0), 18, 0))
         for y in (.165, .575):                         # vertical hat stiffeners below the opening
             o.append(I.box((BX + .016, s * y, 1.05), (.012, .030, .47), .004, 0))
         o.append(I.box((BX + .018, s * .37, 1.272), (.016, .42, .034), .004, 0))
@@ -410,7 +410,7 @@ def cabin(m):
     """Rear cabin: quilted aft wall, bench, tie-downs, ammunition space."""
     # firewall blanket: a quilt following the shell outline, buttoned on a diamond pattern
     x0, hy, hz, zc = AX + .010, .575, .505, 1.330
-    n, k = 38, 34
+    n, k = 34, 30
     v, idx = [], {}
     for j in range(k + 1):
         for i in range(n + 1):
@@ -430,7 +430,7 @@ def cabin(m):
         pts = [(x0 + .010, s * (hw(AX + .02, z) - .014), z) for z in np.linspace(.90, 1.80, 14)]
         o.append(K.sweep([(-.009, -.002), (.009, -.002), (.009, .003), (-.009, .003)], pts, 0, (1, 0, 0)))
     o += [I.box((x0 + .016, 0, zc - hz + .006), (.012, 2 * (hw(AX + .02, .835) - .02), .022), .003, 0)]
-    o += [K.lathe([(.011, -.016), (.011, .001), (.009, .004), (0, .006)], (x0 + .004, i * .176 - .088 * (j % 2), .968 + j * .088), (1, 0, 0), 8, BARE) for j in range(9) for i in range(-3, 4) if (i, j) != (0, 8) and abs(i * .176 - .088 * (j % 2)) < hw(AX + .02, .968 + j * .088) - .04]
+    o += [K.lathe([(.011, -.014), (.010, .003), (0, .006)], (x0 + .009, i * .176 - .088 * (j % 2), .968 + j * .088), (1, 0, 0), 7, BARE) for j in range(9) for i in range(-3, 4) if (i, j) != (0, 8) and abs(i * .176 - .088 * (j % 2)) < hw(AX + .02, .968 + j * .088) - .04]
     # floor tie-down rings in dished pans
     for x, y in ((-.115, .26), (-.115, -.26), (-.52, .26), (-.52, -.26), (-.32, .49), (-.32, -.49)):
         o.append(K.lathe([(0, .0006), (.022, .0006), (.030, .0030), (.036, .0030), (.036, 0)], (x, y, FZ), (0, 0, 1), 14, BARE))
@@ -460,14 +460,14 @@ def bench(m):
     for y in (-w + .02, 0, w - .02):
         o.append(K.cyl((x0, y, z), (x1, y, z), .011, seg=12, mat=0, bev=.002))
     for s in (1, -1):
-        o.append(K.pipe([(x1 - .01, s * (w - .06), z - .004), (x1 + .012, s * (w - .055), FZ + .06), (x1 + .010, s * (w - .055), FZ + .008)], .0105, 12, 0))
+        o.append(K.pipe([(x1 - .01, s * (w - .06), z - .004), (x1 + .012, s * (w - .055), FZ + .06), (x1 + .010, s * (w - .055), FZ + .008)], .0105, 9, 0))
         o.append(K.cyl((x1 + .010, s * (w - .055), FZ + .0005), (x1 + .010, s * (w - .055), FZ + .010), .022, seg=16, mat=DARK, bev=.003))
         o.append(K.cyl((x1 + .006, s * (w - .058), z - .11), (x0 + .02, s * (w - .058), z - .012), .0065, seg=10, mat=BARE, bev=.001))      # folding brace
         for y in (.12, w - .05):
             o += [I.box((AX + .035, s * y, z), (.036, .036, .050), .005, DARK), K.cyl((x0, s * y - .024, z), (x0, s * y + .024, z), .018, seg=14, mat=DARK, bev=.002)]
         o.append(I.box((x1 + .004, s * (w - .060), z - .11), (.022, .022, .030), .004, DARK))
     for s in (1, -1):
-        o += [K.pipe([(AX + .048, s * .055, 1.13), (AX + .048, s * .055, 1.565), (AX + .048, s * .085, 1.595), (AX + .048, s * .375, 1.595), (AX + .048, s * .405, 1.565), (AX + .048, s * .405, 1.13)], .0095, 10, 0)]
+        o += [K.pipe([(AX + .048, s * .055, 1.13), (AX + .048, s * .055, 1.565), (AX + .048, s * .085, 1.595), (AX + .048, s * .375, 1.595), (AX + .048, s * .405, 1.565), (AX + .048, s * .405, 1.13)], .0095, 8, 0)]
         o += [I.box((AX + .040, s * y, 1.13), (.034, .030, .030), .004, DARK) for y in (.055, .405)]
     m.part("BenchFrame", o, "Fuselage", "metal_dark", "cockpit", module="Bench_Rear")
     c = []
@@ -504,15 +504,15 @@ def seat(m, s):
     for e in (1, -1):
         y = y0 + e * .125
         for z in (1.02, 1.500):
-            f += [K.cyl((BX + .040, y, z - .030), (BX + .040, y, z + .030), .021, seg=16, mat=DARK, bev=.003), I.box((BX + .066, y, z), (.040, .026, .040), .004, DARK)]
-        f += [K.pipe([(BX + .070, y, 1.02), (.150, y, .975), (.520, y, .982), (.545, y, .995)], .0125, 12, 0)]
-        legs += [K.cyl((.520, y, SZ - .096), (.612, y, FZ + .024), .0105, seg=12, mat=0, bev=.002), I.box((.614, y, FZ + .015), (.040, .030, .022), .004, DARK), K.cyl((.614, y - .020, FZ + .022), (.614, y + .020, FZ + .022), .005, seg=8, mat=BARE, bev=.001)]
+            f += [K.cyl((BX + .040, y, z - .030), (BX + .040, y, z + .030), .021, seg=10, mat=DARK, bev=.003), I.box((BX + .066, y, z), (.040, .026, .040), .004, DARK)]
+        f += [K.pipe([(BX + .070, y, 1.02), (.150, y, .975), (.520, y, .982), (.545, y, .995)], .0125, 9, 0)]
+        legs += [K.cyl((.520, y, SZ - .096), (.612, y, FZ + .024), .0105, seg=10, mat=0, bev=.002), I.box((.614, y, FZ + .015), (.040, .030, .022), .004, DARK), K.cyl((.614, y - .020, FZ + .022), (.614, y + .020, FZ + .022), .005, seg=8, mat=BARE, bev=.001)]
         a, b = V((BX + .072, y + e * .028, 1.470)), V((.245, y + e * .028, .990))      # crash strut: cylinder, polished rod, end fittings
-        f += [K.cyl(a, a.lerp(b, .58), .0145, seg=14, mat=0, bev=.003), K.cyl(a.lerp(b, .56), b, .0085, seg=12, mat=BARE, bev=.001), K.cyl(a.lerp(b, .54), a.lerp(b, .59), .0175, seg=14, mat=DARK, bev=.003)]
+        f += [K.cyl(a, a.lerp(b, .58), .0145, seg=11, mat=0, bev=.003), K.cyl(a.lerp(b, .56), b, .0085, seg=10, mat=BARE, bev=.001), K.cyl(a.lerp(b, .54), a.lerp(b, .59), .0175, seg=11, mat=DARK, bev=.003)]
         f += [K.cyl(q - V((0, .034 * (e > 0) + .008, 0)), q + V((0, .034 * (e < 0) + .008, 0)), .008, seg=10, mat=BARE, bev=.001) for q in (a, b)]
-    f += [K.cyl((.150, y0 - .125, .975), (.150, y0 + .125, .975), .010, seg=12, mat=0, bev=.002), K.cyl((.500, y0 - .125, .982), (.500, y0 + .125, .982), .010, seg=12, mat=0, bev=.002)]
+    f += [K.cyl((.150, y0 - .125, .975), (.150, y0 + .125, .975), .010, seg=10, mat=0, bev=.002), K.cyl((.500, y0 - .125, .982), (.500, y0 + .125, .982), .010, seg=10, mat=0, bev=.002)]
     f += [K.pipe([(.36, y0 - s * .150, .982), (.44, y0 - s * .165, .978), (.525, y0 - s * .170, .978)], .0055, 8, BARE), K.cyl((.505, y0 - s * .170, .978), (.548, y0 - s * .170, .978), .0085, seg=10, mat=RUBBER, bev=.003)]
-    f += [I.box((BX + .062, y0, 1.560), (.040, .085, .060), .008, DARK), K.cyl((BX + .062, y0 - .050, 1.560), (BX + .062, y0 + .050, 1.560), .022, seg=16, mat=DARK, bev=.003)]      # inertia reel
+    f += [I.box((BX + .062, y0, 1.560), (.040, .085, .060), .008, DARK), K.cyl((BX + .062, y0 - .050, 1.560), (BX + .062, y0 + .050, 1.560), .022, seg=10, mat=DARK, bev=.003)]      # inertia reel
     part("Frame", [*lowered(f), *legs], "metal_dark", lod=2)
     part("Cushions", lowered(I.seat_cushions(y0), .012), "cushion", sharp=60)
     part("Harness", lowered(I.harness(s, y0, (.318, .012) if s < 0 else (.292, -.006), s), .012), "webbing", lod=1, sharp=50)
@@ -525,7 +525,7 @@ def cyclic(m, s, sfx):
     path = K.spline([(CYC_X, y, CYC_Z - .012), (CYC_X + .012, y, .94), (CYC_X + .016, y, 1.05), (CYC_X, y, 1.13), tuple(top)], 18)
     o = [K.pipe(path, .0115, 12, 0), I.stick_grip(top, (-.10, 0, 1), (1, 0, .10), .92, thumb=1)]
     o += [K.cyl((CYC_X - .001, y, CYC_Z + .055), (CYC_X + .006, y, CYC_Z + .085), .0165, seg=12, mat=BARE, bev=.003), K.ellipsoid((CYC_X, y, CYC_Z), (.020, .020, .020), 14, DARK)]
-    w = I.cable([top + V((.015, .010, .002)), top + V((.030, .012, -.02)), (CYC_X + .034, y + .012, 1.06), (CYC_X + .030, y + .008, .97), (CYC_X + .018, y + .012, .905)], .0032, 7, SEAL, 18)
+    w = I.cable([top + V((.015, .010, .002)), top + V((.030, .012, -.02)), (CYC_X + .034, y + .012, 1.06), (CYC_X + .030, y + .008, .97), (CYC_X + .018, y + .012, .905)], .0032, 5, SEAL, 11)
     for z in (1.085, .985):
         q = min(path, key=lambda p: abs(p.z - z))
         o.append(K.cyl(q - V((0, 0, .004)), q + V((0, 0, .004)), .0148, seg=12, mat=SEAL, bev=.001))
@@ -559,7 +559,7 @@ def collective(m, s, sfx):
     o = [K.cyl(p, at(.302), .0115, seg=14, mat=0, bev=.002), K.cyl(at(.404), at(.420), .0135, seg=14, mat=BARE, bev=.002), g.obj(), K.cyl(p - V((0, hb, 0)), p + V((0, hb, 0)), .022, seg=18, mat=DARK, bev=.003), K.cyl(at(.085), at(.115), .0195, seg=16, mat=DARK, bev=.003), K.cyl(at(.24), at(.262), .0165, seg=14, mat=SEAL, bev=.002)]
     o.append(K.cyl(at(.10) - V((0, .021, 0)), at(.10) + V((0, .024, 0)), .0060, seg=10, mat=BARE, bev=.001))
     o.append(K.cyl(at(.10) + V((0, .019, 0)), at(.10) + V((0, .032, 0)), .0135, seg=12, mat=SEAL, bev=.003))                # friction knob
-    o.append(I.cable([at(.424) + V((0, .015, -.016)), at(.36) + V((0, .024, -.018)), at(.22) + V((0, .020, -.016)), at(.12) + V((0, .022, -.012)), at(.03) + V((0, .016, .012))], .0036, 7, SEAL, 16))
+    o.append(I.cable([at(.424) + V((0, .015, -.016)), at(.36) + V((0, .024, -.018)), at(.22) + V((0, .020, -.016)), at(.12) + V((0, .022, -.012)), at(.03) + V((0, .016, .012))], .0036, 5, SEAL, 10))
     m.part("Collective" + sfx, o, B, "metal_dark", "panel")
     # fixed bracket and stop quadrant
     h = z - FZ
@@ -609,7 +609,7 @@ def fittings(m):
     m.part("ExtinguisherBracket", I.extinguisher_bracket(b0, .058), "Fuselage", "metal_dark", "cockpit", lod=1)
     # first-aid pouch on the right-hand aft side of the bulkhead
     k = V((BX - .058, -.400, 1.125))
-    f = [K.superbox(k, (.085, .235, .165), 7, 0, seg=32), I.ribbon([k + V((.02, -.05, .083)), k + V((-.034, -.05, .084)), k + V((-.046, -.05, .02)), k + V((-.045, -.05, -.05))], [(0, 0, 1), (-.5, 0, .9), (-1, 0, 0), (-1, 0, 0)], .025, .002, WEB, 12), I.ribbon([k + V((.02, .05, .083)), k + V((-.034, .05, .084)), k + V((-.046, .05, .02)), k + V((-.045, .05, -.05))], [(0, 0, 1), (-.5, 0, .9), (-1, 0, 0), (-1, 0, 0)], .025, .002, WEB, 12)]
+    f = [K.superbox(k, (.085, .235, .165), 7, 0, seg=20), I.ribbon([k + V((.02, -.05, .083)), k + V((-.034, -.05, .084)), k + V((-.046, -.05, .02)), k + V((-.045, -.05, -.05))], [(0, 0, 1), (-.5, 0, .9), (-1, 0, 0), (-1, 0, 0)], .025, .002, WEB, 12), I.ribbon([k + V((.02, .05, .083)), k + V((-.034, .05, .084)), k + V((-.046, .05, .02)), k + V((-.045, .05, -.05))], [(0, 0, 1), (-.5, 0, .9), (-1, 0, 0), (-1, 0, 0)], .025, .002, WEB, 12)]
     m.part("FirstAidPouch", f, "Fuselage", "tarp", "cockpit", lod=1)
     # map case with checklists between the pedestal and the pilot's seat
     q = [I.box((.700, s * .075, FZ + .096), (.052, .125, .155), .004, 0) for s in (1,)] + [I.box((.676, .075, FZ + .100), (.003, .110, .090), .001, DARK)]
@@ -623,7 +623,7 @@ def fittings(m):
     for s in (1, -1):
         a = V((BX + .012, s * .178, 1.620))
         h += [I.box(a, (.020, .040, .055), .004, 0), K.cyl(a + V((.008, 0, -.008)), a + V((.026, 0, -.008)), .0085, seg=12, mat=BARE, bev=.002), K.cyl(a + V((.022, 0, -.008)), a + V((.056, 0, -.012)), .0065, seg=10, mat=SEAL, bev=.002)]
-        h.append(I.coil([a + V((.054, 0, -.012)), a + V((.070, s * .004, -.080)), a + V((.050, s * .008, -.190)), a + V((.034, -s * .008, -.120)), a + V((.028, -s * .014, -.020))], .0021, .0060, 18, SEAL, 4, 6))
+        h.append(I.coil([a + V((.054, 0, -.012)), a + V((.070, s * .004, -.080)), a + V((.050, s * .008, -.190)), a + V((.034, -s * .008, -.120)), a + V((.028, -s * .014, -.020))], .0021, .0060, 14, SEAL, 4, 5))
         h.append(K.pipe([a + V((.012, -s * .014, -.012)), a + V((.030, -s * .014, -.014)), a + V((.030, -s * .014, -.026))], .0026, 6, BARE))
     m.part("IntercomCords", h, "Fuselage", "plastic", "cockpit", lod=0)
     # dome light, grab handles on the door posts, vent ball outlets

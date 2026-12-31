@@ -12,6 +12,7 @@ from fc.canvas import DUST, fbm, lin, smooth
 
 CELL = .16
 OWN = ("wood", "cloth")                                            # wear for these is done here, in item space
+SHARED = {"strap", "band", "cord", "knot", "sleeve", "chain", "seal"}
 NOAUTO = {"plastic", "blue", "white", "webbing"}
 
 
@@ -81,6 +82,8 @@ def paint(c):
             g.i, g.L, g.n, g.p, g.seed = i[j], (P[j] - M[:3, 3]) @ M[:3, :3], N[j] @ M[:3, :3], r["p"], r["seed"]
             g.rg, g.lo, g.hi = np.random.default_rng(r["seed"] * 31 + 7), np.array(r["lo"]), np.array(r["hi"])
             g.q = g.L + np.float32([(r["seed"] * 1.37) % 9, (r["seed"] * 2.11) % 7, (r["seed"] * .77) % 5])      # noise space, different for every item
+            if r["look"] in SHARED:                                 # every load uses these texels, so they must not keep the shadow of one place
+                c.ao[g.i] = .72 + .28 * c.ao[g.i]
             g.edge, g.cav = c.g["edge"][g.i], 1 - c.ao[g.i]
             LOOKS[r["look"]](c, g)
             for d in r["decals"]:
@@ -435,8 +438,10 @@ def drum(c, g):
     a = np.arctan2(L[:, 1], L[:, 0])
     _coat(c, g, lin(p["col"]), m)
     H, r = p["H"], p["r"]
-    lid = (L[:, 2] > H - .036) | ((L[:, 2] > H * .755) & (L[:, 2] < H * .905) & (H > .6))
-    c.blend(g.i, lin(p["lid"]) * (.9 + .2 * g.rg.random()), 1.0 * (lid & m), .46)
+    e = .9 / c.g["density"]                                        # painted edges are as soft as one texel, or they show as stairs
+    ge, le = lambda z: smooth(z - e, z + e, L[:, 2]), lambda z: smooth(z + e, z - e, L[:, 2])
+    lid = np.maximum(ge(H - .036), ge(H * .755) * le(H * .905) * (H > .6))
+    c.blend(g.i, lin(p["lid"]) * (.9 + .2 * g.rg.random()), lid * m, .46)
     scr = smooth(.72, .77, fbm(q, (22, 22, 5), 4, 41)) * m
     c.blend(g.i, lin("8b8c88"), .55 * scr, .4, .6)
     chime = ((L[:, 2] > H - .013) & (np.hypot(L[:, 0], L[:, 1]) > r - .012)) | (L[:, 2] < .012)
@@ -483,9 +488,9 @@ def bladder(c, g):
     c.h[i] += .0016 * (1 - smooth(-.002, .002, d))
     mul(c, i, 1 - .35 * np.exp(-(d / .004) ** 2))
     c.h[i] += .00030 * np.sin(x * 640) * np.sin(a * g.p["ro"] * 640)
-    c.blend(i, lin("5a574f"), .30 * smooth(.42, .78, fbm(q[rub], 2.6, 5, 3)) * (.45 + .55 * np.clip(-g.n[rub, 2] + .6, 0, 1)), .9)
-    c.blend(i, lin("55534d"), .5 * smooth(.68, .75, fbm(q[rub], (4, 15, 15), 4, 9)), .85)
-    c.blend(i, lin("8a2418"), .9 * ((np.abs(np.abs(x) - .60) < .022)), .7)                                        # red class band near each shoulder
+    c.blend(i, lin("5a574f"), .18 * smooth(.42, .78, fbm(q[rub], 2.6, 5, 3)) * (.45 + .55 * np.clip(-g.n[rub, 2] + .6, 0, 1)), .9)
+    c.blend(i, lin("55534d"), .28 * smooth(.68, .75, fbm(q[rub], (4, 15, 15), 4, 9)), .85)
+    c.blend(i, lin("8a2418"), .9 * smooth(.022 + 1 / c.g["density"], .022 - 1 / c.g["density"], np.abs(np.abs(x) - .60)), .7)                                        # red class band near each shoulder
 
 
 def hose(c, g):

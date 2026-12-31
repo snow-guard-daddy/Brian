@@ -1019,7 +1019,7 @@ def bolts(points, axis, r=.006, h=.004, mat=BARE, seg=6):
     """Hex heads without hidden faces."""
     m = Mesh()
     for i, p in enumerate(points):
-        m.turn([(r, -h * .3), (r, h * .75), (r * .78, h)], seg, mat, basis_at(p, axis, (.3, .5, .81)), phase=i * .7)
+        m.turn([(r, -h * .3), (r, h * .75), (r * .78, h)] if r > .0052 else [(r, -h * .3), (r * .92, h)], seg, mat, basis_at(p, axis, (.3, .5, .81)), phase=i * .7)
     return [m.obj("bolts")]
 
 
@@ -1179,7 +1179,7 @@ def _side(e):
     return a
 
 
-def twist_grip(m, p0, p1, r=.0165, ribs=9, mat=RUBBER):
+def twist_grip(m, p0, p1, r=.0165, ribs=7, mat=RUBBER):
     """Ribbed motorcycle-style throttle between two points."""
     d = _V(p1) - _V(p0)
     L = d.length
@@ -1189,7 +1189,7 @@ def twist_grip(m, p0, p1, r=.0165, ribs=9, mat=RUBBER):
         b = (L - .016) / ribs
         prof += [(r, a + b * .15), (r * 1.09, a + b * .30), (r * 1.09, a + b * .75), (r, a + b * .90)]
     prof += [(r * 1.18, L - .006), (r * 1.18, L - .001), (r * .8, L)]
-    m.turn(prof, 16, mat, basis_at(p0, d, (0, 1, .1)))
+    m.turn(prof, 14, mat, basis_at(p0, d, (0, 1, .1)))
 
 
 def handle_box(m, p, fwd, up, w, l, h, mat=0):

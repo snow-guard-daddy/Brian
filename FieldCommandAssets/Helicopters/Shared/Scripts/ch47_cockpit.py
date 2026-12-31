@@ -20,7 +20,6 @@ CYC = (6.640, PZ + .045)                             # cyclic pivot
 COL = {-1: (6.300, -.238, 1.560), 1: (6.300, .826, 1.560)}     # thrust lever pivots, on each pilot's left
 PED = (6.930, .092, 1.372)                           # pedal pivots: x, half spacing, z
 STEP_X, AISLE_Y, CON_Y = 6.228, .300, .168           # riser between aisle and platform, aisle half width, console half width
-DARKGREY = lin("2b2d2e")
 
 
 def hw(x, z):
@@ -47,7 +46,7 @@ def sill(y):
 
 def shoulder(y):
     """Height of the instrument panel at y: its upper corners are cut off under the narrowing nose."""
-    return float(np.interp(abs(y), [0, .55, .675, .700, .900], [M_H, M_H, M_H - .001, .330, .200]))
+    return float(np.interp(abs(y), [0, .55, .675, .700, .900], [M_H, M_H, M_H - .001, .332, .228]))
 
 
 # ================================================================ what the instruments show
@@ -65,7 +64,6 @@ HELI = {
 CDU_NAV = (("ACT RTE  OTTER 1", "1/2", W_), ("RP 1", "1402Z", G), ("BRG 084", "DTG 6.2", W_), ("RP 2", "1406Z", G), ("BRG 097", "DTG 12.4", W_), ("RP 3", "1411Z", G), ("BRG 121", "DTG 18.9", W_), ("PZ OTTER", "1418Z", I.MAG), ("SCRATCH", "MGRS", W_), ("[38S MB 51203377]", "", C_))
 CDU_PERF = (("PERFORMANCE", "1/2", W_), ("GROSS WT", "38420 LB", G), ("SLING LOAD", "FWD + AFT", W_), ("CARGO", "8550 LB", G), ("TQ AVAIL OGE", "DUAL", W_), ("TQ HOVER", "78 %", G), ("VNE", "BEST RNG", W_), ("150 KIAS", "128 KIAS", G), ("PRESS ALT", "OAT", W_), ("[2400 FT]", "+18 C", C_))
 CAUT = [("ENG 1\nFAIL", RD), ("ENG 2\nFAIL", RD), ("XMSN OIL\nPRESS", RD), ("LOW\nRPM", RD), ("ENG 1\nCHIP", A_), ("ENG 2\nCHIP", A_), ("XMSN\nCHIP", A_), ("XMSN\nHOT", A_), ("HYD\nFLT CONT", A_), ("L FUEL\nLOW", A_), ("R FUEL\nLOW", A_), ("APU\nON", G)]
-OVH = (("COCKPIT LIGHTS", 0), ("ANTI-ICE", 0))
 
 M_ORG, M_TILT, M_W, M_H = (6.926, 0, 2.034), 8.0, 1.800, .357
 CA0, CA1 = V((6.711, 0, 1.841)), V((6.912, 0, 2.024))         # steep upper part of the centre console
@@ -92,7 +90,7 @@ def main_panel():
     plate(b, 0, .0500, M_W, .100)
     plate(b, 0, .3480, 1.350, .018)
     for s in (1, -1):
-        plate(b, s * .2180, .2235, .240, .246), b.face.raised([(s * u, v) for u, v in ((.700, .1005), (.900, .1005), (.900, .200), (.700, .3320))[::s]], [(0, -.003), (0, -.0005), (.0005, 0)], 0, b.M)
+        plate(b, s * .2180, .2235, .240, .246), b.face.raised([(s * u, v) for u, v in ((.700, .1005), (.900, .1005), (.900, .2280), (.700, .3320))[::s]], [(0, -.003), (0, -.0005), (.0005, 0)], 0, b.M)
     b.solid.raised(I.rrect(1.398, .240, .001, 1, 0, .2205), [(0, -.012), (0, -.0045)], 0, b.M)
     pages = {-.6080: I.flight_page(152, 203, HELI, 1), -.4265: I.fuel_page(152, 203, HELI), 0: I.engine_page(152, 203, HELI), .4265: I.map_page(152, 203, HELI, 6), .6080: I.flight_page(152, 203, HELI)}
     for u, pg in pages.items():
@@ -500,7 +498,7 @@ def floor(m):
             y1 = hw(x, PZ + .10) - .008
             t.append(I.box((x, s * (y1 - .058), PZ + .092), (.05, .030, .016), .003, DARK, Matrix.Rotation(-s * .85, 3, "X")))
         for r, dd in ((.0070, 0), (.0050, .013)):
-            w.append(I.cable([(x, s * (hw(x, PZ + .10) - .068 - dd), PZ + .082 - dd * .8) for x in np.linspace(7.00, 5.74, 8)], r, 6, SEAL, 20))
+            w.append(I.cable([(x, s * (hw(x, PZ + .10) - .068 - dd), PZ + .082 - dd * .8) for x in np.linspace(7.00, 5.74, 8)], r, 5, SEAL, 13))
     m.part("Ck_SillTrim", t, "Fuselage", "interior", "cockpit"), m.part("Ck_SillWiring", w, "Fuselage", "rubber", "cockpit", lod=1)
 
 
@@ -523,7 +521,7 @@ def nose_bay(m):
     for y in rib:
         z0 = belly(x0, y) + .012
         o.append(I.box((x0 + .009, y, (zt + z0) / 2 - .014), (.020, .004, zt - z0 - .030), .001, 0)), o.append(I.box((x0 + .019, y + .008, (zt + z0) / 2 - .014), (.003, .018, zt - z0 - .030), .001, 0))
-    o += I.bolts([(x0 + .0032, y, zt - .022) for y in np.arange(-.86, .87, .0574)], (1, 0, 0), .0042, .003)
+    o += I.bolts([(x0 + .0032, y, zt - .022) for y in np.arange(-.86, .87, .0860)], (1, 0, 0), .0042, .003)
     for y, r in ((.220, .052), (.420, .050), (.598, .040), (.740, .026)):          # flanged lightening holes
         for s in (1, -1):
             zc = (zt - .034 + belly(x0, y)) / 2 + .006
@@ -540,13 +538,13 @@ def nose_bay(m):
         for k in (-1, 0, 1):
             q = V((7.318, y + k * .048, zb + .030))
             b.append(K.cyl(q, q + V((.022, 0, 0)), .0115, seg=12, mat=BARE, bev=.002))
-            w.append(I.cable([q + V((.020, 0, 0)), q + V((.046, 0, -.006)), (7.366, y * .6 + k * .02, zb - .010), (7.300, k * .030 + y * .3, zb - .030), (7.120, k * .030 + y * .3, zb - .034), (x0, k * .030 + y * .3, zb - .030)], (.0055, .0042, .0062)[k + 1], 6, SEAL, 14))
+            w.append(I.cable([q + V((.020, 0, 0)), q + V((.046, 0, -.006)), (7.366, y * .6 + k * .02, zb - .010), (7.300, k * .030 + y * .3, zb - .030), (7.120, k * .030 + y * .3, zb - .034), (x0, k * .030 + y * .3, zb - .030)], (.0055, .0042, .0062)[k + 1], 5, SEAL, 9))
     m.part("Ck_NoseAvionics", b, "Fuselage", "metal_dark", "cockpit", lod=2)
     # brake and heater lines crossing the web in clamps
     for k, (r, z) in enumerate(((.0050, zt - .052), (.0050, zt - .068), (.0085, zt - .088))):
         for s in (1, -1):
             e = (.86, .82, .70)[k]
-            w.append(I.cable([(x0 + .030, s * .205, z), (x0 + .030, s * .40, z), (x0 + .030, s * (e - .06), z), (x0 + .024, s * e, z + .020), (x0 + .004, s * (e + .018), z + .030)], r, 7, (BARE, BARE, SEAL)[k], 12))
+            w.append(I.cable([(x0 + .030, s * .205, z), (x0 + .030, s * .40, z), (x0 + .030, s * (e - .06), z), (x0 + .024, s * e, z + .020), (x0 + .004, s * (e + .018), z + .030)], r, 7, (BARE, BARE, SEAL)[k], 9))
     c = [I.box((x0 + .029, s * y, zt - .070), (.012, .012, .056), .003, DARK) for y in (.327, .517, .682) for s in (1, -1)]
     m.part("Ck_NoseLines", [*w, *c], "Fuselage", "rubber", "cockpit", lod=1)
 
@@ -600,10 +598,10 @@ def panel(m, B):
     o.append(K.cyl((e.x + .010, -M_W / 2, e.z - .004), (e.x + .010, M_W / 2, e.z - .004), .010, seg=12, mat=0, bev=.003))
     for s in (1, -1):
         L = []
-        for k in np.linspace(0, 1, 7):                            # curved fillets from the panel's ends to the hull
-            p, q = f(k * .198, .003), f(k * .170, .003)
-            y1 = min(hw(q.x + .03, q.z), 1.100 - .35 * max(0, q.z - 2.12)) - .010
-            L.append([(p.x, s * .898, p.z), (q.x + .020, s * y1, q.z), (q.x + .032, s * y1, q.z), (p.x + .012, s * .898, p.z)])
+        for k in np.linspace(0, 1, 9):                            # fillets from the panel's ends onto the slanted window post
+            p, z = f(k * .226, .003), 2.020 + k * .258
+            xp, y1 = 6.878 - .45 * (z - 2.24) - .016, float(np.interp(z, [2.02, 2.10, 2.20, 2.28], [1.140, 1.140, 1.125, 1.060]))
+            L.append([(p.x, s * .898, p.z), (xp, s * y1, z), (xp + .012, s * y1, z), (p.x + .012, s * .898, p.z)])
         o.append(K.loft(L, 0))
         # brackets down to the console and the heel platform
         for y in (.200, .880):
@@ -620,7 +618,7 @@ def panel(m, B):
             bx.append(K.cyl(q, q + V((.018, 0, -.004)), .011, seg=10, mat=BARE, bev=.002))
             j = rnd.uniform(-1, 1, 4) * .016
             t = 1 if -y > .1 else -1 if -y < -.1 else (1 if k else -1)
-            w.append(I.cable([q + V((.018, 0, -.004)), q + V((.036, j[0], -.040)), (6.985 + j[1], -y + j[2] - t * .03, 2.02), (7.030, t * (.130 + .012 * k), 1.80 + j[3]), (7.020, t * (.125 + .012 * k), 1.55)], (.0050, .0065, .0042)[k], 6, (SEAL, SEAL, WEB)[k], 14))
+            w.append(I.cable([q + V((.018, 0, -.004)), q + V((.036, j[0], -.040)), (6.985 + j[1], -y + j[2] - t * .03, 2.02), (7.030, t * (.130 + .012 * k), 1.80 + j[3]), (7.020, t * (.125 + .012 * k), 1.55)], (.0050, .0065, .0042)[k], 6, (SEAL, SEAL, WEB)[k], 9))
     m.part("Ck_PanelFrame", o, "Fuselage", "metal_dark", "panel")["uv_scale"] = 0.34
     m.part("Ck_PanelBoxes", bx, "Fuselage", "metal_dark", "cockpit", lod=1), m.part("Ck_PanelLooms", w, "Fuselage", "rubber", "cockpit", lod=1)
     P.build(m, prefix="Ck_", scale=2.7, solid_scale=.8)
@@ -652,7 +650,7 @@ def overhead(m, B):
     P.build(m, prefix="Ck_", scale=1.8, solid_scale=.8)
     w = []
     for k, (y, r) in enumerate(((.10, .009), (.075, .007), (.055, .006), (-.09, .008), (-.066, .006), (-.13, .005))):
-        w.append(I.cable([(6.215, y, 3.005), (6.12, y * 1.05, 3.055), (5.96, y * 1.3, 3.100), (5.80, y * 1.9 + math.copysign(.02, y), 3.10), (5.722, y * 2.3 + math.copysign(.05, y), 3.02), (5.728, y * 2.5 + math.copysign(.22, y), 2.70)], r, 7, SEAL, 22))
+        w.append(I.cable([(6.215, y, 3.005), (6.12, y * 1.05, 3.055), (5.96, y * 1.3, 3.100), (5.80, y * 1.9 + math.copysign(.02, y), 3.10), (5.722, y * 2.3 + math.copysign(.05, y), 3.02), (5.728, y * 2.5 + math.copysign(.22, y), 2.70)], r, 6, SEAL, 14))
     w += [I.box((6.05, s * .10, 3.088), (.022, .12, .020), .004, DARK) for s in (1, -1)]
     m.part("Ck_OverheadLoom", w, "Fuselage", "rubber", "cockpit", lod=1)
 
@@ -719,10 +717,10 @@ def fittings(m):
     for s in (1, -1):
         a = V((5.742, s * 1.020, 2.720))
         o += [I.box(a, (.030, .040, .060), .004, DARK), K.cyl(a + V((.014, 0, .010)), a + V((.090, 0, -.006)), .0135, .0155, seg=14, mat=0, bev=.003), K.cyl(a + V((.0885, 0, -.0057)), a + V((.0915, 0, -.0063)), .0125, seg=14, mat=WHITE, bev=.0005)]
-        o.append(I.coil([a + V((.006, 0, -.020)), a + V((.040, -s * .010, -.120)), a + V((.028, -s * .030, -.210)), a + V((.008, -s * .040, -.085))], .0023, .0070, 20, SEAL, 4, 6))
+        o.append(I.coil([a + V((.006, 0, -.020)), a + V((.040, -s * .010, -.120)), a + V((.028, -s * .030, -.210)), a + V((.008, -s * .040, -.085))], .0023, .0070, 15, SEAL, 4, 5))
         # air-conditioning duct along the platform edge to the panel outlet
         x1 = 7.000
-        o.append(I.hose([(6.955, s * .806, 2.082), (7.035, s * .812, 2.020), (7.060, s * .800, 1.850), (7.040, s * .760, 1.640), (7.010, s * .720, 1.440), (7.000, s * .700, PZ + .01)], .030, 11, SEAL, .016))
+        o.append(I.hose([(6.955, s * .806, 2.082), (7.035, s * .812, 2.020), (7.060, s * .800, 1.850), (7.040, s * .760, 1.640), (7.010, s * .720, 1.440), (7.000, s * .700, PZ + .01)], .030, 9, SEAL, .025))
         for j, (y, z) in enumerate(((.905, 1.80), (.870, 1.71))):
             yy = min(y, hw(7.06, z) - .055)
             o.append(K.lathe([(.040, 0), (.040, .010), (.034, .013), (.030, .006), (.012, .006), (.010, .012), (0, .012)], (7.050, s * yy, z), (1, 0, -.1), 20, DARK if j else BARE))
@@ -874,6 +872,8 @@ def pedals(m, s, sfx):
 # ================================================================ paint
 def paint(c):
     if c.set == "panel":
+        # dark grey instrument panel, black control heads; under the lettering, so before the boards' artwork
+        c.blend(c.at("Ck_Panel_Face", "Ck_Panel", mat="plastic"), lin("5b5f61"), .85, .66), c.blend(c.at("Ck_Overhead_Face", "Ck_Overhead", mat="plastic"), lin("404446"), .8, .66)
         for b in [*boards().values(), compass_board()[0]]:
             b.paint(c, ppm=3.0 if b.name not in ("BreakersLeft", "BreakersRight") else 2.0, prefix="Ck_")
         look(c)
@@ -918,7 +918,7 @@ def look(c):
     i = c.at("Ck_Console", mat="metal_dark")
     c.blend(i, lin("3a3d3e"), .8, .6)
     c.text(i, ["AVIONICS COOLING", "KEEP CLEAR"], (6.86, 1.62), .013, view="left", colour=WHITE_INK), c.text(i, ["AVIONICS COOLING", "KEEP CLEAR"], (6.86, 1.62), .013, view="right", colour=WHITE_INK)
-    c.blend(c.at("Ck_PanelFrame", "Ck_OverheadBox", mat="metal_dark"), lin("35383a"), .8, .62)
+    c.blend(c.at("Ck_PanelFrame", mat="metal_dark"), lin("5b5f61"), .85, .66), c.blend(c.at("Ck_OverheadBox", mat="metal_dark"), lin("404446"), .8, .64)
     i = c.at("Ck_GlareShield", mat="metal_dark")
     c.blend(i, lin("1b1c1c"), .9, .93)
     if len(i):

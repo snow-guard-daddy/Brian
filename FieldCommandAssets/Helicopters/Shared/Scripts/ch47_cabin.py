@@ -74,4 +74,7 @@ VIEWS.update({
     "cab_medevac": ((.4, -.4, E), (-3.2, .6, 1.8), 20, None, {"config": "D_Medevac", "exposure": 1.2}), "cab_folded": ((-3.7, 0, E), (3.5, 0, 1.6), 20, None, {"pose": {"seats_l": 87, "seats_r": 87}, "exposure": 1.2}),
     "cab_winch": ((3.3, -.1, 2.0), (4.2, -.95, 1.2), 28, None, E1), "cab_tie": ((-1.2, .35, 1.75), (-1.75, .72, 1.02), 32, None, {"config": "A_HeavyCargo", "exposure": 1.0}),
 })
+VIEWS["cab_lip"] = ((-9.3, 2.6, 1.5), (-6.7, .9, 1.7), 40, None, {"pose": DOWN})
+VIEWS["cab_pipes"] = ((-3.2, .35, 1.75), (-3.9, 1.15, 1.25), 28, None, {"exposure": 1.0})
+VIEWS["cab_corner"] = ((6.6, 3.6, 1.0), (5.3, 1.0, 2.0), 32, None, {})
 PARKED = {}

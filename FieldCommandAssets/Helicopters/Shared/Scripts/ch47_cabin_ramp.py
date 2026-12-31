@@ -147,7 +147,7 @@ def ramp(m):
     ax = Vector((DOOR_AXIS[0], 0, DOOR_AXIS[1]))                              # inside of the slot, as far as one can look in
     turn = lambda v, d: ax + rot("Y", -d) @ (Vector((v.x, 0, v.z)) - ax) + Vector((0, v.y, 0))
     skin.append(grid([[turn(lo(y), d) for y in yy] for d in (0, 2.5, 5)], DARK, flip=True))
-    skin.append(grid([[hi(y) - RU * d for y in yy] for d in (0, .20, .40)], DARK))                                # runs along the floor panels
+    skin.append(grid([[hi(y) - RU * d for y in yy] for d in (0, .10, .20)], DARK))                                # runs along the floor panels
     m.part("Ramp_Skin", skin, "Ramp_Rear", "paint", "ramp")
     m.part("Ramp_SideBeams", ins, "Ramp_Rear", "paint", "ramp")
     fl_p, rings, cle = ramp_floor()
@@ -217,7 +217,7 @@ def cargo_door(m):
     T = DOOR_T
     edge = lambda pts, mt, fl_=False: grid(pts, mt, flip=fl_)
     for e in (1, -1):                                                        # side members
-        g = edge([[P(x, door_half(x) - q, t) for q, t in ((0, 0), (0, T - .003), (.003, T), (.040, T), (.043, T - .003), (.043, .010))] for x in xs], [0, 1, 1, 1, 1] * 14)
+        g = edge([[P(x, door_half(x) - q, t) for q, t in ((0, 0), (0, T - .015), (.003, T - .012), (.040, T - .012), (.043, T - .015), (.043, .010))] for x in xs], [0, 1, 1, 1, 1] * 14)
         o.append(g if e > 0 else flip_y(g))
 
     def beam(x, wd, h, a=1.0):                                               # crosswise, following the curve
@@ -225,7 +225,7 @@ def cargo_door(m):
         pr = [(-wd / 2, .010), (-wd / 2, h - .003), (-wd / 2 + .003, h), (wd / 2 - .003, h), (wd / 2, h - .003), (wd / 2, .010)]
         o.append(grid([[P(x + dx, y, t) for y in yy] for dx, t in pr], INTERIOR))
     for x in np.linspace(x0 - .16, x1 + .16, 6):
-        beam(x, .034, T - .006, .97)
+        beam(x, .034, T - .013, .96)
     for x, s in ((x0, 1), (x1, -1)):                                         # end members
         yy = ys(x)
         o.append(grid([[P(x, y, t) for y in yy] for t in (0, T)], INTERIOR if s > 0 else 0, flip=s < 0))
@@ -242,20 +242,20 @@ def cargo_door(m):
     hw += [K.box(q, (.034, .12, .006), .002, DARK, rot("Y", math.degrees(math.atan2(n.x, n.z))), 1), K.cyl(q, q + n * .010, .011, seg=10, mat=BARE, bev=.003)]
     m.part("Ramp_CargoDoor", o, "Ramp_Door", "paint", "ramp")
     m.part("Ramp_CargoDoorHardware", hw, "Ramp_Door", "metal_dark", "ramp", lod=2)
-    # narrow ledges that stay on the fuselage where the opening is wider than the door
-    xs = [x for x in np.linspace(TIP_X - .006, -7.02, 8) if A.OPENING(x) - DOOR_HALF > .006]
+    # ears of the ramp: they fill the opening beside the cargo door, where it is wider than the door, and end the side beams when the ramp is down
+    xs = [x for x in np.linspace(TIP_X - .001, -7.02, 9) if A.OPENING(x) - DOOR_HALF > .024]
     led = []
     for e in (1, -1):
         rows = []
         for x in xs:
-            a, b = DOOR_HALF + .008, A.OPENING(x) + .004
+            a, b = DOOR_HALF + .008, A.OPENING(x) - .010
             rows.append([skin_pt(x, a, .050), skin_pt(x, a, .003), skin_pt(x, a, .001)] + [skin_pt(x, a + (b - a) * t, .001 * (1 - t)) for t in (.35, .7, 1)] + [skin_pt(x, b, .055)])
         g = grid(rows, [1, 0, 0, 0, 0, 1] * (len(rows) - 1), flip=True)
         top = grid([[r[0], r[-1]] for r in rows], INTERIOR)
         cap = raw(rows[0], [tuple(range(7))], INTERIOR)
         for q in (g, top, cap):
             led.append(q if e > 0 else flip_y(q))
-    m.part("RampBay_Ledges", led, "Fuselage", "paint", "ramp")
+    m.part("Ramp_Ears", led, "Ramp_Rear", "paint", "ramp")
 
 
 def toe(m):
@@ -318,7 +318,7 @@ def bay_line(x, d, n=14):
     t /= np.linalg.norm(t, axis=1, keepdims=True)
     q = p + np.column_stack([-t[:, 1], t[:, 0]]) * d
     zc = zceil(x) + .100 - d
-    foot = under(round(x, 4), round(A.OPENING(x), 4)) + .012
+    foot = under(round(x, 4), round(A.OPENING(x), 4)) + .036
     keep = (p[:, 0] > A.OPENING(x) + .004) & (q[:, 1] < zc) | ((q[:, 1] < zc) & (p[:, 1] > 2.2))
     q = q[keep & (q[:, 1] > foot)]
     # carry the curve on to the ceiling height
@@ -359,7 +359,7 @@ def aft_bay(m):
             s = K.sweep([(-.016, .001), (-.008, .020), (.008, .020), (.016, .001)], [pa, pb], 0, up)
             sk += [s, K.mirror_y(s)]
     # foot of the wall: seal face the ramp and door press against
-    J = [[Vector((x, *bay_sec(x, .050)[0])), Vector((x, A.OPENING(x) + .003, under(round(x, 4), round(A.OPENING(x), 4)) + .006))] for x in reversed(stations)]
+    J = [[Vector((x, *bay_sec(x, .050)[0])), Vector((x, A.OPENING(x) + .003, under(round(x, 4), round(A.OPENING(x), 4)) + .024))] for x in reversed(stations)]
     g = grid(J, flip=True)
     sk += [g, flip_y(K.copy(g))]
     # deep frame that joins the hold's lining to this bay

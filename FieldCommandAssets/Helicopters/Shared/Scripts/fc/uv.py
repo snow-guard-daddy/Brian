@@ -8,6 +8,17 @@ BIG, SMALL, FILL = .24, .035, .55              # island length as a share of the
                                              # anything longer than SMALL that fills less than FILL of its box (rings and curved strips), so everything packs tightly
 
 
+def fingerprint(objs):
+    """Short code of the texture layout of these objects. Packing is not repeatable, so a rebuilt model needs its textures painted again."""
+    import hashlib
+    h = hashlib.md5()
+    for o in sorted(objs, key=lambda o: o["part"]):
+        a = np.empty(len(o.data.loops) * 2, np.float32)
+        o.data.uv_layers[0].data.foreach_get("uv", a)
+        h.update(np.round(a.reshape(-1, 2).mean(0) * 1e4).astype(np.int32).tobytes() + np.round(a.reshape(-1, 2).std(0) * 1e4).astype(np.int32).tobytes())
+    return h.hexdigest()[:12]
+
+
 def _split_big(obs):
     """Cut long islands into pieces along face edges. Texels are painted by position on the aircraft, so extra seams stay invisible."""
     area, data = 0, []

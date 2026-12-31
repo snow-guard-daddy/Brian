@@ -13,7 +13,7 @@ def little_bird(cfg):
         "05_Top": dict(cam=(-1.2, 0, 30), at=(-1.2, 0, 0), ortho=16.5, **o), "06_Bottom": dict(cam=(-1.2, 0, -30), at=(-1.2, 0, 0), ortho=16.5, ground=False, exposure=1.0, **o),
         "07_Front_ThreeQuarter": dict(cam=(6.4, 5.0, 1.9), at=(-.7, 0, 1.35), mm=46, **o), "08_Rear_ThreeQuarter": dict(cam=(-8.6, 5.2, 2.7), at=(-1.6, 0, 1.4), mm=48, sun=330, **o),
         "09_Cockpit_Exterior": dict(cam=(3.3, 1.7, 1.75), at=(.7, 0, 1.42), mm=48, **o), "10_Pilot_View": dict(cam=EYE, at=(EYE[0] + 1, EYE[1] + .10, EYE[2] - .34), mm=19, exposure=.8, **o),
-        "11_Interior": dict(cam=(.05, 1.05, 1.80), at=(.75, -.20, 1.25), mm=24, exposure=1.0, hide=["Door_Left*", "Bench*Left*"], **o),
+        "11_Interior": dict(cam=(.44, .86, 1.74), at=(.92, -.16, 1.22), mm=20, exposure=1.0, hide=["Door_Left*", "Bench*Left*"], **o),
         "12_Rotor": dict(cam=(1.7, 1.5, 3.05), at=(-.02, 0, 2.52), mm=60, **o), "13_Engine": dict(cam=(-2.9, 2.5, 1.35), at=(-1.05, 0, 1.45), mm=50, sun=300, **{**o, "pose": {}}),
         "14_Landing_Gear": dict(cam=(2.9, 2.7, .75), at=(.1, .55, .42), mm=48, **o),
         "15_Human_Scale": dict(cam=(5.6, 6.6, 1.7), at=(-.6, .4, 1.25), mm=46, figures=[((1.3, 2.15, 0, 200), "stand"), ((-1.6, 1.9, 0, 40), "stand"), *CREW], **o),

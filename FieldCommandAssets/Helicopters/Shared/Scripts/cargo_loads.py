@@ -17,7 +17,7 @@ def pallet(v=0):
     return lib(("pallet", v), I.pallet_wood, v)
 
 
-def lash(ld, axis, v, base=(), width=.05, colour="olive", side=1, zmin=0.0, gear=True, thick=.0028, step=30):
+def lash(ld, axis, v, base=(), width=.05, colour="olive", side=1, zmin=0.0, gear=True, thick=.0028, step=30, at=.5):
     """Ratchet strap (or steel band) pulled tight round everything that lies in its plane.
 
     axis: normal of the plane; v: where it cuts; base: extra (a, z) points, the underside of the pallet deck the strap runs through."""
@@ -44,11 +44,11 @@ def lash(ld, axis, v, base=(), width=.05, colour="olive", side=1, zmin=0.0, gear
             if d.z < -.2 or axis != "x" and d.x < 0:
                 d = -d
             m = Matrix((d, n.cross(d), n)).transposed().to_4x4()
-            m.translation = a.lerp(b, .5) + n * (thick / 2 + .0002)
+            m.translation = a.lerp(b, at) + n * (thick / 2 + .0002)
             ld.put(lib("clip", I.seal_clip, width) if steel else lib("ratchet", I.ratchet), m)
             if not steel:                                          # free tail tucked down along the strap
                 p = m.translation
-                tail = [(p - d * .055 + n * .010, n), (p - d * .085 + n * .007, n), (p - d * .16 + n * .0035, n), (p - d * min(.36, best[0] * .47) + n * .0035, n)]
+                tail = [(p - d * .055 + n * .010, n), (p - d * .085 + n * .007, n), (p - d * .16 + n * .0035, n), (p - d * min(.36, best[0] * (.5 - abs(at - .5)) * .94) + n * .0035, n)]
                 ob, reg = ribbon(tail, ax, width * .98, .0022, "web_" + colour, False, look="strap", col=STRAP[colour])
                 ld.put(Item(ob, "webbing", set="cargo_equip", regions=reg))
     return ld
@@ -200,7 +200,7 @@ def aluminum(level):
             ld.put(lib("xslot", I.extrusion_stack, "tslot", 5, 4, .97, 2), t @ T((0, .05, .353)))
         ld.put(lib("xchan", I.channel_stack, 6 if level == 33 else 6, .97, 3), t @ T((0, -.155, .0)))
         for y in (-.21, .21):
-            lash(ld, "y", y, one("y"), .05, "grey", 1)
+            lash(ld, "y", y, one("y"), .05, "grey", 1, at=.70)
         lash(ld, "x", -.26, one("x"), .05, "grey", 1)
         return ld
     base2(ld)
@@ -209,8 +209,8 @@ def aluminum(level):
             ld.put(ing(i), T((x, -.225, D)) @ m)
     t = T((0, .365, D))
     ld.put(lib("xbox2", I.extrusion_stack, "box", 7, 5, 1.97, 4), t)
-    ld.put(lib("xslot2", I.extrusion_stack, "tslot", 8, 3, 1.97, 5), t @ T((0, 0, .2525)))
-    ld.put(lib("xtube2", I.extrusion_stack, "tube", 6, 2, 1.97, 6), t @ T((0, 0, .3735)))
+    ld.put(lib("xslot2", I.extrusion_stack, "tslot", 8, 2, 1.97, 5), t @ T((0, 0, .2525)))
+    ld.put(lib("xtube2", I.extrusion_stack, "tube", 6, 2, 1.97, 6), t @ T((0, 0, .3332)))
     z = D + 8 * .0772 + .001
     for i, x in enumerate((-.75, 0, .75)):
         ld.put(lib(("abat", i), I.board, .66, .06, .035, 370 + i, set="cargo_equip", stain=.3), T((x, -.225, z)) @ R(90))

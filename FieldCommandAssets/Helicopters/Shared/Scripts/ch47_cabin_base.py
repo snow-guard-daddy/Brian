@@ -1,5 +1,4 @@
 """Shared numbers and helpers of the CH-47 cabin modules: frame stations, the section curve of the lining, ramp coordinates, open-sheet meshes."""
-import functools
 import math
 import random
 from functools import lru_cache
@@ -219,28 +218,37 @@ def chop(ob, step=1.15):
     bm.free()
 
 
-@functools.lru_cache(None)
-def _outline(x):
-    p = np.asarray(A.section(x))
-    return p[np.argsort(p[:, 1])]
+@lru_cache(None)
+def _outline(x, gap):
+    """Outer skin at station x, drawn in by `gap`: (z, y) tables for the width at a height, and (y, z) of roof and belly."""
+    p = np.asarray(A.section(x), float)
+    t = np.gradient(p, axis=0)
+    n = np.column_stack([t[:, 1], -t[:, 0]])
+    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
+    mid = p[:, 1].mean()
+    n *= np.where((n * (p - [0, mid])).sum(1) > 0, -1, 1)[:, None]           # inwards
+    q = p + n * gap
+    q[:, 0] = np.maximum(q[:, 0], 0)
+    k = int(q[:, 0].argmax())
+    up, dn = q[:k + 1], q[k:]
+    return q[np.argsort(q[:, 1])], up[np.argsort(up[:, 0])], dn[np.argsort(dn[:, 0])], q[k, 0], q[k, 1]
 
 
-def tuck(ob, gap=.006):
-    """Keep everything inside the outer skin: a point outside moves inboard or up, whichever is less."""
+def tuck(ob, gap=.011):
+    """Keep everything inside the outer skin: a point outside moves inboard, up or down, whichever is least. The stations lean ahead of x 4.6, hence more room there."""
     n = 0
     for v in ob.data.vertices:
         x, y, z = v.co
-        if z > 1.35 and abs(y) < 1.05 and x > -4.2 and z < 2.9:
+        side, up, dn, wide, zm = _outline(round(x, 3), gap if x < 4.6 else gap * 2.5)
+        a = abs(y)
+        lim = float(np.interp(z, side[:, 1], side[:, 0]))
+        if a <= lim + 1e-5 and side[0, 1] <= z <= side[-1, 1]:
             continue
-        p = _outline(round(x, 3))
-        dy = abs(y) - float(np.interp(z, p[:, 1], p[:, 0])) + gap
-        if dy > 0:
-            up = 9
-            if z < 1.4 and abs(y) < p[:, 0].max():
-                up = under(round(x, 2), round(min(abs(y), p[:, 0].max() - .02), 3)) + gap - z
-            if 0 < up < dy:
-                v.co.z = z + up
-            else:
-                v.co.y = math.copysign(max(abs(y) - dy, 0), y)
-            n += 1
+        b = min(a, wide - 1e-4)
+        zt = float(np.interp(b, up[:, 0], up[:, 1]) if z > zm else np.interp(b, dn[:, 0], dn[:, 1]))
+        if side[0, 1] <= z <= side[-1, 1] and (a > wide or a - lim <= abs(zt - z)):
+            v.co.y = math.copysign(lim, y)
+        else:
+            v.co.y, v.co.z = math.copysign(b, y), zt
+        n += 1
     return n

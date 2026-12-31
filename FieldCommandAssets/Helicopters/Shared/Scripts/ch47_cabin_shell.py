@@ -340,7 +340,7 @@ def companionway(m):
     # its side towards the walk-through: shear panel with openings and a cable run
     for z0, z1 in ((1.06, 1.39), (1.73, 2.01), (2.37, 2.65)):
         o.append(bx(((xa + x1) / 2, yi + .002, (z0 + z1) / 2), (x1 - xa - .05, .004, z1 - z0), .001))
-    o.append(bx((x1 + .004, (yi + 1.235) / 2, (FZ + CZ) / 2 + .07), (.012, 1.235 - yi, CZ - FZ + .15), 0))
+    o.append(bx((x1 + .004, (yi + 1.235) / 2, (FZ + CZ) / 2 + .04), (.012, 1.235 - yi, CZ - FZ + .09), 0))
     for side in (1, -1):                                                     # skin behind the racks
         o.append(lining([5.20 if side > 0 else 5.26, 5.685], [-.01, 1.60], SKIN, side=side))
     cut = len(o)
@@ -367,10 +367,10 @@ def companionway(m):
             y, z = ym - .27 + j * .0415, 2.26 + i * .072
             out = .018 if r.random() < .04 else .010
             box += [K.cyl((xr - .009, y, z), (xr - .013, y, z), .0085, seg=6, mat=BARE, bev=0), K.cyl((xr - .012, y, z), (xr - .012 - out, y, z), .0055, seg=6, mat=SEAL, bev=.0015)]
-    o.append(bx((x1 + .004, -(yi + 1.235) / 2, (FZ + CZ) / 2 + .07), (.012, 1.235 - yi, CZ - FZ + .15), 0))
+    o.append(bx((x1 + .004, -(yi + 1.235) / 2, (FZ + CZ) / 2 + .04), (.012, 1.235 - yi, CZ - FZ + .09), 0))
     # bulkhead around the opening: header, trim and a rolled black-out curtain
     zh = 2.93
-    o += [bx((x1 + .004, 0, (zh + 3.17) / 2), (.012, 2 * yi + .02, 3.17 - zh), .0)]
+    o += [bx((x1 + .004, 0, (zh + 3.14) / 2), (.012, 2 * yi + .02, 3.14 - zh), .0)]
     for e in (1, -1):
         o += [bx((x1 - .002, e * (yi - .012), (FZ + zh) / 2), (.030, .024, zh - FZ), .006, SEAL)]
     o += [bx((x1 - .002, 0, zh - .008), (.030, 2 * yi, .022), .006, SEAL)]

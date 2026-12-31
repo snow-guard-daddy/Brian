@@ -52,7 +52,7 @@ def main():
             ln = (P - T).length
             err = max((b.head - T).length, (r.head - P).length, (b.y_axis - line).length, (r.y_axis + line).length)
             print(f"  {name:7s} ram {s}: pin to pin {ln:.3f} m, rod still inside barrel {BARREL + ROD - ln:.3f} m, rod end to barrel pin {ln - ROD:.3f} m, worst end error {err * 1000:.4f} mm")
-        for k in ("Ramp_Skin", "Ramp_ToeFlaps", "Ramp_CargoDoor", "Ramp_RamRod_L", "Ramp_RamBarrel_L"):
+        for k in ("Ramp_Skin", "Ramp_Ears", "Ramp_ToeFlaps", "Ramp_CargoDoor", "Ramp_RamRod_L", "Ramp_RamBarrel_L"):
             V, _, _ = tris([parts[k]], arm)
             z = np.array(V)[:, 2]
             print(f"          lowest point of {k}: {z.min():.4f} m above ground")
@@ -60,7 +60,7 @@ def main():
     worst = 9
     for t in np.linspace(0, 1, 9):
         rig.pose(arm, m, {"ramp_door": DOOR_TURN * t})
-        V, F, own = tris([parts[k] for k in ("Ramp_Floor", "Ramp_Skin", "Ramp_SideBeams", "Ramp_Hardware")], arm)
+        V, F, own = tris([parts[k] for k in ("Ramp_Floor", "Ramp_Skin", "Ramp_Ears", "Ramp_SideBeams", "Ramp_Hardware")], arm)
         tree = BVHTree.FromPolygons(V, F)
         W, G, _ = tris([parts["Ramp_CargoDoor"]], arm)
         hit = tree.overlap(BVHTree.FromPolygons(W, G))

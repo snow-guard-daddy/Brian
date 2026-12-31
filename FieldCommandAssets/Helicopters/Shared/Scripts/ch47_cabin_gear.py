@@ -166,7 +166,7 @@ def ceiling_services(m):
             x = 1.2 + .8 * k
             o.append(K.cyl((x, y, z), (x + .045, y, z), q * 1.5, seg=6, mat=BARE, bev=.002))
             xx = 4.235 - .035 * k                                            # turning down the narrow bay by the door
-            o.append(run([(4.22, y, z), (xx + .004, y - .012, z - .05), (xx, -1.17, 2.60), (xx, -1.195, 2.40), (xx, -1.195, 1.8), (xx, -1.195, 1.06)], q, mt, 8, 16))
+            o.append(run([(4.22, y, z), (xx + .004, y - .012, z - .05), (xx, -1.17, 2.60), (xx, -1.195, 2.40), (xx, -1.190, 1.7), (xx, -1.150, 1.25), (xx, -1.138, 1.00)], q, mt, 8, 16))
         for f_ in FRAMES[2:-1]:
             cl += clamp((f_, y, z), (1, 0, 0), q, (0, -math.cos(a), math.sin(a)))
     # slim loom on the frames above the windows, left
@@ -178,9 +178,10 @@ def ceiling_services(m):
         for e in (1, -1):
             if e < 0 and x in (-3.90, -4.01):
                 continue
-            pp = [sec(s, SKIN - q - .004)[0] for s in (.02, .5, 1.0, 1.5, S1 + .16, S1 + .32, S2 - .12, S2, S2 + .2, S3 - .02)]
+            pp = [sec(s, SKIN - q - .004)[0] for s in (.5, 1.0, 1.5, S1 + .16, S1 + .32, S2 - .12, S2, S2 + .2, S3 - .02)]
+            pp = [(1.138 - q, FZ - .004), (1.140 - q, FZ + .08), (pp[0][0] - .015, FZ + .27)] + pp                # the hull narrows towards the floor, so they lean inboard
             o.append(run([(x, e * yy, zz) for yy, zz in pp], q, mt, 8))
-            for s in (.30, 1.12, 1.62, 2.30):
+            for s in (.52, 1.12, 1.62, 2.30):
                 (yy, zz), n = sec(s, SKIN - q - .004)
                 cl += clamp((x, e * yy, zz), (0, e * -n[1], n[0]) if s > S1 else (0, 0, 1), q, (0, -n[0] * e, -n[1]))
     m.part("Cab_Services", o, "Fuselage", "metal_dark", "cabin_gear", lod=2)

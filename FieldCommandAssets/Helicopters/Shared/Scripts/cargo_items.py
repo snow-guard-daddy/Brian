@@ -525,7 +525,7 @@ def pump(seed=0):
     # engine: crankcase, finned cylinder, recoil starter, tank, muffler, air cleaner
     o += [K.box((-.10, 0, .115), (.19, .20, .155), .018, DARK), K.lathe([(0, .055), (.040, .055), (.070, .045), (.095, .012), (.097, 0), (0, 0)], (-.195, 0, .150), NX, 26, YELLOW)]
     o += [K.box((-.10, .075 + i * .0135, .235), (.115, .006, .105), 0, BARE) for i in range(7)] + [K.box((-.10, .118, .235), (.085, .10, .080), .008, BARE, seg=1)]
-    o += [K.superbox((-.10, -.045, .345), (.260, .215, .130), 5, YELLOW, seg=18), K.cyl((-.10, -.045, .405), (-.10, -.045, .428), .026, seg=16, bev=.003, mat=SEAL), K.superbox((.035, .125, .305), (.115, .105, .085), 5, DARK, seg=14), K.superbox((-.02, -.135, .24), (.10, .055, .10), 4, SEAL, seg=12)]
+    o += [K.superbox((-.10, -.045, .345), (.260, .215, .130), 5, YELLOW, seg=12), K.cyl((-.10, -.045, .405), (-.10, -.045, .428), .026, seg=16, bev=.003, mat=SEAL), K.superbox((.035, .125, .305), (.115, .105, .085), 5, DARK, seg=10), K.superbox((-.02, -.135, .24), (.10, .055, .10), 4, SEAL, seg=8)]
     # centrifugal pump, suction to the front, discharge upwards
     o += [K.lathe([(0, .050), (.060, .050), (.098, .030), (.108, 0), (.108, -.035), (.092, -.052), (0, -.052)], (.110, 0, .140), X, 28, REDPAINT), K.cyl((.150, 0, .140), (.215, 0, .140), .036, seg=18, mat=REDPAINT), K.cyl((.212, 0, .140), (.262, 0, .140), .042, seg=16, bev=.004, mat=BARE)]
     o += [K.cyl((.110, 0, .225), (.110, 0, .335), .033, seg=18, mat=REDPAINT), K.cyl((.110, 0, .330), (.110, 0, .375), .042, seg=16, bev=.004, mat=BARE)]
@@ -652,7 +652,7 @@ def crate(L, W, H, seed=0, set="cargo_c", frame=.022, stencil=("SPARE PARTS", "G
     f0 = .080 if H > .7 else .060
     bay, bx = ((L / 2 - 1.5 * f0) * .92, L / 4 - f0 / 4) if L > .9 else ((L - 2 * f0) * .80, 0)      # stencils sit between the stiles, never across one
     for s in (1, -1):
-        dec += [text([*stencil], (-bx * s, -s * (W / 2 - frame), sk + (H - sk) * .55), X if s > 0 else NX, Z, min(.05, L / 14, bay / (.80 * max(len(t) for t in stencil))), "23231f", .8, tol=.004), label("handling", ((bx if L > .9 else L * .33) * s, -s * (W / 2 - frame), sk + (H - sk) * (.33 if H > .7 else .5)), X if s > 0 else NX, Z, .20 if H > .7 else .10, .08 if H > .7 else .04, tol=.004),
+        dec += [text([*stencil], (-bx * s, -s * (W / 2 - frame), sk + (H - sk) * .55), X if s > 0 else NX, Z, min(.05, L / 14, bay / (.92 * max(len(t) for t in stencil))), "23231f", .8, tol=.004), label("handling", ((bx if L > .9 else L * .33) * s, -s * (W / 2 - frame), sk + (H - sk) * (.33 if H > .7 else .5)), X if s > 0 else NX, Z, .20 if H > .7 else .10, .08 if H > .7 else .04, tol=.004),
                 text(["LOT %d" % (3300 + seed * 17), "%.2f M3" % (L * W * H)], (s * (L / 2 - frame), 0, sk + (H - sk) * (.33 if H > .7 else .30)), (0, s, 0), Z, min(.04, W / 16), "23231f", .8, tol=.004)]
     it.append((Item(core, "wood", "ply", set, seed + 40, dec, th=.012, whole=1), Matrix()))
     fw = .080 if H > .7 else .060

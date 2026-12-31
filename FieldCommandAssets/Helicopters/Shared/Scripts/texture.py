@@ -26,23 +26,26 @@ from fc import paths            # noqa: E402
 JOBS = 3
 
 
-def scene(key):
+def scene(key, tri=True):
     import bpy
     from fc import gbuffer
     bpy.ops.wm.open_mainfile(filepath=str(paths.work_blend(key)))
     m, sets = importlib.import_module(key).spec(), {}      # sets of a shared base airframe belong to the base
     for o in sorted((o for o in bpy.data.objects if o.type == "MESH"), key=lambda o: o.name):
-        gbuffer.triangulate(o)
+        if tri:
+            gbuffer.triangulate(o)
         if o.get("owner", key) == key:
             sets.setdefault(o["set"], []).append(o)
     sets.pop("fx", None), sets.pop("glass", None)
     return m, sets
 
 
-def occlusion(key):
+def occlusion(key, only=None):
     import bpy
     from fc import gbuffer
     m, sets = scene(key)
+    if only:
+        sets = {k: v for k, v in sets.items() if k in only.split(",")}
     out = paths.CACHE / f"ao_{key}"
     out.mkdir(parents=True, exist_ok=True)
     first = next(iter(m.configs.values()))["modules"] if m.configs else list(m.modules)
@@ -53,10 +56,13 @@ def occlusion(key):
 def paint(key, name, size=None):
     import numpy as np
     from PIL import Image
-    from fc import gbuffer
+    from fc import gbuffer, uv
     from fc.canvas import SCHEMES, Canvas, fill
     t0 = time.time()
-    m, sets = scene(key)
+    m, sets = scene(key, False)
+    layout = uv.fingerprint(sets[name])
+    for o in sets[name]:
+        gbuffer.triangulate(o)
     n = int(size or m.sets[name]["size"])
     g = gbuffer.rasterise(sets[name], n)
     im = np.nan_to_num(np.load(paths.CACHE / f"ao_{key}" / f"ao_{name}.npy").astype(np.float32))
@@ -92,7 +98,7 @@ def paint(key, name, size=None):
     if painted:
         save("Tint", c.col[:, :4], (0, 0, 0, 1))
         save("Mask", np.round(np.stack([c.col[:, 3], c.col[:, 4], c.dirt], -1) * 63.75) / 63.75, (1, 0, 0))
-    (paths.CACHE / f"ao_{key}" / f"{name}.json").write_text(json.dumps({"density_px_per_m": round(g["density"]), "size": n, "covered": round(len(g["idx"]) / n / n, 3), "painted": bool(painted), "emissive": bool(c.emis.max() > .02)}))
+    (paths.CACHE / f"ao_{key}" / f"{name}.json").write_text(json.dumps({"layout": layout, "density_px_per_m": round(g["density"]), "size": n, "covered": round(len(g["idx"]) / n / n, 3), "painted": bool(painted), "emissive": bool(c.emis.max() > .02)}))
     print(f"  {key} {name}: {len(g['idx']) / n / n:.0%} covered, {g['density']:.0f} px/m, {time.time() - t0:.0f} s", flush=True)
 
 
@@ -101,7 +107,7 @@ def main(key, sets=None, size=None):
     run = lambda *a: subprocess.Popen([sys.executable, __file__, "--job", key, *a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     done = paths.CACHE / f"ao_{key}" / "done"
     if not done.exists() or done.stat().st_mtime < paths.work_blend(key).stat().st_mtime:
-        j = run("occlusion")
+        j = run("occlusion", *([sets] if sets not in (None, "all") else []))      # some sets only: the others keep their earlier bake
         text = j.communicate()[0]
         if j.returncode:
             sys.exit(text[-3000:])
@@ -125,8 +131,8 @@ def main(key, sets=None, size=None):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--job":
-        big = int(a[3]) >= 4096 if len(a) > 3 else True
+        big = int(a[3]) >= 4096 if len(a) > 3 and a[3].isdigit() else True
         with paths.slot("heavy" if big else "light", 3):
-            occlusion(a[1]) if a[2] == "occlusion" else paint(*a[1:])
+            occlusion(a[1], *a[3:]) if a[2] == "occlusion" else paint(*a[1:])
     else:
         main(*a)

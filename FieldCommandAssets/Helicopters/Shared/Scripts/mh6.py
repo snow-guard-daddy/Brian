@@ -242,7 +242,7 @@ def rope_bar():
         # release hook, pin and lanyard
         e = Vector((x, s * 1.02, 1.918))
         o += [K.box(e + Vector((0, 0, .006)), (.040, .070, .040), .006, DARK), K.lathe([(.016, -.008), (.030, -.008), (.030, .008), (.016, .008)], e + Vector((0, 0, -.036)), (1, 0, 0), 24, BARE), K.cyl(e + Vector((-.034, 0, .004)), e + Vector((.034, 0, .004)), .007, seg=12, mat=BARE), K.pipe(K.spline([e + Vector((.034, 0, .004)), e + Vector((.055, -s * .10, -.03)), Vector((x + .03, s * .80, 1.925))], 12), .0026, 6, YELLOW)]
-        o.append(K.superbox((x, s * 1.085, 1.950), (.055, .030, .062), 5, RUBBER))
+        o.append(K.superbox((x, s * 1.085, 1.950), (.055, .056, .062), 5, RUBBER))
     return o
 
 
