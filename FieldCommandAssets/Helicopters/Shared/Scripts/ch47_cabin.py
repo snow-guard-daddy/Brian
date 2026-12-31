@@ -1,7 +1,7 @@
 """CH-47F hold: shell, ramp, troop seats and cargo gear. Geometry lives in the ch47_cabin_*.py helpers."""
 import importlib
 
-from ch47_cabin_base import D, FZ, chop
+from ch47_cabin_base import D, FZ, chop, tuck
 
 _PARTS = [importlib.import_module("ch47_cabin_" + n) for n in ("shell", "ramp", "seats", "gear")]
 R = importlib.import_module("ch47_cabin_ramp")
@@ -30,6 +30,8 @@ def build(m):
     for o in m.objs[n:]:
         chop(o)
         t = o["part"]
+        if t.startswith(("Cab_", "RampBay", "Ramp_HingeF")):
+            tuck(o)
         o["uv_scale"] = SCALE.get(t, (.6 if t.endswith("Leg") else 1.0) if t.startswith("Seat_") else 1.0)
 
 

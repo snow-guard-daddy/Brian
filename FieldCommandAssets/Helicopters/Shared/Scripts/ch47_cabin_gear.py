@@ -98,7 +98,7 @@ def clamp(p, axis, r, mount, mat=BARE):
     p, a, d = Vector(p), Vector(axis).normalized(), Vector(mount).normalized()
     t = p + d * (r + .010)
     M = Matrix((a, d.cross(a), d)).transposed()
-    return [K.lathe([(r + .0004, -.006), (r + .003, -.006), (r + .003, .006), (r + .0004, .006)], p, a, 8, SEAL),
+    return [K.lathe([(r + .0003, -.0065), (r + .0034, 0), (r + .0003, .0065)], p, a, 8, SEAL),
             K.box(t, (.013, .010, .020), 0, mat, M, 1), K.cyl(t - d.cross(a) * .008, t + d.cross(a) * .008, .004, seg=5, mat=mat, bev=0)]
 
 

@@ -681,6 +681,7 @@ def tilt(cx, cy, w, ax=0.0, ay=0.0, turn=0.0):
 
 class Board:
     """One flat panel. origin is the middle of its lower edge."""
+    legend = 1.0                                         # factor on small lettering, for panels read from further away
 
     def __init__(s, name, origin, right, up, w, h, module=None):
         s.name, s.w, s.h, s.module = name, w, h, module
@@ -694,6 +695,7 @@ class Board:
 
     # ---- lettering
     def label(s, u, v, t, h=.0026, c=INK, anchor="mm", f="sans", angle=0):
+        h *= s.legend if h < .0030 else 1
         s.ink.append(lambda p, U=u, V=v: p.text((U + s.w / 2) * 1000, (s.h - V) * 1000, t, h * 1000, c, anchor, f, angle))
         return s
 
@@ -973,7 +975,7 @@ class Board:
                 im[..., 3] *= .93
                 c.image(k, im, (0, s.h / 2), (s.w, s.h), (M[:3, 3], M[:3, 0], M[:3, 1]), rough=.6)
                 j = k[c.col[k, :3].max(1) > .16]                     # lettering is lit from behind, faintly
-                c.emis[j] = c.col[j, :3] * .10 * glow
+                c.emis[j] = c.col[j, :3] * .18 * glow
 
 
 def cable(points, r=.004, seg=8, mat=SEAL, n=None):

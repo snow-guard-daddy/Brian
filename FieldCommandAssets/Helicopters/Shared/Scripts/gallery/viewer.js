@@ -14,7 +14,7 @@ if (r) {
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.shadowMap.enabled = true;
-  r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.shadowMap.type = THREE.PCFShadowMap;
   box.prepend(r.domElement);
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .05, 400), ctl = new OrbitControls(cam, r.domElement);
   ctl.enableDamping = true;
@@ -36,7 +36,7 @@ if (r) {
   sc.add(floor);
 
   const cache = {};
-  let cur = null, mixer = null, clock = new THREE.Clock(), view = null, wire = false, action = null, token = 0;
+  let cur = null, mixer = null, clock = new THREE.Timer(), view = null, wire = false, action = null, token = 0;
 
   const script = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
   async function bytes(key) {
@@ -142,7 +142,7 @@ if (r) {
   const size = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   new ResizeObserver(size).observe(box);
   size();
-  r.setAnimationLoop(() => { const dt = Math.min(clock.getDelta(), .1); if (mixer) mixer.update(dt); $("#seat").hidden = !(cur && D[cur].seat); ctl.update(); r.render(sc, cam); });
+  r.setAnimationLoop(() => { clock.update(); const dt = Math.min(clock.getDelta(), .1); if (mixer) mixer.update(dt); $("#seat").hidden = !(cur && D[cur].seat); ctl.update(); r.render(sc, cam); });
   window.FC = { open, config, play, ready: () => note.textContent === "" && cur, info: () => r.info.render };
   open(location.hash.slice(1) in D ? location.hash.slice(1) : Object.keys(D)[0]);
 }

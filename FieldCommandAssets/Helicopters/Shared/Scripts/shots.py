@@ -1,7 +1,7 @@
 """Cameras and staging of every review picture. Metres, +X forward, +Y left, +Z up."""
 C = (-1.0, 0, 1.35)
 PAX = [(f"Passenger_{s}_{e}", "sit_bench") for s in ("Left", "Right") for e in ("Front", "Rear")]
-CREW = [("Pilot", "sit_pilot"), ("Copilot", "sit_pilot")]
+CREW = [("Pilot", "sit_pilot_low"), ("Copilot", "sit_pilot_low")]
 EYE = (.47, -.33, 1.80)
 
 

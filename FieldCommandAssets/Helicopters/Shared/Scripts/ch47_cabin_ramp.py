@@ -132,7 +132,7 @@ def ramp(m):
     # tip: end frame with the slot the cargo door runs in
     x, sl = TIP_X, DOOR_HALF + .006
     lo = lambda y: skin_pt(x, y, .004)
-    hi = lambda y: Vector((x, y, fl(x) - .016 - .10 * (1 - (y / sl) ** 2)))
+    hi = lambda y: Vector((x, y, fl(x) - .012 - .085 * (1 - (y / sl) ** 2)))
     floor_ = lambda y: Vector((x, y, fl(x)))
     yy = wings(1.0) + [sl]
     yy = yy[:0:-1] + [-y for y in yy]
@@ -146,8 +146,8 @@ def ramp(m):
         skin.append(o)
     ax = Vector((DOOR_AXIS[0], 0, DOOR_AXIS[1]))                              # inside of the slot, as far as one can look in
     turn = lambda v, d: ax + rot("Y", -d) @ (Vector((v.x, 0, v.z)) - ax) + Vector((0, v.y, 0))
-    for g, f_ in ((lo, 1), (hi, 0)):
-        skin.append(grid([[turn(g(y), d) for y in yy] for d in (0, 2.5, 5)], DARK, flip=bool(f_)))
+    skin.append(grid([[turn(lo(y), d) for y in yy] for d in (0, 2.5, 5)], DARK, flip=True))
+    skin.append(grid([[hi(y) - RU * d for y in yy] for d in (0, .20, .40)], DARK))                                # runs along the floor panels
     m.part("Ramp_Skin", skin, "Ramp_Rear", "paint", "ramp")
     m.part("Ramp_SideBeams", ins, "Ramp_Rear", "paint", "ramp")
     fl_p, rings, cle = ramp_floor()

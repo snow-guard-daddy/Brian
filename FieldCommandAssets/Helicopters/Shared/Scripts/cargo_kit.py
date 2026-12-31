@@ -376,11 +376,12 @@ def ribbon(pn, axis, width, thick, cls, closed=True, mat=0, look="strap", step=.
         for f in range(4):
             fs.append((i * 4 + f, i * 4 + (f + 1) % 4, j * 4 + (f + 1) % 4, j * 4 + f))
             ids.append(base + (s * STRAP_LONG + c % per) * 4 + f)
-        if c < per and d.length > 1e-5:                    # wherever a copy first shows, its texels must know which way the webbing runs
-            nn = (seq[i][1] + seq[j][1]).normalized()
-            mm = Matrix((d.normalized(), ax, nn)).transposed().to_4x4()
+        if d.length > 1e-5:                                # any copy may turn out to own the texels, so each piece says which way the webbing runs
+            nn = ((seq[i][1] + seq[j][1]) - d.normalized() * d.normalized().dot(seq[i][1] + seq[j][1])).normalized()
+            yy = (ax - d.normalized() * d.normalized().dot(ax)).normalized()
+            mm = Matrix((d.normalized(), yy, nn)).transposed().to_4x4()
             mm.translation = seq[i][0]
-            reg.append(region(look, (0, -width / 2, -thick), (d.length, width / 2, thick), mm, c, s0=float(c * step), w=width, **p))
+            reg.append(region(look, (0, -width / 2, -thick), (d.length, width / 2, thick), mm, c % per, s0=float(c % per * step), w=width, **p))
     if not closed:
         fs += [(0, 1, 2, 3), ((m - 1) * 4 + 3, (m - 1) * 4 + 2, (m - 1) * 4 + 1, (m - 1) * 4)]
         ids += [base + (STRAP_LONG + STRAP_SHORT) * 4, base + (STRAP_LONG + STRAP_SHORT) * 4 + 1]

@@ -1,4 +1,5 @@
 """Shared numbers and helpers of the CH-47 cabin modules: frame stations, the section curve of the lining, ramp coordinates, open-sheet meshes."""
+import functools
 import math
 import random
 from functools import lru_cache
@@ -216,3 +217,30 @@ def chop(ob, step=1.15):
                 bmesh.ops.bisect_plane(bm, geom=list(geom), dist=1e-4, plane_co=no * (lo + (hi - lo) * q / n), plane_no=no)
     bm.to_mesh(ob.data)
     bm.free()
+
+
+@functools.lru_cache(None)
+def _outline(x):
+    p = np.asarray(A.section(x))
+    return p[np.argsort(p[:, 1])]
+
+
+def tuck(ob, gap=.006):
+    """Keep everything inside the outer skin: a point outside moves inboard or up, whichever is less."""
+    n = 0
+    for v in ob.data.vertices:
+        x, y, z = v.co
+        if z > 1.35 and abs(y) < 1.05 and x > -4.2 and z < 2.9:
+            continue
+        p = _outline(round(x, 3))
+        dy = abs(y) - float(np.interp(z, p[:, 1], p[:, 0])) + gap
+        if dy > 0:
+            up = 9
+            if z < 1.4 and abs(y) < p[:, 0].max():
+                up = under(round(x, 2), round(min(abs(y), p[:, 0].max() - .02), 3)) + gap - z
+            if 0 < up < dy:
+                v.co.z = z + up
+            else:
+                v.co.y = math.copysign(max(abs(y) - dy, 0), y)
+            n += 1
+    return n

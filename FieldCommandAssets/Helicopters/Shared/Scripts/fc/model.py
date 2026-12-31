@@ -31,25 +31,31 @@ class Model:
         return value
 
     def bone(self, name, parent, head, axis, length=.2):
+        assert name not in self.bones, "bone declared twice: " + name
         self.bones[name] = {"parent": parent, "head": tuple(head), "axis": tuple(Vector(axis).normalized()), "length": length}
 
     def channel(self, name, *drives, lo=None, hi=None, unit="deg"):
         """drives: (bone, 'rot' or 'loc', axis or None for the bone's own axis, gain)."""
+        assert name not in self.channels, "channel declared twice: " + name
         self.channels[name] = {"drives": drives, "lo": lo, "hi": hi, "unit": unit}
 
     def socket(self, name, pos, rot=(0, 0, 0), parent="Root", use=""):
         """Attachment point. rot = (roll, pitch, yaw) in degrees, right-handed about aircraft X, Y, Z. Zero means facing forward."""
+        assert name not in self.sockets, "socket declared twice: " + name
         self.sockets[name] = {"pos": tuple(pos), "rot": tuple(rot), "parent": parent, "use": use}
 
     def module(self, name, socket, use="", kind="static"):
         """A removable part exported on its own. Its pivot is the attachment point `socket`."""
+        assert name not in self.modules, "module declared twice: " + name
         self.modules[name] = {"socket": socket, "use": use, "kind": kind}
 
     def config(self, name, modules, use=""):
+        assert name not in self.configs, "config declared twice: " + name
         self.configs[name] = {"modules": list(modules), "use": use}
 
     def clip(self, name, seconds, fn, loop=False, use=""):
         """fn(t) with t in seconds returns {channel: value}."""
+        assert name not in self.clips, "clip declared twice: " + name
         self.clips[name] = {"seconds": seconds, "fn": fn, "loop": loop, "use": use}
 
     def texset(self, name, size=4096, use="", ao_dist=1.0):

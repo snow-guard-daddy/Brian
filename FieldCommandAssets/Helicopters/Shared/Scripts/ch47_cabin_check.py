@@ -84,7 +84,7 @@ def main():
                 p = a.lerp(b, t)
                 q = tree.ray_cast(p, Vector((0, 0, -1)))
                 foot = q[0].z if q[0] and q[0].z > 0 else 0
-                best, who, step = 9, "", STEP if p.x > -4.3 else .34       # on the slope the ground ahead is no obstacle
+                best, who, step = 9, "", STEP if p.x > -4.3 else .22       # on the slope the ground ahead rises .12 m within the radius
                 for h in np.linspace(RAD, TALL - RAD, 14):
                     c = Vector((p.x, p.y, foot + h))
                     ok = lambda loc: foot + step < loc.z < foot + 1.72
@@ -135,7 +135,7 @@ def main():
             for h in np.linspace(RAD, TALL - RAD, 10):
                 for n, tr in trees:
                     q = tr.find_nearest(Vector((p.x, p.y, foot + h)))
-                    if q[0] and foot + (STEP if p.x > -4.3 else .34) < q[0].z < foot + 1.72 and q[3] < worst[0] and not n.startswith(("Hold_Floor", "Ramp_Deck", "Ramp_Flaps")):
+                    if q[0] and foot + (STEP if p.x > -4.3 else .22) < q[0].z < foot + 1.72 and q[3] < worst[0] and not n.startswith(("Hold_Floor", "Ramp_Deck", "Ramp_Flaps")):
                         worst = (q[3], n, round(p.x, 2))
     print(f"  collision shapes: least side clearance {(worst[0] - RAD) * 100:.0f} cm at {worst[1]}, x {worst[2]}")
 

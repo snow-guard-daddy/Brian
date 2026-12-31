@@ -462,13 +462,20 @@ def stage_glb(J):
         for n in clips:
             rig.bake(J.arm, J.m, n)
         J.arm.animation_data_clear()
+        ad = J.arm.animation_data_create()
+        for n in clips:                                  # one track per clip; the exporter names each animation after its track
+            tr = ad.nla_tracks.new()
+            tr.name = n
+            st = tr.strips.new(n, 0, bpy.data.actions[n])
+            st.name = n
+            tr.mute = True
         rig.pose(J.arm, J.m, {})
     for o in list(bpy.data.objects):
         if o.type == "EMPTY":
             bpy.data.objects.remove(o)
     glb = out / f"{J.key}.glb"
     bpy.ops.export_scene.gltf(filepath=str(glb), export_yup=True, export_skins=True, export_apply=False, export_extras=True, export_tangents=False, export_image_format="AUTO", export_vertex_color="NONE",
-                              export_animations=bool(clips), export_animation_mode="ACTIONS", export_optimize_animation_size=True, export_force_sampling=True, export_frame_step=1, export_bake_animation=False)
+                              export_animations=bool(clips), export_animation_mode="NLA_TRACKS", export_optimize_animation_size=True, export_force_sampling=True, export_frame_step=1, export_bake_animation=False)
     return {"glb": {"file": glb.name, "mb": round(glb.stat().st_size / 1e6, 1)}}
 
 

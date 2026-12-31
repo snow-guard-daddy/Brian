@@ -35,13 +35,13 @@ def lash(ld, axis, v, base=(), width=.05, colour="olive", side=1, zmin=0.0, gear
         best = None
         for i in range(len(pn)):
             (a, na), (b, nb) = pn[i], pn[(i + 1) % len(pn)]
-            s = na @ V((1, 1, 0)) if axis != "z" else na @ V((0, 1, 0))
+            s = na @ V((0, 0, 1)) if axis == "y" else na @ V((1, 1, 0)) if axis == "x" else na @ V((0, 1, 0))      # along the load the buckle sits on top, inside the 2 m limit
             if na.dot(nb) > .99 and s * side > .5 and (best is None or (b - a).length > best[0]):
                 best = ((b - a).length, a, b, na)
         if best:
             _, a, b, n = best
             d = (b - a).normalized()
-            if d.z < 0 or axis == "z" and d.x < 0:
+            if d.z < -.2 or axis != "x" and d.x < 0:
                 d = -d
             m = Matrix((d, n.cross(d), n)).transposed().to_4x4()
             m.translation = a.lerp(b, .5) + n * (thick / 2 + .0002)
@@ -60,14 +60,15 @@ def one(axis):
 
 
 def two(axis):
-    return [(-.6, .0992), (.6, .0992), (.6, .143), (-.6, .143)] if axis == "x" else [(-1, .1215), (1, .1215), (1, .143), (-1, .143)]
+    return [(-.6, .0992), (.6, .0992), (.6, .143), (-.6, .143)] if axis == "x" else [(-.993, .1215), (.993, .1215), (.993, .143), (-.993, .143)]
 
 
 D = .1445                                                        # top of a pallet deck, with a hair of clearance
 
 
 def base2(ld):
-    ld.put(pallet(0), T((-.5015, 0, 0)) @ R(90)), ld.put(pallet(1), T((.5015, 0, 0)) @ R(-90))
+    s = Matrix.Diagonal((1, .988, 1, 1))                            # two in line have to stay inside 2.0 m
+    ld.put(pallet(0), T((-.4985, 0, 0)) @ R(90) @ s), ld.put(pallet(1), T((.4985, 0, 0)) @ R(-90) @ s)
     return ld
 
 
@@ -100,7 +101,7 @@ def construction(level):
             lash(ld, "y", -.21, one("y"), colour="orange")
         return ld
     base2(ld)
-    A, B = T((-.5015, 0, D)) @ R(90), T((.5015, 0, D)) @ R(90)
+    A, B = T((-.496, 0, D)) @ R(90), T((.496, 0, D)) @ R(90)
     for i, m in I.sack_layers(6):
         ld.put(sk(i), A @ m)
     q = I.rng(6)
@@ -120,11 +121,11 @@ def construction(level):
     k = 0
     for r, c in ((0, 5), (1, 4)):
         for i in range(c):
-            ld.put(lib(("plank", k), I.board, 1.98, .140, .038, 450 + k, stain=(k * 3 % 7) / 9, secs=4, warp=.002), T((q.uniform(-.008, .008), -.495 + i * .143 + r * .07, z + r * .0385)) @ R(q.uniform(-.15, .15)))
+            ld.put(lib(("plank", k), I.board, 1.965, .140, .038, 450 + k, stain=(k * 3 % 7) / 9, secs=4, warp=.002), T((q.uniform(-.008, .008), -.495 + i * .143 + r * .07, z + r * .0385)) @ R(q.uniform(-.15, .15)))
             k += 1
     ld.put(lib("conduit", I.conduit_bundle), T((0, .32, z + .001)))
-    ld.put(lib("rebar0", I.rebar_bundle, 1.96, 19, .016, 0), T((0, .465, z + .001)))
-    ld.put(lib("rebar1", I.rebar_bundle, 1.96, 19, .016, 1), T((0, .550, z + .001)))
+    ld.put(lib("rebar0", I.rebar_bundle, 1.94, 19, .016, 0), T((0, .465, z + .001)))
+    ld.put(lib("rebar1", I.rebar_bundle, 1.94, 19, .016, 1), T((0, .550, z + .001)))
     for x in (-.70, -.29, .29, .70):
         lash(ld, "x", x, two("x"), colour="orange", side=1 if x in (-.70, .29) else -1)
     lash(ld, "y", -.20, two("y"), colour="orange")
@@ -160,21 +161,21 @@ def steel(level):
         ld.put(lib(("bearer", i), I.dunnage, 1.50, .09, i), T((x, 0, 0)) @ R(90))
     z = .0903
     for i in range(4):
-        ld.put(lib(("lplate", i), I.plate, 1.98, .74, .012, 20 + i, "S355  12X1980X740"), T((q.uniform(-.006, .006), -.365 + q.uniform(-.006, .006), z + i * .0122)) @ R(q.uniform(-.15, .15)))
+        ld.put(lib(("lplate", i), I.plate, 1.975, .74, .012, 20 + i, "S355  12X1980X740"), T((q.uniform(-.006, .006), -.365 + q.uniform(-.006, .006), z + i * .0122)) @ R(q.uniform(-.15, .15)))
     zp = z + 4 * .0122 + .0003
     for i, x in enumerate((-.655, 0, .655)):
         ld.put(co(i), T((x + .01 * i, -.365, zp + .001)) @ R((-30, 200, 75)[i]))
     k = 0
     for r in range(2):
         for i in range(6):
-            ld.put(lib(("lbeam", k), I.ibeam, 1.98, seed=30 + k), T((q.uniform(-.010, .010), .085 + i * .1035 + .055, z + r * .2224)))
+            ld.put(lib(("lbeam", k), I.ibeam, 1.97, seed=30 + k), T((q.uniform(-.010, .010), .085 + i * .1035 + .055, z + r * .2224)))
             k += 1
         if r == 0:
             for j, x in enumerate((-.70, .70)):
                 ld.put(lib(("lath", j), I.board, .62, .06, .022, 360 + j, set="cargo_equip", stain=.4), T((x, .40, z + .2002)) @ R(90))
     zt = z + 2 * .2002 + .0222
     for i, y in enumerate((.215, .315, .415, .515)):
-        ld.put(lib(("srebar", i), I.rebar_bundle, 1.97, 19, .016, 10 + i, "cargo_b"), T((q.uniform(-.01, .01), y, zt + .0012)))
+        ld.put(lib(("srebar", i), I.rebar_bundle, 1.94, 19, .016, 10 + i, "cargo_b"), T((q.uniform(-.01, .01), y, zt + .0012)))
     U = [(-.75, .089), (.75, .089)]
     for x in (-.66, 0.12, .66):
         lash(ld, "x", x, [], .032, "steel", 1, thick=.0012)
@@ -209,7 +210,7 @@ def aluminum(level):
     t = T((0, .365, D))
     ld.put(lib("xbox2", I.extrusion_stack, "box", 7, 5, 1.97, 4), t)
     ld.put(lib("xslot2", I.extrusion_stack, "tslot", 8, 3, 1.97, 5), t @ T((0, 0, .2525)))
-    ld.put(lib("xtube2", I.extrusion_stack, "tube", 6, 3, 1.97, 6), t @ T((0, 0, .3735)))
+    ld.put(lib("xtube2", I.extrusion_stack, "tube", 6, 2, 1.97, 6), t @ T((0, 0, .3735)))
     z = D + 8 * .0772 + .001
     for i, x in enumerate((-.75, 0, .75)):
         ld.put(lib(("abat", i), I.board, .66, .06, .035, 370 + i, set="cargo_equip", stain=.3), T((x, -.225, z)) @ R(90))
@@ -269,7 +270,7 @@ def food(level):
             lash(ld, "y", .21, one("y"), .05, "green", 1)
         return ld
     base2(ld)
-    A, B = T((-.5015, 0, D)) @ R(90), T((.5015, 0, D)) @ R(90)
+    A, B = T((-.4965, 0, D)) @ R(90), T((.4965, 0, D)) @ R(90)
     k = 0
     for r in range(4):
         for m in carton_layer(r, H):
@@ -407,12 +408,12 @@ def electronics(level):
     base2(ld)
     for i, y in enumerate((-.302, .302)):
         ld.put(rk(i), T((-.610, y, D)) @ R(180))
-        ld.put(big(i), T((-.590, y, D + .7235)) @ R(180 * i))
+        ld.put(big(i), T((-.575, y, D + .7235)) @ R(180 * i))
     ld.put(esd(3), T((-.105, -.40, D)) @ R(90)), ld.put(esd(4), T((-.105, -.40, D + .2415)) @ R(-90)), ld.put(esd(5), T((-.105, 0, D)) @ R(90)), ld.put(esd(6), T((-.105, 0, D + .2415)) @ R(90)), ld.put(esd(7), T((-.105, .40, D)) @ R(-90)), ld.put(esd(8), T((-.105, .40, D + .2415)) @ R(88))
     for i in range(4):
         ld.put(big(2 + i), T((.565, (-.302, .302)[i % 2], D + (i // 2) * .3965)) @ R(180 * (i % 2)))
     z = D + 2 * .3965
-    ld.put(small(0), T((.70, -.27, z)) @ R(90)), ld.put(small(1), T((.70, .32, z)) @ R(-90)), ld.put(small(2), T((.28, .30, z)) @ R(90))
+    ld.put(small(0), T((.70, -.27, z)) @ R(90)), ld.put(small(1), T((.70, .32, z)) @ R(-90)), ld.put(esd(2), T((.28, .33, z)) @ R(88))
     ld.put(esd(0), T((.29, -.37, z)) @ R(1)), ld.put(esd(1), T((.29, -.08, z)) @ R(-2)), 
     for x in (-.80, -.36, .33, .73):
         lash(ld, "x", x, two("x"), .05, "cyan", 1 if x in (-.80, .33) else -1)
@@ -420,7 +421,7 @@ def electronics(level):
 
 
 # ---------------------------------------------------------------- slings and nets
-CELL = .28
+CELL = .30
 
 
 def master_link():
@@ -437,7 +438,7 @@ def master_link():
 LINK_BOTTOM = -.196                                              # inside bottom of the link, where the leg eyes sit
 
 
-def leg(apex, foot, k, chain_len=.26, sag=0.0, fine=False):
+def leg(apex, foot, k, chain_len=.18, sag=0.0, fine=False):
     """One sling leg: spliced eye on the apex link, rope, thimble, grab chain. Returns items."""
     a, f = V(apex) + V((0, 0, LINK_BOTTOM + .010)), V(foot)
     d = (f - a).normalized()

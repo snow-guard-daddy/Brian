@@ -887,10 +887,12 @@ def blade_local():
     at = lambda r, y, z=0: V((r, y * math.cos(pitch(r)) - z * math.sin(pitch(r)), y * math.sin(pitch(r)) + z * math.cos(pitch(r)) + sag(r)))
     te = .25 * c - c
     twist = lambda r: Matrix.Rotation(pitch(r), 3, "X")
-    for r, w in ((6.35, .46), (7.05, .46), (7.75, .46)):          # trim tabs, each bent by a different hair
-        blade.append(box(at(r, te - .024, -.001), (w, .070, .0045), .001, DARK, twist(r) @ R3(2 if r > 7 else -1, "X"), 1))
-        for q in (-.17, 0, .17):
-            blade.append(box(at(r + q, te + .008, .003), (.030, .030, .0035), .001, DARK, twist(r), 1))
+    for k in range(3):                                             # one trim strip in three lengths, tapered at both ends, each bent by a different hair
+        r0, r1 = 6.10 + .62 * k + .004, 6.10 + .62 * (k + 1) - .004
+        up = (-.0015, .0010, .0025)[k]
+        sec = lambda r, w: [at(r, te + .050, .0046), at(r, te + .004, .0034), at(r, te - w, up + .0008), at(r, te - w, up - .0008), at(r, te + .004, -.0034), at(r, te + .050, -.0046)]
+        ends = [(r0, .003 if k == 0 else .026), (r0 + (.07 if k == 0 else .01), .026), (r1 - (.07 if k == 2 else .01), .026), (r1, .003 if k == 2 else .026)]
+        blade.append(K.loft([sec(r, w) for r, w in ends]))
     for r in (8.62, 8.78, 8.94):                                   # static wicks
         p = at(r, te + .005)
         blade += [cyl(p, p + V((.01, -.035, 0)), .0045, seg=6, mat=DARK, bev=.001), cyl(p + V((.01, -.035, 0)), p + V((.035, -.12, -.002)), .0018, seg=5, mat=SEAL, bev=0)]
@@ -1133,7 +1135,7 @@ def gear_front():
         d = R3(a, "Z") @ V((1, 0, 0))
         fixed.append(cyl(c + d * .06 + Z * .60, c + d * .13 + Z * .72, .014, seg=10, mat=0))
     fixed += [cyl(c + V((0, .062, .37)), c + V((0, .078, .37)), .010, seg=8, mat=BARE), box(c + V((0, .060, .50)), (.040, .010, .055), .002, DARK)]
-    leg = [cyl(c + Z * .05, c + Z * .36, .0435, seg=28, mat=BARE, bev=.002), lathe([(0, -.062), (.050, -.062), (.060, -.052), (.062, .040), (.052, .066), (.0445, .078), (0, .078)], c, Z, 28, 0),
+    leg = [cyl(c + Z * .05, c + Z * .46, .0435, seg=28, mat=BARE, bev=.002), lathe([(0, -.062), (.050, -.062), (.060, -.052), (.062, .040), (.052, .066), (.0445, .078), (0, .078)], c, Z, 28, 0),
            cyl(c - V((0, .105, 0)), c + V((0, .105, 0)), .047, seg=24, mat=0), cyl(c - V((0, .255, 0)), c + V((0, .255, 0)), .027, seg=18, mat=BARE), box(B + V((.035, 0, 0)), (.055, .080, .050), .010, 0), cyl(B - V((0, .055, 0)), B + V((0, .055, 0)), .018, seg=16, mat=0),
            box(c + V((.05, 0, -.045)), (.05, .05, .03), .006, DARK), K.pipe([c + V((.06, 0, -.055)), c + V((.095, 0, -.075)), c + V((.095, 0, -.035)), c + V((.062, 0, -.03))], .007, 8, DARK)]
     for e in (1, -1):
@@ -1157,7 +1159,7 @@ def gear_rear():
     fixed += bolts(K.ring_points(c + Z * .485, -Z, .077, 8), -Z, .008, .007, BARE)
     swivel = [lathe([(0, .300), (.056, .300), (.064, .306), (.064, .326), (.054, .334), (.054, .41), (.070, .420), (.074, .432), (.074, .470), (.056, .482), (.056, .62), (0, .62)], c, Z, 32, 0), box(A - V((.028, 0, 0)), (.055, .080, .055), .010, 0), cyl(A - V((0, .055, 0)), A + V((0, .055, 0)), .018, seg=16, mat=0),
               box(c + V((-.075, 0, .447)), (.07, .05, .03), .006, 0)]
-    leg = [cyl(c + Z * .06, c + Z * .37, .0405, seg=26, mat=BARE, bev=.002), lathe([(0, .010), (.050, .010), (.058, .020), (.060, .125), (.050, .142), (.042, .150), (0, .150)], c, Z, 28, 0), box(B - V((.028, 0, 0)), (.055, .075, .050), .010, 0), cyl(B - V((0, .050, 0)), B + V((0, .050, 0)), .017, seg=16, mat=0),
+    leg = [cyl(c + Z * .06, c + Z * .46, .0405, seg=26, mat=BARE, bev=.002), lathe([(0, .010), (.050, .010), (.058, .020), (.060, .125), (.050, .142), (.042, .150), (0, .150)], c, Z, 28, 0), box(B - V((.028, 0, 0)), (.055, .075, .050), .010, 0), cyl(B - V((0, .050, 0)), B + V((0, .050, 0)), .017, seg=16, mat=0),
            K.loft([[V((px, y + yy, zc + dz + zz)) for yy, zz in K.section(.030, h, h, 0, 3.2, 3.2, 24)] for px, dz, h in ((x + .02, .060, .046), (x - .05, .035, .048), (wx - .01, 0, .046), (wx - .045, 0, .028))]),
            cyl((wx, y - .035, zc), (wx, wy + .060, zc), .026, seg=18, mat=BARE), cyl((wx, y - .05, zc), (wx, y - .034, zc), .034, seg=6, mat=BARE, bev=.003)]
     leg += brake((wx, y + .060, zc), 1)
@@ -1480,7 +1482,7 @@ def spec(m):
         for part in ("Fixed", "Rotating"):
             pitch.append((f"Swashplate_{which}_{part}", "loc", None, LINK[1] * math.pi / 180))
     m.channel("rotor", *turn)                                         # degrees of rotor turn: front counter-clockwise, rear clockwise, geared together
-    m.channel("collective", *pitch, lo=-4, hi=12)                     # blade pitch in degrees above the rest setting; swashplates and links follow
+    m.channel("blade_pitch", *pitch, lo=-4, hi=12)                     # blade pitch in degrees above the rest setting; swashplates and links follow
     # Doors
     m.bone("Door_Right", "Fuselage", HATCH_HINGE, (1, 0, 0), .4), m.channel("door_right", ("Door_Right", "rot", None, .97), lo=0, hi=100, unit="percent")
     m.bone("Door_Right_Lower", "Fuselage", STAIR_HINGE, (1, 0, 0), .4), m.channel("door_right_lower", ("Door_Right_Lower", "rot", None, STAIR_OPEN / 100), lo=0, hi=100, unit="percent")
@@ -1972,8 +1974,8 @@ def paint_marks(c):
         c.text(both, "RESCUE", (5.755 if s < 0 else 5.735, 1.70 if s < 0 else 1.76), .038, v, lin("191a17"))
         c.text(both, ["EXIT RELEASE", "PULL HANDLE  PUSH DOOR OUT"], (5.76, 2.12), .046, v)
         c.text(door, ["PULL TO", "OPEN"], (6.10, 2.150), .026, v) if False else None
-        c.text(both, ["DANGER", "ROTOR DROOPS", "KEEP LOW"], (5.74, 2.70), .080, v, WARN)
-        c.text(both, ["US ARMY CH-47F", SERIAL.replace("-", " - "), "JP-8  MIL-DTL-83133"], (5.94, 1.27), .062, v)
+        c.text(both, ["DANGER", "ROTOR DROOPS", "KEEP LOW"], (5.74, 2.68), .056, v, WARN)
+        c.text(both, ["US ARMY CH-47F", SERIAL.replace("-", " - "), "JP-8  MIL-DTL-83133"], (6.17, 1.285), .056, v)
         c.text(both, ["STATIC PORT", "KEEP CLEAR"], (6.64, 1.095), .024, v)
         c.text(both, ["JACK", "POINT"], (3.92 if s > 0 else 3.72, 2.30), .040, v)
         for x in (4.0, 1.6, -.9, -3.9):
@@ -1983,14 +1985,14 @@ def paint_marks(c):
         # Fuel pods
         for x in (3.02, .92, -2.42):
             c.text(pod, ["FUEL JP-8", "REMOVE CAP SLOWLY"], (x, 1.735), .038, v)
-        c.text(pod, ["HYDRAULIC SERVICE", "MIL-PRF-83282"], (3.22 if s > 0 else 3.33, 1.735), .036, v), c.text(pod, ["OIL TANK", "SIGHT GAUGE"], (1.80, 1.76), .036, v)
+        c.text(pod, ["HYDRAULIC", "SERVICE", "MIL-PRF-83282"], (3.22 if s > 0 else 3.33, 1.26), .048, v), c.text(pod, ["OIL TANK", "SIGHT GAUGE"], (1.80, 1.76), .036, v)
         c.text(pod, "NO STEP", (-3.5, 1.93), .050, v), c.text(pod, "NO STEP", (1.95, 1.93), .050, v)
         c.text(pod, ["TOW LIMIT 60 DEG", "TYRE 88 PSI"], (-4.60, 1.28), .040, v), c.text(pod, ["TYRE 88 PSI"], (2.14, .90), .022, v)
         # Pylons and engines
         c.text(pr, ["WORK PLATFORM", "LOAD LIMIT 400 LB"], (-5.86, 4.60), .055, v), c.text(pr, ["NO STEP"], (-7.30, 3.36), .045, v)
         c.text(pr, ["OIL COOLER", "KEEP CLEAR"], (-6.85, 4.62), .045, v), c.text(pf, ["WORK PLATFORM", "LOAD LIMIT 400 LB"], (5.45, 3.52), .045, v)
-        c.image(engine_, tri, (-4.90, 3.42), (.105, .098), v, WARN, .95, .55), c.text(engine_, ["TURBINE", "PLANE"], (-5.46, 3.44), .046, v, WARN)
-        c.text(engine_, ["HOT EXHAUST", "KEEP CLEAR"], (-5.16, 3.40), .042, v, WARN), c.text(engine_, ["NO STEP"], (-5.0, 3.68), .034, v)
+        c.image(engine_, tri, (-4.90, 3.42), (.105, .098), v, WARN, .95, .55), c.text(engine_, ["TURBINE PLANE"], (-5.44, 3.56), .018, v, WARN)
+        c.text(engine_, ["HOT EXHAUST", "KEEP CLEAR"], (-5.22, 3.32), .042, v, WARN), c.text(engine_, ["NO STEP"], (-5.0, 3.68), .034, v)
     c.text(pf, NUMBER, (0, 3.70), .20, "fwd")
     c.text(pr, NUMBER, (0, 5.05), .10, "aft")
     roof = sh[c.N[sh, 2] > .5]
@@ -2085,9 +2087,9 @@ def late_hull(c):
         r = np.hypot(np.abs(q[:, 1]) - e["y"], q[:, 2] - e["z"])
         out = (r > .2355) & (np.abs(c.N[x, 0]) < .97)
         t, n = q[:, 0], fbm(q, (9, 5, 5), 3, 60)
-        c.blend(x, lin("8d8577"), .8 * out, .34, 1)
+        c.blend(x, lin("6f675b"), .8 * out, .50, 1)
         for a, w, col, k in ((-5.84, .05, "6b5136", .75), (-5.96, .035, "7a6a8c", .45), (-6.04, .04, "6f8296", .55), (-6.13, .04, "8a6a42", .60), (-6.22, .03, "4a4152", .55)):
-            c.blend(x, lin(col), out * np.exp(-((t - a - (n - .5) * .05) / w) ** 2) * k, .36)
+            c.blend(x, lin(col), out * np.exp(-((t - a - (n - .5) * .05) / w) ** 2) * k, .48)
         c.blend(x, lin("1b1815"), .82 * (~out) * smooth(-6.26, -6.05, t), .85, .2)
     # Fluids
     pf, pr, sh, pod = c.at("Pylon_Front", mat="paint"), c.at("Pylon_Rear", mat="paint"), c.at("Shell_*", mat="paint"), c.at("Pod_*", mat="paint")
@@ -2127,9 +2129,9 @@ def late_hull(c):
     for s in (1, -1):
         d_ = c.at("Door_Left_Cockpit" if s > 0 else "Door_Right_Cockpit", mat="paint")
         scuff(d_, (6.18, 6.42, 2.12, 2.19), .5, 67)
-        c.footwear(c.at("Shell_*", mat="paint"), [(5.3, s * .66), (4.3, s * .62), (2.0, s * .60), (-3.0, s * .62)], .20, .35)
-        c.footwear(pod, [(3.2, s * 1.42), (.8, s * 1.42)], .16, .55), c.footwear(pod, [(-3.4, s * 1.42), (-4.8, s * 1.42)], .16, .55)
-        c.footwear(c.at("Shell_Aft", mat="paint"), [(-5.4, s * .80), (-7.2, s * .55)], .25, .45)
+        c.footwear(c.at("Shell_*", mat="paint"), [(5.3, s * .66), (4.3, s * .62), (2.0, s * .60), (-3.0, s * .62)], .20, .16)
+        c.footwear(pod, [(3.2, s * 1.42), (.8, s * 1.42)], .16, .20), c.footwear(pod, [(-3.4, s * 1.42), (-4.8, s * 1.42)], .16, .20)
+        c.footwear(c.at("Shell_Aft", mat="paint"), [(-5.4, s * .80), (-7.2, s * .55)], .25, .10)
     inc = c.at("Engine_?_Intake", mat="paint", where=lambda P, N: P[:, 0] > -4.42)
     c.blend(inc, lin("7d7f74"), .5 * smooth(.62, .74, fbm(P[inc], 60, 3, 70)), .5)                                          # stone chips
 
@@ -2156,7 +2158,7 @@ def late_gear(c):
     p = c.at("Gear_Leg_*", mat="metal_bare", where=lambda P, N: np.abs(N[:, 2]) < .3)
     c.blend(p, lin("c9c7c0"), .5, .16, 1)
     w = c.at("Wheel*", mat="rubber")
-    c.blend(w, lin("6d604d"), .35 * smooth(.42, .75, fbm(c.P[w], 11, 4, 76)), .92)
+    c.blend(w, lin("5a5145"), .16 * smooth(.42, .75, fbm(c.P[w], 11, 4, 76)), .92)
     m = c.at("Wheel*", mat="paint")
     c.blend(m, lin("1c1a17"), .55 * smooth(.40, .75, fbm(c.P[m], 13, 4, 77)), .8)                                          # brake dust
 
@@ -2172,6 +2174,8 @@ VIEWS = {
     "gear_front": ((3.5, 3.4, .75), (2.05, 1.55, .5), 50, None), "gear_rear": ((-3.6, 3.7, .85), (-4.95, 1.55, .55), 50, None), "gear_rear2": ((-6.7, .6, .7), (-4.95, 1.5, .55), 45, None),
     "door": ((7.4, -4.6, 2.0), (4.9, -1.1, 2.0), 42, None, {"sun": 20, "pose": {"door_right": 100, "door_right_lower": 100}}), "door_shut": ((6.6, -4.4, 2.2), (4.9, -1.1, 2.1), 42, None, {"sun": 20}),
     "cockpit_door": ((9.4, 4.2, 2.6), (6.4, 1.0, 2.3), 42, None, {"pose": {"door_left_cockpit": 70}}), "belly": ((4.4, -2.6, .25), (.2, 0, .95), 28, None, {"exposure": 1.0}),
-    "roof": ((7.5, 5.0, 6.2), (.5, 0, 3.3), 38, None), "side_left": ((1.5, 7.5, 2.2), (.6, 1.2, 2.0), 38, None), "intake": ((-1.6, .9, 4.9), (-4.0, 0, 4.2), 42, None),
+    "roof": ((7.5, 5.0, 6.2), (.5, 0, 3.3), 38, None), "side_left": ((1.5, 7.5, 2.2), (.6, 1.2, 2.0), 38, None), "skin": ((1.9, 4.4, 2.3), (1.2, 1.6, 1.9), 50, None), "pylon": ((-7.6, 4.6, 5.2), (-6.1, .3, 4.7), 45, None), "sill": ((5.6, -2.9, 1.7), (4.8, -1.2, 1.35), 45, None, {"sun": 20}), "chaff": ((-6.9, 3.2, 2.7), (-5.8, 1.2, 2.45), 45, None),
+    "tip": ((10.2, 8.2, 4.6), (9.6, 6.0, 3.75), 50, None), "susp": ((3.5, 3.4, .75), (2.05, 1.55, .5), 50, None, {"pose": {"susp_front": .08, "susp_rear": .07}}), "susp_rear": ((-6.7, .6, .7), (-4.95, 1.5, .55), 45, None, {"pose": {"susp_rear": -.08, "swivel": 40}}),
+    "intake": ((-1.6, .9, 4.9), (-4.0, 0, 4.2), 42, None),
 }
 PARKED = {}

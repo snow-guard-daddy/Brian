@@ -7,6 +7,7 @@ Poses and their origin:
     stand       on the floor between the boots; rifle held at the low ready, assault pack on the back
     sit         midpoint between the hip joints; seat top is SEAT_TOP = -.095, soles FLOOR = -.525 (z); rifle upright between the knees, muzzle down
     sit_pilot   same seat; flight helmet, right hand on a cyclic between the knees, left hand on a collective at the left hip; heels forward on the pedals
+    sit_pilot_low  the same for the Little Bird: legs nearly level, 1.73 m tall instead of 1.80 m
     sit_bench   same origin; leaning back 8 degrees, soles on a rail RAIL = -.545 (.45 m below the seat top); rifle held across the lap
 Seated soldiers carry no pack on the back (it does not fit between a man in armour and a seat): `pack()` returns it alone, to stand on a floor.
 Turn or move a figure with kit.transform(ob, matrix) on every returned object.
@@ -23,7 +24,8 @@ V = Vector
 SEAT_TOP, FLOOR, RAIL = -.095, -.525, -.545
 UPPER_ARM, FOREARM, THIGH, SHIN = .295, .262, .430, .418
 SHOULDER, HIP = (-.015, .190, .515), .092        # relative to the hip centre, torso upright
-POSES = ("stand", "sit", "sit_pilot", "sit_bench")
+POSES = ("stand", "sit", "sit_pilot", "sit_pilot_low", "sit_bench")
+LOW = .96                                       # the Little Bird crew member is 1.73 m tall; 1.80 m with a helmet touches the roof
 
 
 def _basis(x, z):
@@ -256,11 +258,13 @@ def figure(pose="stand", kit=True, z=0):
     """One soldier in the given pose. kit=False leaves only the clothed body, boots and gloves."""
     if pose not in POSES:
         raise ValueError(f"pose must be one of {POSES}")
+    low = pose == "sit_pilot_low"               # flat floor and pedals close to seat height, as in the Little Bird
+    pose = "sit_pilot" if low else pose
     seated, pilot = pose != "stand", pose == "sit_pilot"
     lean = {"stand": 2, "sit": -5, "sit_pilot": -13, "sit_bench": -8}[pose]        # degrees, forward positive
     H = V((0, 0, .107 + SHIN + THIGH - .010)) if not seated else V((0, 0, 0))
     B = Matrix.Translation(H) @ Matrix.Rotation(math.radians(lean), 4, "Y")
-    neck, nod = B @ V((-.012, 0, .632 if pilot else .650)), {"stand": 6, "sit": 4, "sit_pilot": 3, "sit_bench": 10}[pose]
+    neck, nod = B @ V((-.012, 0, .612 if low else .632 if pilot else .650)), {"stand": 6, "sit": 4, "sit_pilot": 3, "sit_bench": 10}[pose]
     HM = _at(neck, (Matrix.Rotation(math.radians(nod), 3, "Y") @ Matrix.Rotation(math.radians({"stand": 10, "sit_bench": -14}.get(pose, 0)), 3, "Z")))
     sh = {s: B @ V((SHOULDER[0], s * SHOULDER[1], SHOULDER[2])) for s in (1, -1)}
     hip = {s: B @ V((0, s * HIP, 0)) for s in (1, -1)}
@@ -281,12 +285,12 @@ def figure(pose="stand", kit=True, z=0):
             if pose == "sit":
                 an = V((kn.x + (.02 if s > 0 else -.05), s * .175, FLOOR + .107))
             elif pose == "sit_pilot":
-                an = V((kn.x + .235, s * .095, kn.z - .345))
+                an = V((.49, s * .092, -.425))
             else:
                 an = V((kn.x + (.03 if s > 0 else -.025), s * .150, RAIL + .107))
-            an = kn + (an - kn).normalized() * SHIN if pose == "sit_pilot" else an
-            if pose != "sit_pilot":
-                kn, an = _ik(hip[s], an, THIGH, SHIN, (.3, s * .10, 1))
+            kn, an = _ik(hip[s], an, THIGH, SHIN, (.3, s * .10, 1))
+            if low:
+                kn, an = _ik(hip[s], V((.590, s * .085, -.165)) / LOW, THIGH, SHIN, (.2, s * .25, 1))
             legs[s] = (kn, an)
             feet[s] = Matrix.Rotation(math.radians(s * 7), 3, "Z") @ Matrix.Rotation(math.radians(-38 if pose == "sit_pilot" else 0), 3, "Y")
 
@@ -362,6 +366,9 @@ def figure(pose="stand", kit=True, z=0):
         if pose == "stand":
             o += pack(B @ Matrix.Translation((-.262, 0, .135)))
     _lighten(o[1:])
+    if low:
+        for x in o:
+            K.transform(x, Matrix.Scale(LOW, 4))
     if z:
         for x in o:
             K.transform(x, Matrix.Translation((0, 0, z)))

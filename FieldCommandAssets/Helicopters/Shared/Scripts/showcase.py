@@ -178,7 +178,7 @@ def main(key, names, *opts):
     W, S = int(o.get("width", 960 if o.get("draft") else 2560)), int(o.get("samples", 20 if o.get("draft") else 64))
     for n in (table if names == "all" else names.split(",")):
         t, s = time.time(), table[n]
-        setup(s.get("asset", key), s, o.get("scheme", "OliveDrab"))
+        setup(s.get("asset", key), s, o.get("scheme", "OliveDrab"), not o.get("plain"))
         render.camera(s["cam"], s["at"], s.get("mm", 50), s.get("ortho"))
         h = int(W * s.get("aspect", 9 / 16))
         render.quality(W, S, h)

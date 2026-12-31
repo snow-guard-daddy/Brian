@@ -111,10 +111,7 @@ def _resized(img, w, h, dens):
         return img
     if img.ndim == 2:
         return np.asarray(Image.fromarray(img).resize((W, H), Image.LANCZOS))
-    pre = np.concatenate([img[..., :3] * img[..., 3:], img[..., 3:]], -1)
-    out = np.stack([np.asarray(Image.fromarray(pre[..., k]).resize((W, H), Image.LANCZOS)) for k in range(4)], -1)
-    out[..., :3] /= np.maximum(out[..., 3:], 1e-3)
-    return out
+    return np.clip(np.stack([np.asarray(Image.fromarray(img[..., k]).resize((W, H), Image.HAMMING)) for k in range(4)], -1), 0, 1)
 
 
 def stamp(c, d, i, L, n, r):
@@ -147,7 +144,8 @@ def stamp(c, d, i, L, n, r):
         W, H = d["w"], d["h"]
         key = json.dumps([d.get(k) for k in ("name", "w", "h", "seed", "name2")])
         if key not in _cache:
-            _cache[key] = cargo_labels.make(d["name"], W, H, d)
+            a = cargo_labels.make(d["name"], W, H, d)
+            _cache[key] = np.concatenate([a[..., :3] * a[..., 3:], a[..., 3:]], -1)          # colour already multiplied by coverage
         img = _cache[key]
     k = np.flatnonzero(ok & (np.abs(u) < W / 2) & (np.abs(v) < H / 2))
     if not len(k):
@@ -167,8 +165,8 @@ def stamp(c, d, i, L, n, r):
     else:
         paper = 1 if d.get("name", "") not in ("cement", "cement_end", "cement_side", "handling") and "_side" not in d["name"] and d["name"] not in ("ration", "beans", "rice", "esd") else .88
         w = np.clip(a[:, 3], 0, 1) * wear * paper
-        col = np.concatenate([a[:, :3], np.zeros((len(j), 2), np.float32)], 1)
-        c.col[j] += (col - c.col[j]) * w[:, None]
+        c.col[j] *= 1 - w[:, None]
+        c.col[j, :3] += a[:, :3] * (wear * paper)[:, None]
         c.rough[j] += ((.45 if paper == 1 else .75) - c.rough[j]) * w
         c.metal[j] *= 1 - w
 
@@ -277,7 +275,7 @@ def rebar(c, g):
     y, z = g.L[:, 1] - g.p["axis"][0], g.L[:, 2] - g.p["axis"][1]
     a = np.arctan2(z, y) + g.seed * 1.7
     fill(c, g, "4c4a4a", .58, .65)
-    s = np.sin(g.L[:, 0] / .0110 * math.tau + 1.5 * np.sign(np.sin(a)) * np.abs(np.cos(a)) * 2)
+    s = np.sin(g.L[:, 0] / .0125 * math.tau + 1.5 * np.sign(np.sin(a)) * np.abs(np.cos(a)) * 2)
     rib = smooth(.35, .75, s) * smooth(.12, .35, np.abs(np.sin(a)))
     rib = np.maximum(rib, smooth(.985, .997, np.abs(np.cos(a))))
     c.h[g.i] += .0009 * rib
@@ -420,7 +418,7 @@ def painted(c, g):
         run = fbm(q, (17, 17, .9), 3, 8) * (np.abs(g.n[:, 2]) < .6)
         c.blend(g.i, lin("6b4a30"), .40 * smooth(.62, .80, run) * smooth(1.4, .2, L[:, 2]) * m, .8)
         c.blend(g.i, col * .55, .5 * smooth(.55, .8, run) * m)
-        c.blend(g.i, lin("7a4527"), .75 * smooth(.62, .72, fbm(q, 9, 5, 13)) * smooth(.30, .05, np.minimum(L[:, 2], 2.0 - L[:, 2] + .12)) * m, .86, 0)
+        c.blend(g.i, lin("7a4527"), .75 * smooth(.62, .72, fbm(q, 9, 5, 13)) * smooth(.30, .05, np.minimum(L[:, 2], 2.0 - L[:, 2] + .12)) * (1 - .8 * np.clip(g.n[:, 2], 0, 1)) * m, .86, 0)
         c.blend(g.i, lin("7c8070"), .22 * smooth(.35, .8, fbm(q, 1.4, 3, 19)) * np.clip(g.n[:, 2], 0, 1) * m)
         c.blend(g.i, lin("5a6250"), .5 * smooth(.70, .76, fbm(q, (4, 4, 22), 4, 31)) * m, .7)                   # long scrapes from handling
 
@@ -485,7 +483,7 @@ def bladder(c, g):
     c.h[i] += .0016 * (1 - smooth(-.002, .002, d))
     mul(c, i, 1 - .35 * np.exp(-(d / .004) ** 2))
     c.h[i] += .00030 * np.sin(x * 640) * np.sin(a * g.p["ro"] * 640)
-    c.blend(i, lin("6b675d"), .40 * smooth(.42, .78, fbm(q[rub], 2.6, 5, 3)) * (.45 + .55 * np.clip(-g.n[rub, 2] + .6, 0, 1)), .9)
+    c.blend(i, lin("5a574f"), .30 * smooth(.42, .78, fbm(q[rub], 2.6, 5, 3)) * (.45 + .55 * np.clip(-g.n[rub, 2] + .6, 0, 1)), .9)
     c.blend(i, lin("55534d"), .5 * smooth(.68, .75, fbm(q[rub], (4, 15, 15), 4, 9)), .85)
     c.blend(i, lin("8a2418"), .9 * ((np.abs(np.abs(x) - .60) < .022)), .7)                                        # red class band near each shoulder
 
@@ -509,7 +507,7 @@ def pallet463(c, g):
     for k in range(3):                                             # scratches from sliding on roller conveyors: along, across and skewed
         r_ = q @ np.array([[math.cos(k * .5), -math.sin(k * .5), 0], [math.sin(k * .5), math.cos(k * .5), 0], [0, 0, 1]], np.float32)
         c.blend(g.i, lin("d8dadb"), .55 * smooth(.70, .76, fbm(r_, (1.6, 110, 10) if k else (110, 1.6, 10), 3, 40 + k)) * top * m, .34, 1)
-    c.blend(g.i, lin("5b5348"), .45 * smooth(.50, .80, fbm(q, 3.5, 5, 9)) * m, .8, .2)
+    c.blend(g.i, lin("6a655c"), .30 * smooth(.50, .80, fbm(q, 3.5, 5, 9)) * m, .8, .2)
     c.blend(g.i, lin("3c3a36"), .45 * np.exp(-(np.abs(inner) / .006) ** 2) * top, .8, 0)
     rx = np.minimum(np.abs(((L[:, 0] + .96 + .06) % .12) - .06), 9)
     d = np.hypot(rx, np.abs(inner - .016))

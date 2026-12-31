@@ -34,6 +34,16 @@ def groove(c, i, d, w=.003, depth=.0016, dark=.5):
     c.col[i] *= (1 - dark * g)[:, None]
 
 
+def thread(c, i, d, along, colour, pitch=.0085, w=.0011, a=.8):
+    """Stitches along the line d = 0. Where the texels are too coarse for single stitches they melt into a faint line instead of flickering."""
+    px = 1 / c.g["density"]
+    line = np.clip((w + px * .5 - d) / px, 0, 1) * min(1, 2 * w / px)
+    on = np.clip((.31 * pitch - np.abs(along / pitch - np.floor(along / pitch) - .5) * pitch) / px + .5, 0, 1)
+    k = float(smooth(1.6, 3.2, np.float32(pitch / px)))
+    c.blend(i, colour, line * (on * k + .55 * (1 - k)) * a, .8)
+    c.h[i] += .0004 * line * on * k
+
+
 def rivets(c, i, u, v, us, pitch, tone=1.0):
     """Rows of rivets along v at each u."""
     d = np.min([np.abs(u - q) for q in us], 0)
@@ -95,8 +105,7 @@ def liner(c):
             groove(c, j, d, .0042, .0034, .42)
             c.h[j] -= .0016 * np.exp(-(d / .016) ** 2)
             along = np.where(du < dv, s[k], x[k])
-            th = (d < .0016) & ((along / .0085) % 1 < .62)
-            c.blend(j[th], lin("a4a596"), .75, .8)
+            thread(c, j, d, along, lin("a4a596"))
             pull = np.exp(-(d / .022) ** 2) * (fbm(P[k], 95, 2, 43) - .5)                                            # little puckers along the seams
             c.h[j] += .0011 * pull
             # bound edge with its own stitching and snap fasteners
@@ -196,7 +205,7 @@ def cabin(c):
     edge = .46 + .010 * (fbm(P, 9, 3, 2) - .5)
     lane = (1 - smooth(edge - .004, edge + .004, np.abs(y))) * top
     door = (1 - smooth(.42, .43, np.abs(x - sum(D.DOOR_X) / 2))) * (y < -.3) * (y > -1.01) * top
-    bare = smooth(.30, .0, np.abs(y + .03 * np.sin(1.7 * x))) * smooth(.30, .62, fbm(P, (1.3, 4.5, 4.5), 4, 7))                          # boots wear the middle through
+    bare = .85 * smooth(.34, .0, np.abs(y + .03 * np.sin(1.7 * x))) * smooth(.30, .62, fbm(P, (2.6, 4.5, 4.5), 5, 7))                          # boots wear the middle through
     grit(c, i, np.clip(np.maximum(lane, door) * (1 - .72 * bare), 0, 1))
     # panel joints with countersunk screws
     flat = i[top & (np.abs(y) < 1.017)]
@@ -311,11 +320,10 @@ def gear(c):
         for s_ in (.212, .206):
             d = np.abs(np.abs(u) - s_)
             groove(c, i, d, .0018, .0008, .30)
-            th = (d < .0010) & ((P[:, 2] + P[:, 1]) / .009 % 1 < .6)
-            c.blend(i[th], lin("c08a78"), .7)
+            thread(c, i, d, P[:, 2] + P[:, 1], lin("c08a78"), .010)
         back = c.at(f"Seat_{n}_Back", mat="cushion")
-        c.text(back, ["SEAT " + n], (x - e * .0, FZ + .885), .022, "right" if e > 0 else "left", PALE, .75)
-        c.text(back, ["CAPACITY 250 LB"], (x, FZ + .858), .010, "right" if e > 0 else "left", PALE, .7)
+        c.text(back, ["SEAT " + n], (x - e * .0, FZ + .885), .040, "right" if e > 0 else "left", PALE, .75)
+        c.text(back, ["CAPACITY 250 LB"], (x, FZ + .835), .019, "right" if e > 0 else "left", PALE, .7)
         i = c.at(f"Seat_{n}_*", mat="webbing")
         c.blend(i, (lin("4c4b3d"), lin("3b3c36"), lin("57523f"))[int(r.integers(0, 3))], 1, .9)
     i = c.at("Seat_*", mat="webbing")
@@ -348,24 +356,24 @@ def gear(c):
     c.blend(i, lin("303331"), 1, .5)
     lab = lambda x, z, side, off, size, lines, bg=INK, fg=PALE: c.image(i, placard(lines, size, bg, fg, border=False), (0, 0), size, wall_view(x, z, side, off), rough=.45)
     for x, z, e, o_ in ((4.34, 2.22, 1, -.010), (-3.905, 2.42, -1, -.002), (-3.90, 2.25, 1, -.002)):
-        lab(x, z + .062, e, .0635 + o_, (.09, .012), ["ICS STATION"])
-        lab(x, z - .042, e, .0635 + o_, (.10, .009), ["PVT  1  2  3"])
-        lab(x, z + .012, e, .0635 + o_, (.09, .009), ["VOL    SEL"])
+        lab(x, z + .062, e, .0635 + o_, (.10, .017), ["ICS STATION"])
+        lab(x, z - .042, e, .0635 + o_, (.10, .014), ["PVT  1  2  3"])
+        lab(x, z + .012, e, .0635 + o_, (.09, .014), ["VOL    SEL"])
     zc, xc = RAMP_CTL[2] - .02, RAMP_CTL[0]
-    lab(xc, zc + .098, -1, .0715, (.12, .016), ["RAMP CONTROL"], lin("a5231a"))
+    lab(xc, zc + .098, -1, .0715, (.125, .020), ["RAMP CONTROL"], lin("a5231a"))
     for dz, t in ((.070, "UP"), (.030, "STOP"), (-.035, "DOWN")):
-        lab(xc - .012, zc + dz, -1, .0715, (.034, .012), [t])
-    lab(xc, zc - .062, -1, .0715, (.12, .010), ["TOE FLAPS IN BEFORE UP"])
+        lab(xc - .012, zc + dz, -1, .0715, (.040, .016), [t])
+    lab(xc, zc - .062, -1, .0715, (.13, .014), ["TOE FLAPS IN BEFORE UP"])
     xc, zc = -2.40, 2.345
     faces = (("UTIL", "PSI"), ("NO 1", "PSI"), ("NO 2", "PSI"), ("ACC", "PSI"), ("OIL", "TEMP"))
     for (a, b, q), t in zip(((-.125, .135, .037), (0, .135, .037), (.125, .135, .037), (-.125, .015, .029), (-.02, .015, .029)), faces):
         o_, r_, u_ = wall_view(xc - a, zc + b, -1, .055 - .012)
         c.image(c.at("Cab_WallGear", mat="metal_dark"), dial(list(t)), (0, 0), (2 * q, 2 * q), (o_, r_, u_), rough=.15)
-        lab(xc - a, zc + b - .055, -1, .036, (.07, .010), [" ".join(t[:1]) + " " + t[1]])
-    lab(xc, zc + .203, -1, .036, (.26, .014), ["HYDRAULIC MAINTENANCE PANEL"])
+        lab(xc - a, zc + b - .055, -1, .036, (.075, .016), [" ".join(t[:1]) + " " + t[1]])
+    lab(xc, zc + .203, -1, .036, (.28, .020), ["HYDRAULIC MAINTENANCE PANEL"])
     for a, t in ((-.13, "FILL"), (-.04, "BYPASS"), (.05, "DRAIN")):
-        lab(xc - a, zc - .137, -1, .036, (.055, .010), [t])
-    lab(xc - .02, zc - .205, -1, .036, (.20, .010), ["HAND PUMP - UTILITY SYSTEM"])
+        lab(xc - a, zc - .137, -1, .036, (.060, .016), [t])
+    lab(xc - .02, zc - .205, -1, .036, (.24, .016), ["HAND PUMP - UTILITY SYSTEM"])
     i = c.at("Cab_WallGear", mat="red")
     for x, e in ((-2.90, 1), (4.20, -1)):
         q = i[np.abs(c.P[i, 0] - x) < .05]
@@ -376,7 +384,7 @@ def gear(c):
     c.blend(i, lin("4f5440"), .8)
     for x, z, e in ((1.81, 2.36, 1), (-.30, 2.40, -1), (3.39, 2.36, 1)):
         q = i[(np.abs(c.P[i, 0] - x) < .15) & (np.abs(c.P[i, 1]) > .9)]
-        c.text(q, ["FIRST AID"], (x, z - .035), .026, "right" if e > 0 else "left", PALE, .9)
+        c.text(q, ["FIRST AID"], (x, z - .038), .9, "right" if e > 0 else "left", PALE, .9, width=.135)
         for w, h in ((.060, .020), (.020, .060)):
             c.image(q, np.ones((8, 8), np.float32), (x, z + .052), (w, h), "right" if e > 0 else "left", REDI, .95)
     # companionway
@@ -393,10 +401,10 @@ def gear(c):
     names = (("AFCS NO 1", "AFCS NO 2"), ("RT-1523", "KY-58"), ("DATA CONC", "ICS CTRL"), ("GPS/INU", "XPNDR"), ("RECT 1", "RECT 2"), ("HF PWR", "MAINT REC"))
     for (z, w), t in zip(rows, names):
         for k, y in enumerate((.46 + w / 2, .46 + w + .15)):
-            c.image(i, placard([t[k]], (.11, .018), lin("9a9b96"), INK, border=False), (y, z + .175), (.11, .018), "aft", rough=.4)
+            c.image(i, placard([t[k]], (.13, .024), lin("9a9b96"), INK, border=False), (y, z + .175), (.11, .018), "aft", rough=.4)
     q = i[P[:, 1] < -.4]
     for k in range(7):
-        c.text(q, [("FUEL 1", "FUEL 2", "HYD UTIL", "RAMP PWR", "CABIN LT", "ICS", "WINCH")[k]], (-.785 - .0, 2.26 + k * .072 - .026), .0085, "aft", PALE, .85)
+        c.text(q, [("FUEL 1", "FUEL 2", "HYD UTIL", "RAMP PWR", "CABIN LT", "ICS", "WINCH")[k]], (-.785 - .0, 2.26 + k * .072 - .026), .0135, "aft", PALE, .9)
     # winch, tools, straps
     c.blend(c.at("Winch", mat="metal_dark"), lin("3b3f33"), .8, .5)
     i = c.at("Winch", mat="metal_dark")
@@ -499,9 +507,24 @@ def ramp(c):
     c.blend(i, lin("4b4e48"), .9, .48)
 
 
+def floor_wear(c, i, mud=.0):
+    """Weathering of the walked surfaces: finer and quieter than the general one, because the player looks at it all the time."""
+    P, up = c.P[i], np.clip(c.N[i, 2], 0, 1)
+    b, f, cav = fbm(P, 1.6, 4, 1), fbm(P, 46, 3, 3), 1 - c.ao[i]
+    c.col[i] *= (1 + .26 * (b - .5) + .14 * (f - .5))[:, None]
+    c.blend(i, lin("6f6d66"), (.30 + mud) * smooth(.45, .8, fbm(P, 7, 4, 19)) * up, .88, 0)
+    for sc, seed, a in (((5, 190, 190), 23, .45), ((190, 7, 190), 24, .22), ((30, 150, 150), 25, .30)):                                         # drag marks: mostly fore and aft
+        c.blend(i, lin("9b9c9a"), a * smooth(.745, .80, fbm(P, sc, 3, seed)) * smooth(.45, .65, fbm(P, 1.9, 3, seed)) * up, .40, .8)
+    c.blend(i, lin("24211c"), np.clip(1.2 * cav, 0, .75), .85, 0)
+    c.col[i] *= (1 - np.clip(.6 * cav ** 1.5, 0, .5))[:, None]
+    c.rough[i] = np.clip(c.rough[i] + .16 * (f - .5) + .08 * (b - .5), .2, 1)
+
+
 def paint(c):
     if c.set not in SETS:
         return
+    if c.set in ("cabin", "ramp"):                                           # floor_wear() does the walked surfaces
+        c.kind = np.array(["walked" if x == "floor" else k for x, k in zip(c.g["mats"], c.kind)])
     with level(c):
         {"cabin": cabin, "liner": liner, "cabin_gear": gear, "ramp": ramp}[c.set](c)
 
@@ -513,8 +536,9 @@ def late(c):
     with level(c):
         i = c.at("Cab_Floor", "Cab_Hatch", mat="floor")
         if len(i):
-            c.footwear(i, [(-4.1, .05), (-2.0, -.08), (.3, .06), (2.4, -.05), (4.6, .04), (5.7, 0)], .34, .55)
-            c.footwear(i, [(4.75, 0), (4.79, -1.1)], .26, .5)
+            floor_wear(c, i)
+            c.footwear(i, [(-4.1, .05), (-2.0, -.08), (.3, .06), (2.4, -.05), (4.6, .04), (5.7, 0)], .34, .32)
+            c.footwear(i, [(4.75, 0), (4.79, -1.1)], .26, .32)
             P = c.P[i]
             for x, y, r in ((-2.9, -.55, .16), (-3.8, .35, .22), (-3.6, -.2, .10), (1.9, .62, .09), (4.1, -.62, .15), (.9, -.15, .06)):               # hydraulic drips and oil
                 d = np.hypot(P[:, 0] - x, P[:, 1] - y) + .10 * (fbm(P, 11, 4, 77) - .5)
@@ -522,14 +546,18 @@ def late(c):
             c.blend(i, lin("1a1713"), .6 * smooth(-3.98, -4.10, P[:, 0]) * smooth(.3, .6, fbm(P, 18, 3, 5)), .45, 0)                                   # grease by the hinge
             for y in (-.72, -.40, .43, .75):                                 # long scars from pallets and skids
                 d = np.abs(P[:, 1] - y - .012 * np.sin(P[:, 0] * 1.1 + y * 9))
-                c.blend(i, lin("a5a6a4"), (1 - smooth(.002, .0055, d)) * smooth(.50, .62, fbm(P, (1.1, 3, 3), 3, 61 + int(y * 10))) * .75, .35, .9)
+                c.blend(i, lin("a5a6a4"), (1 - smooth(.002, .0055, d)) * smooth(.54, .66, fbm(P, (1.1, 3, 3), 3, 61 + int(y * 10))) * .6, .35, .9)
         i = c.at("Ramp_Floor", mat="floor")
         if len(i):
             P = c.P[i]
             u, y, w = to_ramp(P)
-            c.blend(i, lin("8b887f"), .42 * smooth(.62, .15, np.abs(y)) * smooth(.36, .68, fbm(P, (4, 12, 4), 4, 33)), .55, .4)
+            floor_wear(c, i, .15)
+            c.blend(i, lin("8b887f"), .30 * smooth(.62, .15, np.abs(y)) * smooth(.36, .68, fbm(P, (4, 12, 4), 4, 33)), .55, .4)
             c.blend(i, lin("7b6f5e"), .38 * smooth(.6, 2.3, u) * smooth(.3, .75, fbm(P, 6, 4, 8)), .9, 0)                                              # dried mud carried up from outside
             c.blend(i, lin("1a1713"), .65 * smooth(.13, .04, u) * smooth(.25, .6, fbm(P, 18, 3, 5)), .42, 0)
+        i = c.at("Ramp_ToeFlaps", mat="floor")
+        if len(i):
+            floor_wear(c, i, .25)
         for pat in (("Ramp_HingeFixed",), ("Ramp_Hardware",), ("Ramp_ToeHardware",)):
             j = c.at(*pat, mat="metal_dark")
             c.blend(j, lin("1b1712"), .5 * smooth(.35, .7, fbm(c.P[j], 26, 3, 15)), .38, 0)

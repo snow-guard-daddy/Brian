@@ -24,14 +24,19 @@ def extrude(profile, L, mat=0, x0=None, taper=None):
     return K.loft([[(x0 + L * t, y, z) for y, z in profile] for t in (0, 1)], mat)
 
 
-def hollow(outer, inner, L, mat=0, end_mat=None):
-    """Tube along X with real wall thickness. Both profiles need the same number of points."""
+def hollow(outer, inner, L, mat=0, depth=.16):
+    """Tube along X with real wall thickness, bored `depth` deep from both ends (nobody can see farther in), right through when it is short."""
     n = len(outer)
-    vs = [(x, *p) for x in (-L / 2, L / 2) for lp in (outer, inner) for p in lp]
+    ring = lambda x, lp: [(x, *p) for p in lp]
+    thru = depth * 2 >= L * .9
+    vs = ring(-L / 2, outer) + ring(L / 2, outer) + ring(-L / 2, inner) + ring(L / 2, inner) + ([] if thru else ring(-L / 2 + depth, inner) + ring(L / 2 - depth, inner))
     fs = []
     for i in range(n):
         j = (i + 1) % n
-        fs += [(i, j, 2 * n + j, 2 * n + i), (n + j, n + i, 3 * n + i, 3 * n + j), (j, i, n + i, n + j), (2 * n + i, 2 * n + j, 3 * n + j, 3 * n + i)]
+        fs += [(i, j, n + j, n + i), (j, i, 2 * n + i, 2 * n + j), (n + i, n + j, 3 * n + j, 3 * n + i)]
+        fs += [(2 * n + j, 2 * n + i, 3 * n + i, 3 * n + j)] if thru else [(2 * n + j, 2 * n + i, 4 * n + i, 4 * n + j), (3 * n + i, 3 * n + j, 5 * n + j, 5 * n + i)]
+    if not thru:
+        fs += [tuple(range(4 * n, 5 * n)), tuple(range(5 * n, 6 * n))[::-1]]
     return K.new_obj("tube", vs, fs, mat)
 
 
@@ -91,7 +96,7 @@ def plywood(L=1.18, W=.98, th=.018, seed=0):
 
 
 # ---------------------------------------------------------------- construction
-def sack(seed=0, L=.60, W=.40, H=.112):
+def sack(seed=0, L=.580, W=.392, H=.112):
     """Pasted valve sack of cement: pillow with block bottoms, settled under its neighbours."""
     q = rng(seed + 200)
     n, m = 7, 5
@@ -240,7 +245,7 @@ def ingot(seed=0, L=.70):
     def sec(w0, w1, h, z=0):
         c = .010
         return [(-w0 / 2 + c, z), (w0 / 2 - c, z), (w0 / 2, z + c), (w1 / 2, h - c * .8), (w1 / 2 - c, h), (-w1 / 2 + c, h), (-w1 / 2, h - c * .8), (-w0 / 2, z + c)]
-    rows = [(-L / 2, .088, .070, .064, .012), (-L / 2 + .012, .104, .084, .074, .001), (-L / 2 + .11, .110, .088, .0765, 0), (L / 2 - .11, .110, .088, .0765, 0), (L / 2 - .012, .104, .084, .074, .001), (L / 2, .088, .070, .064, .012)]
+    rows = [(-L / 2, .090, .070, .062, .012), (-L / 2 + .014, .110, .088, .0765, 0), (L / 2 - .014, .110, .088, .0765, 0), (L / 2, .090, .070, .062, .012)]
     o = K.loft([[(x, y, z) for y, z in sec(a, b, h, zz)] for x, a, b, h, zz in rows], 0)
     return Item(o, "aluminum", "ingot", "cargo_b", seed, L=L)
 
@@ -262,7 +267,7 @@ def extrusion(kind, L, seed=0):
     if kind == "box":
         o = hollow(K.round_poly(rect(.05, .05), .002, 1), K.round_poly([(-.022, .003), (.022, .003), (.022, .047), (-.022, .047)], .001, 1), L)
     elif kind == "tube":
-        o = hollow(circle(.025, 18, 0, .025), circle(.022, 18, 0, .025), L)
+        o = hollow(circle(.025, 14, 0, .025), circle(.022, 14, 0, .025), L)
     elif kind == "channel":
         w, h, t = .06, .032, .0035
         o = extrude([(-w / 2, 0), (w / 2, 0), (w / 2, h), (w / 2 - t, h), (w / 2 - t, t), (-w / 2 + t, t), (-w / 2 + t, h), (-w / 2, h)], L)
@@ -328,7 +333,7 @@ def carton(L, W, H, seed=0, kind="ration", bulge=.0022, set="cargo_a", main="car
     return Item(a, main, "carton", set, seed, dec, L=L, W=W, H=H, kind=kind, **p)
 
 
-def food_crate(seed=0, L=.60, W=.40, H=.30):
+def food_crate(seed=0, L=.592, W=.394, H=.30):
     """Slatted produce crate with corner posts; the goods inside are covered by a lid."""
     q, it = rng(seed + 77), []
     n = 0
@@ -370,7 +375,7 @@ def water_can(seed=0):
 
 
 # ---------------------------------------------------------------- oil
-def drum(seed=0, R_=.286, H=.880, col="20262b", lid="b98c1f", labels="oil", seg=34, hoop=.011):
+def drum(seed=0, R_=.286, H=.880, col="20262b", lid="b98c1f", labels="oil", seg=32, hoop=.011):
     """Steel drum: double-seamed chimes, two rolled hoops, recessed head with two bungs, a dent or two."""
     r = R_
     prof = [(0, .016), (r - .013, .003), (r - .009, 0), (r + .001, .002), (r + .002, .009), (r, .018)]
@@ -398,7 +403,7 @@ def pail(seed=0, r=.142, H=.36, col="20262b", lid="b98c1f"):
     """20 L steel pail with a lugged cover and a bail handle lying against the side."""
     rb = r * .93
     prof = [(0, .008), (rb - .008, .008), (rb - .003, 0), (rb, .005), (r - .002, H - .078), (r + .006, H - .070), (r + .006, H - .058), (r - .001, H - .050), (r, H - .020), (r + .008, H - .014), (r + .007, H - .001), (r - .008, H), (r - .012, H - .010), (0, H - .009)]
-    o = [K.lathe(prof, (0, 0, 0), Z, 24, 0)]
+    o = [K.lathe(prof, (0, 0, 0), Z, 22, 0)]
     q = rng(seed)
     a0 = q.uniform(0, 1)
     pts = [V(((r + .012) * math.cos(t), (r + .012) * math.sin(t), H - .065 - .095 * math.sin(t))) for t in np.linspace(0, math.pi, 11)]
@@ -492,8 +497,8 @@ def fuel_drum(ro=.66, L=1.52, seed=0):
     o += [K.cyl((half - .02, .085, zc - .05), (half + .045, .085, zc - .05), .020, seg=12, mat=BARE), K.cyl((half + .043, .085, zc - .05), (half + .064, .085, zc - .05), .027, seg=8, bev=.002, mat=BARE), K.box((half + .010, .085, zc - .018), (.026, .020, .036), .004, REDPAINT, seg=1)]
     dec = []
     for s in (1, -1):
-        dec += [{**text("DIESEL  500 GAL", (0, 0, 0), Z, Z, .085, "b9b4a2", .85), "axis": [0, zc], "cyl": ro, "ang": s * .80, "at": 0.0}, {**label("un1202", (0, 0, 0), Z, Z, .26, .26), "axis": [0, zc], "cyl": ro, "ang": s * 1.02, "at": .52 * s},
-                {**text(["NO SMOKING WITHIN 15 M", "MAX PRESSURE 0.28 BAR"], (0, 0, 0), Z, Z, .030, "b9b4a2", .8), "axis": [0, zc], "cyl": ro, "ang": s * .56, "at": 0.0}]
+        dec += [{**text("DIESEL 500 GAL", (0, 0, 0), Z, Z, .060, "b9b4a2", .85), "axis": [0, zc], "cyl": ro, "ang": s * .80, "at": 0.0}, {**label("un1202", (0, 0, 0), Z, Z, .20, .20), "axis": [0, zc], "cyl": ro, "ang": s * 1.02, "at": .548 * s},
+                {**text(["NO SMOKING WITHIN 15 M", "MAX PRESSURE 0.28 BAR"], (0, 0, 0), Z, Z, .026, "b9b4a2", .8), "axis": [0, zc], "cyl": ro, "ang": s * .56, "at": 0.0}]
     return Item(o, "rubber", "bladder", "cargo_c", seed, dec, ro=ro, zc=zc)
 
 
@@ -570,7 +575,7 @@ def case(L=.80, W=.58, H=.40, seed=0, col="33383d", lid=.30, name="RADIO SET", r
     """Moulded transit case: ribbed body and lid, gasket line, butterfly latches, folding handles, stacking lands."""
     zs = H * (1 - lid)
     def lp(z, d, r=.030):
-        return [(x, y, z) for x, y in K.round_poly([(-L / 2 + d, -W / 2 + d), (L / 2 - d, -W / 2 + d), (L / 2 - d, W / 2 - d), (-L / 2 + d, W / 2 - d)], r, 3)]
+        return [(x, y, z) for x, y in K.round_poly([(-L / 2 + d, -W / 2 + d), (L / 2 - d, -W / 2 + d), (L / 2 - d, W / 2 - d), (-L / 2 + d, W / 2 - d)], r, 2)]
     o = [K.loft([lp(0, .016), lp(.004, .008), lp(.016, .004), lp(zs - .016, 0), lp(zs - .014, -.006), lp(zs - .003, -.006), lp(zs - .002, .003)], 0),
          K.loft([lp(zs - .002, .003), lp(zs + .001, .003)], SEAL, cap=False),
          K.loft([lp(zs + .001, .003), lp(zs + .002, -.006), lp(zs + .013, -.006), lp(zs + .015, 0), lp(H - .022, .004), lp(H - .010, .009), lp(H - .006, .018)], 0)]
@@ -579,13 +584,12 @@ def case(L=.80, W=.58, H=.40, seed=0, col="33383d", lid=.30, name="RADIO SET", r
         for s in (1, -1):
             o.append(K.box((x, s * (W / 2 + .001), (zs - .02) / 2 + .010), (.030, .014, zs - .050), 0, 0))
             o.append(K.box((x, s * (W / 2 - .002), (zs + H) / 2 + .002), (.030, .014, H - zs - .040), 0, 0))
-        o.append(K.box((x, 0, H - .005), (.030, W - .10, .010), .004, 0, seg=1))
+        o.append(K.box((x, 0, H - .005), (.030, W - .10, .010), 0, 0))
     for s in (1, -1):
         for x in ((-L * .30, L * .30) if L > .5 else (0,)):
             o += latch((x + .001, s * (W / 2 + .006), zs), (0, s, 0), Z)
         o += grip((s * (L / 2 + .001), 0, zs * .52), (s, 0, 0))
-        o += latch((s * (L / 2 + .006), W * .27, zs), (s, 0, 0), Z)
-        o += latch((s * (L / 2 + .006), -W * .27, zs), (s, 0, 0), Z)
+        o += latch((s * (L / 2 + .006), 0, zs), (s, 0, 0), Z)
     for x in (1, -1):                                              # bumpers on the corners
         for y in (1, -1):
             o.append(K.box((x * (L / 2 - .024), y * (W / 2 - .024), .020), (.062, .062, .040), .012, SEAL, seg=1))
@@ -645,9 +649,11 @@ def crate(L, W, H, seed=0, set="cargo_c", frame=.022, stencil=("SPARE PARTS", "G
         it.append((board(l, w, h, seed * 80 + n + 5000, .0025, stain=q.uniform(0, .3), warp=.0008, set=set, **k), m))
     core = K.box((0, 0, sk + (H - sk) / 2), (L - 2 * frame, W - 2 * frame, H - sk - 2 * frame + .002), .001, 0, seg=1)
     dec = []
+    f0 = .080 if H > .7 else .060
+    bay, bx = ((L / 2 - 1.5 * f0) * .92, L / 4 - f0 / 4) if L > .9 else ((L - 2 * f0) * .80, 0)      # stencils sit between the stiles, never across one
     for s in (1, -1):
-        dec += [text([*stencil], (0, -s * (W / 2 - frame), sk + (H - sk) * .55), X if s > 0 else NX, Z, min(.05, L / 14), "23231f", .8, tol=.004), label("handling", (L * .33 * s, -s * (W / 2 - frame), sk + (H - sk) * (.33 if H > .7 else .5)), X if s > 0 else NX, Z, .20 if H > .7 else .10, .08 if H > .7 else .04, tol=.004),
-                text(["LOT %d" % (3300 + seed * 17), "%.2f M3" % (L * W * H)], (s * (L / 2 - frame), 0, sk + (H - sk) * .5), (0, s, 0), Z, min(.04, W / 14), "23231f", .8, tol=.004)]
+        dec += [text([*stencil], (-bx * s, -s * (W / 2 - frame), sk + (H - sk) * .55), X if s > 0 else NX, Z, min(.05, L / 14, bay / (.80 * max(len(t) for t in stencil))), "23231f", .8, tol=.004), label("handling", ((bx if L > .9 else L * .33) * s, -s * (W / 2 - frame), sk + (H - sk) * (.33 if H > .7 else .5)), X if s > 0 else NX, Z, .20 if H > .7 else .10, .08 if H > .7 else .04, tol=.004),
+                text(["LOT %d" % (3300 + seed * 17), "%.2f M3" % (L * W * H)], (s * (L / 2 - frame), 0, sk + (H - sk) * (.33 if H > .7 else .30)), (0, s, 0), Z, min(.04, W / 16), "23231f", .8, tol=.004)]
     it.append((Item(core, "wood", "ply", set, seed + 40, dec, th=.012, whole=1), Matrix()))
     fw = .080 if H > .7 else .060
     for s in (1, -1):                                              # long sides, short sides, lid and base frames
@@ -749,11 +755,11 @@ def container():
     dec = []
     for y in (1, -1):
         r = NX if y > 0 else X
-        dec += [text(["FCLU 230417 6"], (0, y * (W / 2 - .012), H - .34), r, Z, .085, "d9d8d0", .85, tol=.05, thr=.2), text(["MAX GROSS  6350 KG", "TARE  1180 KG", "NET  5170 KG"], (-y * -.62 * 0 + .55 * (-y), y * (W / 2 - .012), .62), r, Z, .040, "d9d8d0", .85, tol=.05, thr=.2)]
+        dec += [text(["FCLU 230417 6"], (0, y * (W / 2 - .012), H - .34), r, Z, .085, "d9d8d0", .85, tol=.05, thr=.2)]
     for s in (1, -1):
         dec.append(text(["FCLU 230417", "22G1"] if s < 0 else ["MAX GR 6350 KG", "TARE 1180 KG"], (dx + .010, s * dw * .50, H - .275), Y, Z, .040, "d9d8d0", .85, tol=.02))
     dec += [label("csc", (dx + .010, -dw * .55, .62), Y, Z, .20, .14, tol=.012), text(["SLING HERE", "^"], (0, W / 2 - .003, H - .040), NX, Z, .018, "d9d8d0", .85, tol=.006)]
-    return Item(o, "crate", "painted", "cargo_c", 1, dec, col="4b5340", cont=1)
+    return Item(o, "crate", "painted", "cargo_c", 1, dec, scale=.75, col="4b5340", cont=1)
 
 
 def pallet_463l():
