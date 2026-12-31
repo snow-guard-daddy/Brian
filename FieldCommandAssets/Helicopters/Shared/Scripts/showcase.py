@@ -12,6 +12,7 @@ SHOTS live in shots.py: camera, target, lens, plus options
   wire      triangle edges on plain clay
   explode   {part or module pattern: (x, y, z)} offsets in metres
   blur      show the rotor blur discs
+  cargo     [(cargo module, attachment point or (x, y, z, yaw))]
   extra     [(asset key, config, (x, y, z, yaw))] further assets in the same scene
 """
 import fnmatch
@@ -82,6 +83,28 @@ def bring(key, config, at, scheme, pose=None):
     return [o for o in bpy.data.objects if o not in before], m, arm
 
 
+def loads(m, items, scheme):
+    """Air cargo modules at attachment points or places: [(module, socket name or (x, y, z, yaw))]."""
+    before = set(bpy.data.objects)
+    with bpy.data.libraries.load(str(paths.work_blend("cargo"))) as (src, dst):
+        dst.objects = src.objects
+    cm = importlib.import_module("cargo").spec()
+    new = [o for o in bpy.data.objects if o not in before]
+    for n, at in items:
+        M = (m.socket_matrix(at) if isinstance(at, str) else place(at)) @ cm.socket_matrix(cm.modules[n]["socket"]).inverted()
+        for o in new:
+            if o.type == "MESH" and o["module"] == n:
+                c = o.copy()
+                bpy.context.scene.collection.objects.link(c)
+                c.parent, c.matrix_world = None, M @ o.matrix_world
+                c.hide_render = False
+                for md in [x for x in c.modifiers if x.type == "ARMATURE"]:
+                    c.modifiers.remove(md)
+                textured.apply([c], "cargo", scheme)
+    for o in new:
+        bpy.data.objects.remove(o)
+
+
 def setup(key, s, scheme, textures=True):
     bpy.ops.wm.open_mainfile(filepath=str(paths.work_blend(key)))
     mod = importlib.import_module(key)
@@ -129,6 +152,8 @@ def setup(key, s, scheme, textures=True):
         figure(ps, M, **(rest[0] if rest else {}))
     for k, cfg, at, *rest in s.get("extra", []):
         bring(k, cfg, at, scheme, rest[0] if rest else None)
+    if s.get("cargo"):
+        loads(m, s["cargo"], scheme)
     g.hide_render = s.get("ground") is False
     bpy.context.scene.world.node_tree.nodes["sun_turn"].inputs["Rotation"].default_value[2] = math.radians(s.get("sun", 200))
     bpy.context.scene.view_settings.exposure = s.get("exposure", .45)

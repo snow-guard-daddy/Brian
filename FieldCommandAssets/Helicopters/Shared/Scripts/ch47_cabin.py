@@ -1,11 +1,9 @@
 """CH-47F hold: shell, ramp, troop seats and cargo gear. Geometry lives in the ch47_cabin_*.py helpers."""
 import importlib
 
-from ch47_cabin_base import D, FZ
+from ch47_cabin_base import D, FZ, chop
 
 _PARTS = [importlib.import_module("ch47_cabin_" + n) for n in ("shell", "ramp", "seats", "gear")]
-
-
 R = importlib.import_module("ch47_cabin_ramp")
 P = importlib.import_module("ch47_cabin_paint")
 
@@ -20,9 +18,19 @@ def spec(m):
             p.spec(m)
 
 
+# texel density relative to the rest of the set: more where the player reads, less where he never looks closely
+SCALE = {"Cab_WallGear": 2.1, "Cab_SoftGear": 1.7, "Cab_DomeLights": 1.3, "Cab_Services": .6, "Cab_Wiring": .6, "Cab_Clamps": .6, "RampBay_Lines": .6, "RampBay_Hydraulics": .9, "RollerRails": .6,
+         "RollerRollers": .6, "Litter_Rack": .7, "Cargo_ChainsReady": .7, "Cargo_ChainsTight": .7, "Cab_HeaterDuct": .8, "RampBay_Skin": .8, "Cab_FloorRings": .8, "Cab_Structure_L": .75, "Cab_Structure_R": .75}
+
+
 def build(m):
+    n = len(m.objs)
     for p in _PARTS:
         p.build(m)
+    for o in m.objs[n:]:
+        chop(o)
+        t = o["part"]
+        o["uv_scale"] = SCALE.get(t, (.6 if t.endswith("Leg") else 1.0) if t.startswith("Seat_") else 1.0)
 
 
 def paint(c):

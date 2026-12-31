@@ -172,8 +172,7 @@ def build(m):
             if e < 0:
                 flip_y(q)
             q.data.transform(Matrix.Translation((x, 0, 0)))
-            o = m.part(f"Seat_{n}_{tag}", [q], bone, "cushion", "cabin_gear", module=f"Seat_{n}")
-            o["uv_scale"] = .8
+            m.part(f"Seat_{n}_{tag}", [q], bone, "cushion", "cabin_gear", module=f"Seat_{n}")
     for q in made.values():
         for o in q:
             K.delete(o)

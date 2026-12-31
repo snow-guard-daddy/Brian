@@ -58,6 +58,14 @@ class Job:
                 mt.name = {"glass": "M_Glass", "glass_dark": "M_Glass_Dark", "rotor_blur": "M_RotorBlur"}[mt.name]
         self.arm = bpy.data.objects.get("Armature")
 
+    def parts(self, module, level=0):
+        """Folder of a module's file. Cargo is sorted by resource; an aircraft keeps its modules together."""
+        if self.key != "cargo":
+            return self.dir / ("LODs" if level else "ModularParts")
+        r = module.split("_")[1] if module.startswith("Cargo_") else ""
+        d = self.dir / (r if r and (self.dir / r).is_dir() else "CargoEquipment")
+        return d / "LODs" if level else d
+
     def body(self, level=0):
         return [o for o in self.meshes if not o["module"] and not o["fx"] and (o["lod"] >= level or not level)]
 
@@ -329,12 +337,12 @@ def stage_modules(J, only=None):
             if not level:
                 for i, (c, pts) in enumerate(pieces(J.m, b if len(module_groups(J, n)) > 1 else None, n)):
                     extra.append(hull(f"UCX_{stem}_{i:02d}", [CM * (piv.inverted() @ p) for p in pts]))
-            out = J.dir / ("LODs" if level else "ModularParts") / f"{ob.name}.fbx"
+            out = J.parts(n, level) / f"{ob.name}.fbx"
             fbx([ob, *extra], out, types=("MESH",))
             t = kit.tris(ob)
             if not level:
                 sz = [round(v, 1) for v in ob.dimensions]
-                res[stem] = {"module": n, "bone": b, "socket": sock, "pivot_ue_cm": model.ue_loc(piv.translation), "size_cm": sz, "tris": [t], "materials": [x.name for x in ob.data.materials], "collision_pieces": len(extra)}
+                res[stem] = {"module": n, "folder": str(J.parts(n).relative_to(J.dir)), "bone": b, "socket": sock, "pivot_ue_cm": model.ue_loc(piv.translation), "size_cm": sz, "tris": [t], "materials": [x.name for x in ob.data.materials], "collision_pieces": len(extra)}
             else:
                 res[stem]["tris"].append(t)
             for o in [ob, *extra]:
@@ -350,7 +358,7 @@ def stage_modules(J, only=None):
         piv = J.m.stance_matrix() @ Matrix.Translation(J.m.bones[b]["head"])
         to_cm([d], None, piv)
         fbx([d], J.dir / "ModularParts" / f"{stem}.fbx", types=("MESH",))
-        res[stem] = {"module": "FX", "bone": b, "socket": None, "pivot_ue_cm": model.ue_loc(piv.translation), "size_cm": [round(v, 1) for v in d.dimensions], "tris": [kit.tris(d)], "materials": [x.name for x in d.data.materials], "collision_pieces": 0}
+        res[stem] = {"module": "FX", "folder": "ModularParts", "bone": b, "socket": None, "pivot_ue_cm": model.ue_loc(piv.translation), "size_cm": [round(v, 1) for v in d.dimensions], "tris": [kit.tris(d)], "materials": [x.name for x in d.data.materials], "collision_pieces": 0}
         bpy.data.objects.remove(d)
     return {"modules": res}
 
@@ -391,6 +399,8 @@ def stage_anim(J):
 
 
 def stage_collision(J):
+    if not J.arm_exists:
+        return {}
     J.open(tex=False)
     for o in J.meshes:
         bpy.data.objects.remove(o)
@@ -417,6 +427,7 @@ def stage_collision(J):
 
 def stage_glb(J):
     size = 1024
+    clips = J.m.clips if J.arm_exists else {}
     tmp = paths.CACHE / f"web_{J.key}"
     tmp.mkdir(parents=True, exist_ok=True)
     out = paths.SHARED / "PreviewGallery" / "models"
@@ -448,7 +459,7 @@ def stage_glb(J):
         if not J.arm:
             continue
     if J.arm:
-        for n in J.m.clips:
+        for n in clips:
             rig.bake(J.arm, J.m, n)
         J.arm.animation_data_clear()
         rig.pose(J.arm, J.m, {})
@@ -457,7 +468,7 @@ def stage_glb(J):
             bpy.data.objects.remove(o)
     glb = out / f"{J.key}.glb"
     bpy.ops.export_scene.gltf(filepath=str(glb), export_yup=True, export_skins=True, export_apply=False, export_extras=True, export_tangents=False, export_image_format="AUTO", export_vertex_color="NONE",
-                              export_animations=bool(J.arm), export_animation_mode="ACTIONS", export_optimize_animation_size=True, export_force_sampling=True, export_frame_step=1, export_bake_animation=False)
+                              export_animations=bool(clips), export_animation_mode="ACTIONS", export_optimize_animation_size=True, export_force_sampling=True, export_frame_step=1, export_bake_animation=False)
     return {"glb": {"file": glb.name, "mb": round(glb.stat().st_size / 1e6, 1)}}
 
 

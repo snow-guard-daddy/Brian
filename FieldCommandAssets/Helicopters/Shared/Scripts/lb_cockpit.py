@@ -177,7 +177,7 @@ def spec(m):
             m.bone(f"Pedal_{side}{sfx}", "Fuselage", (PED[0], y, PED[3]), (0, 1, 0), .08)
         m.socket("Seat_%s_Mount" % n, (BX + .012, s * SY, SZ - .06), (0, 0, 0), "Fuselage", f"{n} seat hangs here: on the guide tubes of the bulkhead")
         m.module("Seat_" + n, f"Seat_{n}_Mount", f"Removable {n.lower()} seat with armour, struts and harness")
-        m.socket(n, (.250, s * SY, SZ + .085), (0, 0, 0), "Fuselage", f"{n} hip point, facing forward")
+        m.socket(n, (.372, s * SY, SZ + .085), (0, 0, 0), "Fuselage", f"{n} hip point, facing forward")
         m.socket(n + "Camera", D.EYE_PILOT if s < 0 else D.EYE_COPILOT, (0, 0, 0), "Fuselage", f"{n} first-person eye point")
         m.socket(n + "_Entry", (.55, s * 1.35, 0), (0, 0, -90 * s), "Root", f"Standing point outside the {n.lower()} door, facing the seat")
         m.socket(n + "_Exit", (.45, s * 1.45, 0), (0, 0, 90 * s), "Root", f"Where the {n.lower()} stands after leaving, facing away")
@@ -380,8 +380,8 @@ def bulkhead(m):
         # seat guide tubes with top and bottom fittings
         for e in (1, -1):
             y = s * SY + e * .125
-            o += [K.cyl((BX + .040, y, .850), (BX + .040, y, 1.640), .0125, seg=14, mat=BARE, bev=.002)]
-            for z, zz in ((.855, .045), (1.255, .035), (1.630, .040)):
+            o += [K.cyl((BX + .040, y, .850), (BX + .040, y, 1.550), .0125, seg=14, mat=BARE, bev=.002)]
+            for z, zz in ((.855, .045), (1.255, .035), (1.535, .036)):
                 o += [I.box((BX + .026, y, z), (.036, .044, zz), .005, DARK)]
             o.append(I.box((BX + .014, y, 1.46), (.014, .046 if abs(y) < .30 else .040, .40), .004, 0))
     m.part("Bulkhead", o, "Fuselage", "interior", "cockpit")
@@ -484,10 +484,10 @@ def bench(m):
     m.part("BenchBelts", [*w_, b.obj()], "Fuselage", "webbing", "cockpit", module="Bench_Rear", lod=1)
 
 
-def lowered(objs):
+def lowered(objs, dx=0.0):
     """The shared seat is drawn with its cushion top at 1.08; bring it to this aircraft's seat height."""
-    T = Matrix.Translation((0, 0, SZ - 1.08))
-    return [q for o in objs for q in (lowered(o) if isinstance(o, (list, tuple)) else [K.transform(o, T)])]
+    T = Matrix.Translation((dx, 0, SZ - 1.08))
+    return [q for o in objs for q in (lowered(o, dx) if isinstance(o, (list, tuple)) else [K.transform(o, T)])]
 
 
 def seat(m, s):
@@ -496,7 +496,7 @@ def seat(m, s):
     part = lambda nm, objs, mat, **k: m.part(n + "_" + nm, objs, "Fuselage", mat, k.pop("set", "cockpit"), module=n, **k)
     out = [(.075, .990), (.500, .990), (.530, 1.045), (.500, 1.095), (.330, 1.130), (.250, 1.300), (.225, 1.470), (.155, 1.540), (.085, 1.520)]
     inn = [(.085, .990), (.470, .990), (.500, 1.040), (.470, 1.085), (.300, 1.110), (.200, 1.150), (.105, 1.155)]
-    part("Shell", lowered(I.seat_shell(s, y0, out, inn)), "metal_dark")
+    part("Shell", lowered(I.seat_shell(s, y0, out, inn), .012), "metal_dark")
     # frame: sliders on the guide tubes, side tubes, energy-absorbing struts, adjusting lever
     f, legs = [], []
     for e in (1, -1):
@@ -509,11 +509,11 @@ def seat(m, s):
         f += [K.cyl(a, a.lerp(b, .58), .0145, seg=14, mat=0, bev=.003), K.cyl(a.lerp(b, .56), b, .0085, seg=12, mat=BARE, bev=.001), K.cyl(a.lerp(b, .54), a.lerp(b, .59), .0175, seg=14, mat=DARK, bev=.003)]
         f += [K.cyl(q - V((0, .034 * (e > 0) + .008, 0)), q + V((0, .034 * (e < 0) + .008, 0)), .008, seg=10, mat=BARE, bev=.001) for q in (a, b)]
     f += [K.cyl((.150, y0 - .125, .975), (.150, y0 + .125, .975), .010, seg=12, mat=0, bev=.002), K.cyl((.500, y0 - .125, .982), (.500, y0 + .125, .982), .010, seg=12, mat=0, bev=.002)]
-    f += [K.pipe([(.36, y0 - s * .150, .972), (.44, y0 - s * .165, .962), (.525, y0 - s * .170, .962)], .0055, 8, BARE), K.cyl((.505, y0 - s * .170, .962), (.548, y0 - s * .170, .962), .0085, seg=10, mat=RUBBER, bev=.003)]
+    f += [K.pipe([(.36, y0 - s * .150, .982), (.44, y0 - s * .165, .978), (.525, y0 - s * .170, .978)], .0055, 8, BARE), K.cyl((.505, y0 - s * .170, .978), (.548, y0 - s * .170, .978), .0085, seg=10, mat=RUBBER, bev=.003)]
     f += [I.box((BX + .062, y0, 1.560), (.040, .085, .060), .008, DARK), K.cyl((BX + .062, y0 - .050, 1.560), (BX + .062, y0 + .050, 1.560), .022, seg=16, mat=DARK, bev=.003)]      # inertia reel
     part("Frame", [*lowered(f), *legs], "metal_dark", lod=2)
-    part("Cushions", lowered(I.seat_cushions(y0)), "cushion", sharp=60)
-    part("Harness", lowered(I.harness(s, y0, (.318, .012) if s < 0 else (.292, -.006), s)), "webbing", lod=1, sharp=50)
+    part("Cushions", lowered(I.seat_cushions(y0), .012), "cushion", sharp=60)
+    part("Harness", lowered(I.harness(s, y0, (.318, .012) if s < 0 else (.292, -.006), s), .012), "webbing", lod=1, sharp=50)
 
 
 def cyclic(m, s, sfx):
@@ -555,8 +555,8 @@ def collective(m, s, sfx):
             g.turn([(.0013, 0), (.0022, .011), (.0013, .013)], 7, BARE, A(u, v) @ I.tilt(0, 0, .003, (17, -17, 17)[k]))
         g.raised(I.rrect(.007, .0016, .0004, 1, 0, .006), [(0, 0), (0, .0004)], BARE, A(0, 0))
     o = [K.cyl(p, at(.302), .0115, seg=14, mat=0, bev=.002), K.cyl(at(.404), at(.420), .0135, seg=14, mat=BARE, bev=.002), g.obj(), K.cyl(p - V((0, hb, 0)), p + V((0, hb, 0)), .022, seg=18, mat=DARK, bev=.003), K.cyl(at(.085), at(.115), .0195, seg=16, mat=DARK, bev=.003), K.cyl(at(.24), at(.262), .0165, seg=14, mat=SEAL, bev=.002)]
-    o.append(K.cyl(at(.10) - V((0, .030, 0)), at(.10) + V((0, .022, 0)), .0060, seg=10, mat=BARE, bev=.001))
-    o.append(K.cyl(at(.10) - V((0, .026, 0)), at(.10) - V((0, .040, 0)), .0135, seg=12, mat=SEAL, bev=.003))                # friction knob
+    o.append(K.cyl(at(.10) - V((0, .021, 0)), at(.10) + V((0, .024, 0)), .0060, seg=10, mat=BARE, bev=.001))
+    o.append(K.cyl(at(.10) + V((0, .019, 0)), at(.10) + V((0, .032, 0)), .0135, seg=12, mat=SEAL, bev=.003))                # friction knob
     o.append(I.cable([at(.424) + V((0, .015, -.016)), at(.36) + V((0, .024, -.018)), at(.22) + V((0, .020, -.016)), at(.12) + V((0, .022, -.012)), at(.03) + V((0, .016, .012))], .0036, 7, SEAL, 16))
     m.part("Collective" + sfx, o, B, "metal_dark", "panel")
     # fixed bracket and stop quadrant

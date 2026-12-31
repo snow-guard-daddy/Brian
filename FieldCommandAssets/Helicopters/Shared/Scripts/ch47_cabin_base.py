@@ -196,3 +196,23 @@ def hull_half(x):
 def aft_wall(x, d=None):
     """Inner wall face (frame caps) at shoulder height beside the ramp."""
     return hull_half(x) - (float(np.interp(x, [-7.7, -4.12], [.085, D.HALF_W - W])) if d is None else d)
+
+
+def chop(ob, step=1.15):
+    """Cut faces longer than `step` across their length, so that their UV islands can be split and pack without waste."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    for ax in range(3):
+        ext = lambda f: (min(v.co[ax] for v in f.verts), max(v.co[ax] for v in f.verts))
+        big = [f for f in bm.faces if ext(f)[1] - ext(f)[0] > step]
+        if not big:
+            continue
+        lo, hi = min(ext(f)[0] for f in big), max(ext(f)[1] for f in big)
+        n, no = math.ceil((hi - lo) / step), Vector([float(k == ax) for k in range(3)])
+        for q in range(1, n):
+            big = [f for f in bm.faces if ext(f)[1] - ext(f)[0] > step]
+            if big:
+                geom = set(big) | {v for f in big for v in f.verts} | {e for f in big for e in f.edges}
+                bmesh.ops.bisect_plane(bm, geom=list(geom), dist=1e-4, plane_co=no * (lo + (hi - lo) * q / n), plane_no=no)
+    bm.to_mesh(ob.data)
+    bm.free()

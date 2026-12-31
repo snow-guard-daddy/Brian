@@ -80,6 +80,7 @@ def box(p):
 def main(key):
     t0 = time.time()
     J = export.Job(key)
+    J.arm_exists = len(J.m.bones) > 1
     m, D = J.m, J.dir
     exp = {f.stem: json.loads(f.read_text()) for f in (export.paths.CACHE / f"export_{key}").glob("*.json")}
     J.open(tex=False)
@@ -92,7 +93,7 @@ def main(key):
         for f in sorted({0, last // 3, last // 2, last}):
             rig.pose(J.arm, m, c["fn"](f / 30))
             want[n][f] = {b.name: b.matrix.copy() for b in J.arm.pose.bones}
-    if J.arm:
+    if J.arm_exists:
         body = box(np.vstack([p for md, b, fx, p in src.values() if not md and not fx]))
         for lv in range(4):
             f = D / ("LODs" if lv else "Meshes") / (f"SK_{J.N}" + (f"_LOD{lv}" if lv else "") + ".fbx")
@@ -111,7 +112,7 @@ def main(key):
             check(all(n == 1 and x > .999 for n, x in w), f"{f.name}: vertices without one full weight")
             check(len(me[0].data.uv_layers) == 1, f"{f.name}: uv layers")
     for stem, r in exp.get("modules", {}).items():
-        f = D / "ModularParts" / f"{stem}.fbx"
+        f = D / r["folder"] / f"{stem}.fbx"
         header(f)
         me, _ = load(f)
         vis = [o for o in me if not o.name.startswith("UCX_")]

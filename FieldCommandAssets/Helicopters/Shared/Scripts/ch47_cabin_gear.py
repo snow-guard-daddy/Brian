@@ -190,7 +190,7 @@ def ceiling_services(m):
     li = []
     for i, x in enumerate(LIGHTS):
         li += dome_light(x, 0, CZ - .0035, i % 2 == 0)
-    m.part("Cab_DomeLights", li, "Fuselage", "white", "cabin_gear", lod=2)["uv_scale"] = 1.4
+    m.part("Cab_DomeLights", li, "Fuselage", "white", "cabin_gear", lod=2)
 
 
 def on_wall(x, z, side, off=0.0):
@@ -303,8 +303,8 @@ def wall_gear(m):
     a = np.linspace(.15, math.pi - .15, 9)                                   # headset left hanging by the crew chief's box
     soft += placed(ww(-3.80, 2.30, 1, -.01), [K.strap([(.075 * math.cos(t), .085 * math.sin(t) - .05, .035) for t in a], .022, .003, DARK, (0, 0, 1))] + [K.superbox((e * .078, -.055, .035), (.034, .080, .062), 3, SEAL, None, 14) for e in (1, -1)]
                    + [K.pipe([(-.080, -.075, .06), (-.070, -.115, .085), (-.030, -.135, .100)], .003, 6, SEAL), K.superbox((-.022, -.137, .102), (.026, .016, .016), 3, SEAL, None, 10)])
-    m.part("Cab_WallGear", o, "Fuselage", "metal_dark", "cabin_gear", lod=2)["uv_scale"] = 1.5
-    m.part("Cab_SoftGear", soft, "Fuselage", "tarp", "cabin_gear", lod=2)["uv_scale"] = 1.2
+    m.part("Cab_WallGear", o, "Fuselage", "metal_dark", "cabin_gear", lod=2)
+    m.part("Cab_SoftGear", soft, "Fuselage", "tarp", "cabin_gear", lod=2)
 
 
 def ramp_bay_gear(m):

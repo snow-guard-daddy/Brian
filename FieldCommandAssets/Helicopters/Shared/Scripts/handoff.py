@@ -70,10 +70,10 @@ def chapter(key):
         add(f"In `Animations/`, one file per clip, skeleton only, 30 frames per second.\n")
         add(table(["File", "Frames", "Seconds", "Loop", "What happens"], [(f"`{c['file']}`", c["frames"], c["seconds"], "yes" if c["loop"] else "no", c["use"]) for c in ex["clips"].values()]) + "\n")
     add("### Removable parts\n")
-    add("Static meshes in `ModularParts/`, each with its own simple collision. Lighter versions are in `LODs/` as `_LOD1` and `_LOD2`. Attach each file to the attachment point or bone named here, with no offset.\n")
+    add("Static meshes, each with its own simple collision. Lighter versions are in `LODs/` as `_LOD1` and `_LOD2`. Attach each file to the attachment point or bone named here, with no offset.\n")
     rows = []
     for stem, r in ex.get("modules", {}).items():
-        rows.append((f"`{stem}`", f"socket `{r['socket']}`" if r["socket"] else f"bone `{r['bone']}`, keep world rotation at rest", " / ".join(f"{t:,}" for t in r["tris"]), " x ".join(f"{v:.0f}" for v in r["size_cm"]), man["modules"][r["module"]]["use"] if r["module"] in man["modules"] else "rotor blur disc"))
+        rows.append((f"`{r['folder']}/{stem}`", f"socket `{r['socket']}`" if r["socket"] else f"bone `{r['bone']}`, keep world rotation at rest", " / ".join(f"{t:,}" for t in r["tris"]), " x ".join(f"{v:.0f}" for v in r["size_cm"]), man["modules"][r["module"]]["use"] if r["module"] in man["modules"] else "rotor blur disc"))
     add(table(["File", "Attach to", "Triangles LOD 0/1/2", "Size cm", "What it is"], rows) + "\n")
     if man["configurations"]:
         add("### Configurations\n")

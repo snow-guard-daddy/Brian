@@ -303,7 +303,7 @@ def avbox(c, s, face, seed, mat=0):
     rz = {"-x": 0, "+y": -90, "-y": 90}[face]                               # built looking along -x, then turned
     T = Matrix.Translation(c) @ Matrix.Rotation(math.radians(rz), 4, "Z")
     d, w, h = s
-    o = [bx((0, 0, 0), (d, w, h), .004, mat), bx((-d / 2 - .003, 0, 0), (.008, w - .012, h - .012), .002, mat)]
+    o = [drop_faces(bx((0, 0, 0), (d, w, h), .004, mat), lambda p, n: abs(n.x) > .9 or n.z < -.9), bx((-d / 2 - .003, 0, 0), (.008, w - .012, h - .012), .002, mat)]
     f = -d / 2 - .007
     n = r.choice((1, 2)) if w > .2 else 1
     for k in range(n):
@@ -343,10 +343,13 @@ def companionway(m):
     o.append(bx((x1 + .004, (yi + 1.235) / 2, (FZ + CZ) / 2 + .07), (.012, 1.235 - yi, CZ - FZ + .15), 0))
     for side in (1, -1):                                                     # skin behind the racks
         o.append(lining([5.20 if side > 0 else 5.26, 5.685], [-.01, 1.60], SKIN, side=side))
+    cut = len(o)
     # right: heater closet with louvres below, circuit breakers above
     xr = 5.275
     ym = -(yi + yo) / 2
     o += [bx(((xr + x1) / 2, ym, FZ + .52), (x1 - xr, yo - yi, 1.04), .006), bx(((xr + x1) / 2, ym, 2.53), (x1 - xr, yo - yi, .94), .006), bx(((xr + x1) / 2, ym, 1.81), (x1 - xr - .006, yo - yi - .006, .52), 0)]
+    for q in o[cut:]:                                                        # only its front and the side along the walk-through can be seen
+        drop_faces(q, lambda p, n: n.x > .5 or n.y < -.5 or abs(n.z) > .7)
     o += [bx((xr - .003, ym, FZ + .55), (.008, yo - yi - .07, .88), .003)]
     for z in np.linspace(FZ + .22, FZ + .60, 11):
         o.append(K.box((xr - .012, ym, z), (.022, .46, .006), .002, 0, rot("Y", 38), 1))
