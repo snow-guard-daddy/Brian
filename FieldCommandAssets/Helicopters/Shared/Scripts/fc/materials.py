@@ -32,6 +32,10 @@ def get(name):
         tr.inputs["Color"].default_value, gl.inputs["Roughness"].default_value, fr.inputs["IOR"].default_value = (*GLASS[name], 1), .02, 1.45
         for a, c in ((fr.outputs["Fac"], mix.inputs[0]), (tr.outputs["BSDF"], mix.inputs[1]), (gl.outputs["BSDF"], mix.inputs[2]), (mix.outputs["Shader"], out.inputs["Surface"])):
             nt.links.new(a, c)
+        # Seen from inside the pane, Blender inverts the index and grazing views turn into black mirrors. Undo that on back faces.
+        ge, mr = nt.nodes.new("ShaderNodeNewGeometry"), nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 1.45, 1 / 1.45
+        nt.links.new(ge.outputs["Backfacing"], mr.inputs["Value"]), nt.links.new(mr.outputs["Result"], fr.inputs["IOR"])
         nt.nodes.remove(b)
     elif name in LENS:
         b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (*LENS[name], 1), .12

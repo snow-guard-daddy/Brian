@@ -18,14 +18,14 @@ WINDOW_Z, WINDOW_R = 2.32, .225                                  # clear glass r
 DOOR_X, DOOR_Z = (5.22, 4.36), (1.04, 2.76)                      # right-hand cabin door opening (y < 0): upper hatch swings in and up, lower half is the airstair
 # Ramp: hinge line across the floor's aft end
 RAMP_HINGE, RAMP_LEN, RAMP_HALF_W = (-4.12, 0, 1.02), 2.35, 1.12
-RAMP_CLOSED_DEG = 24.0                                           # slope of the ramp's inner floor when shut, rising aft. Channel "ramp": 0 = shut, positive = lowered
-RAMP_DOWN_DEG = 42.0                                             # fully lowered: tip just on the ground (tuned by ch47_cabin)
+RAMP_CLOSED_DEG = 16.0                                           # slope of the ramp's inner floor when shut, rising aft. Channel "ramp": 0 = shut, positive = lowered
+RAMP_DOWN_DEG = 28.28                                            # fully lowered: tip just on the ground (tuned by ch47_cabin)
 CARGO_DOOR_TOP = (-7.72, 2.62)                                   # x, z of the top edge of the rear opening
 # Fuselage underside aft of the hinge is the ramp's outer skin; the sides narrow from HALF_W at x = -4.6 to .95 at the tail
 SPONSON = dict(x=(3.55, -5.35), half_w=1.89, z=(.80, 2.08))      # fuel pods along both sides
 GEAR_F, GEAR_R, WHEEL_R = (2.12, 1.60), (-4.73, 1.70), .33       # x, y of the wheel posts; wheel centres are WHEEL_R above the ground
 ENGINE_L = dict(x=(-3.60, -6.25), y=1.30, z=3.47, r=.36)         # mirrored on the right
 PYLON_F = dict(x=(6.77, 4.17)); PYLON_R = dict(x=(-3.09, -8.02)) # base extents
-EYE_PILOT, EYE_COPILOT = (6.42, -.53, 2.28), (6.42, .53, 2.28)   # pilot sits on the right
+EYE_PILOT, EYE_COPILOT = (6.42, -.53, 2.55), (6.42, .53, 2.55)   # pilot sits on the right
 COCKPIT_FLOOR_Z = 1.02
 SUBMODULES = ("airframe", "cabin", "cockpit")

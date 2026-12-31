@@ -34,7 +34,10 @@ def main(key, *opts):
             o.parent = None
             o.modifiers.clear(), o.vertex_groups.clear()
             m.objs.append(o)
+    for o in [o for o in bpy.data.objects if o.type == "ARMATURE"]:      # the base file's rig came along with its parts
+        bpy.data.objects.remove(o)
     arm = rig.build(m) if len(m.bones) > 1 else None
+    assert arm is None or arm.name == "Armature", arm.name
     cols = {}
 
     def collection(name):
