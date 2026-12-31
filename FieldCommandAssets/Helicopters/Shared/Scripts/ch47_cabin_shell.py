@@ -49,11 +49,33 @@ def stringer(x0, x1, s, side, off=SKIN, h=.022, w=.018):
     return o if side > 0 else flip_y(o)
 
 
+def blanket_specs(side):
+    """Every blanket as (x0, x1, s0, s1, seed, puff, kind); the painter stitches along the same cells."""
+    out, right = [], side < 0
+    for i, xf, xa, c in bays(side):
+        seed = i * 7 + (3 if right else 0)
+        if c in "DN":
+            continue
+        out.append((xa, xf, LOW + .012 * (seed % 3), RAIL_S - .010, seed + 100, .9, "low"))
+        if c in "WA":
+            out.append((xa, xf, 1.588 if c == "W" else 1.562, S3 - .012, seed, 1.0, c))
+        elif c in "QP":
+            out.append((xa, xf, .982, S3 - .012, seed, 1.0 if c == "Q" else .8, c))
+        elif c == "H":
+            sm = 1.80 + .05 * (seed % 3)
+            out += [(xa, xf, .982, sm, seed, 1.0, c), (xa, xf, sm + .02, S3 - .012, seed + 50, 1.0, c)]
+    return out
+
+
+def quilt_cells(x0, x1, s0, s1):
+    lo, hi = min(x0, x1) + .012, max(x0, x1) - .012
+    return lo, hi, max(2, round((hi - lo) / .118)), max(1, round((s1 - s0) / .125))
+
+
 def blanket(x0, x1, s0, s1, side, seed, puff=1.0):
     """Quilted acoustic blanket: vertices on the stitch lines and in the middle of the pockets, plus a hand-made sag."""
     r = random.Random(seed)
-    lo, hi = min(x0, x1) + .012, max(x0, x1) - .012
-    nx, ns = max(2, round((hi - lo) / .118)), max(1, round((s1 - s0) / .125))
+    lo, hi, nx, ns = quilt_cells(x0, x1, s0, s1)
     xs, ss = np.linspace(lo, hi, 2 * nx + 1), np.linspace(s0, s1, 2 * ns + 1)
     amp = [[r.uniform(.6, 1.25) for _ in range(ns)] for _ in range(nx)]
     lump = [r.uniform(-.003, .003) for _ in range(6)]
@@ -65,8 +87,8 @@ def blanket(x0, x1, s0, s1, side, seed, puff=1.0):
             f = {0: 0, 1: .42, 2: 1}[(i % 2) + (j % 2)]
             u, v = (x - lo) / (hi - lo), (s - s0) / (s1 - s0)
             sag = .006 * math.sin(math.pi * u) + lump[0] * math.sin(5 * u + 3 * v) + lump[1] * math.sin(9 * v + 2)
-            o = .026 - puff * .019 * f * a - sag * (0 if edge else 1)
-            O[i, j] = .024 + r.uniform(-.0015, .0015) if edge else max(.0015, o)
+            o = .0215 - puff * .016 * f * a - sag * (0 if edge else 1)
+            O[i, j] = .013 + r.uniform(-.001, .001) if edge else max(.0015, o)
     ix, js = {round(float(x), 6): i for i, x in enumerate(xs)}, {round(float(s), 6): j for j, s in enumerate(ss)}
     return lining(list(xs), list(ss), lambda x, s: O[ix[round(float(x), 6)], js[round(float(s), 6)]], 0, .05, side)
 
@@ -110,31 +132,20 @@ def walls(m):
                 # above the door: header structure, no blanket, because the hatch swings up here
                 bare += [lining([xa, xf], arc_s(DOOR_S, S3), SKIN * .55, side=side)]
                 bare += [stringer(4.33, xf, s, side, SKIN * .55, .02) for s in (1.95, 2.18, 2.42)]
-                continue
-            if c == "N" and right and i == 1:
-                xf = 4.30
-            # behind the seats
-            if c == "N":
-                bare.append(lining([xa, xf], arc_s(LOW, S3), SKIN, side=side))
-            else:
-                blankets.append(blanket(xa, xf, LOW + .012 * (seed % 3), RAIL_S - .010, side, seed + 100, .9))
-            if c == "W":
+            elif c == "N":
+                bare.append(lining([xa, 4.30 if right and i == 1 else xf], arc_s(LOW, S3), SKIN, side=side))
+            elif c == "W":
                 trims += window_panel(WIN[i], side, xf, xa)
-                blankets.append(blanket(xa, xf, 1.588, S3 - .012, side, seed))
-            elif c in "QP":
-                blankets.append(blanket(xa, xf, .982, S3 - .012, side, seed, 1.0 if c == "Q" else .8))
             elif c == "H":
                 sm = 1.80 + .05 * (seed % 3)
-                blankets += [blanket(xa, xf, .982, sm, side, seed), blanket(xa, xf, sm + .012, S3 - .012, side, seed + 50)]
                 trims.append(lining([xa + .02, xf - .02], [sm - .012, sm + .032], .0075, 0, .03, side))
             elif c == "A":
-                sm = 1.55
-                trims.append(lining([xa + .035, xf - .035], [.984, sm], .012, 0, .035, side))
-                blankets.append(blanket(xa, xf, sm + .012, S3 - .012, side, seed))
+                trims.append(lining([xa + .035, xf - .035], [.984, 1.55], .012, 0, .035, side))
             elif c == "B":
-                bare.append(lining([xa, xf], arc_s(.975, S3), SKIN, side=side))
+                bare.append(lining([xa, xf], arc_s(.66, S3), SKIN, side=side))
                 bare += [stringer(xa, xf, s, side) for s in (1.12, 1.30, 1.48, 1.66, 1.86, 2.08, 2.30, 2.50)]
-                bare += [web(x, side, 1.0, S3) for x in (xa, xf)]
+                bare += [web(x, side, .9, S3) for x in (xa, xf)]
+        blankets = [blanket(*q[:4], side, *q[4:6]) for q in blanket_specs(side)]
         # strip along the floor: skin, two stringers and the floor-beam angle
         x_front = 4.30 if right else 5.20
         bare += [lining([-4.075, x_front], [-.012, LOW + .03], SKIN, side=side)]
@@ -330,16 +341,19 @@ def companionway(m):
     for z0, z1 in ((1.06, 1.39), (1.73, 2.01), (2.37, 2.65)):
         o.append(bx(((xa + x1) / 2, yi + .002, (z0 + z1) / 2), (x1 - xa - .05, .004, z1 - z0), .001))
     o.append(bx((x1 + .004, (yi + 1.235) / 2, (FZ + CZ) / 2 + .07), (.012, 1.235 - yi, CZ - FZ + .15), 0))
+    for side in (1, -1):                                                     # skin behind the racks
+        o.append(lining([5.20 if side > 0 else 5.26, 5.685], [-.01, 1.60], SKIN, side=side))
     # right: heater closet with louvres below, circuit breakers above
     xr = 5.275
     ym = -(yi + yo) / 2
-    o += [bx(((xr + x1) / 2, ym, FZ + .52), (x1 - xr, yo - yi, 1.04), .006), bx(((xr + x1) / 2, ym, 2.53), (x1 - xr, yo - yi, .94), .006)]
+    o += [bx(((xr + x1) / 2, ym, FZ + .52), (x1 - xr, yo - yi, 1.04), .006), bx(((xr + x1) / 2, ym, 2.53), (x1 - xr, yo - yi, .94), .006), bx(((xr + x1) / 2, ym, 1.81), (x1 - xr - .006, yo - yi - .006, .52), 0)]
     o += [bx((xr - .003, ym, FZ + .55), (.008, yo - yi - .07, .88), .003)]
     for z in np.linspace(FZ + .22, FZ + .60, 11):
         o.append(K.box((xr - .012, ym, z), (.022, .46, .006), .002, 0, rot("Y", 38), 1))
     o += [bx((xr - .014, ym + s * .27, FZ + z), (.018, .026, .05), .003, DARK) for s in (1, -1) for z in (.90, .16)]
-    o += [bx(((xr + x1) / 2 + .02, ym, 1.70 + z), (x1 - xr - .04, yo - yi, .012), .002) for z in (.36, .03, -.24 + .56)]
-    box += avbox((xr + .21, -.60, 1.935 - .015), (.36, .30, .28), "-x", 71) + avbox((xr + .20, -.955, 1.90), (.34, .34, .26), "-x", 73, DARK)
+    for y in (ym - .24, ym + .24):                                           # quarter-turn latches of the closet's upper door
+        o += [K.cyl((xr - .001, y, z), (xr - .008, y, z), .013, seg=12, mat=BARE, bev=.002) for z in (1.66, 1.98)]
+    o += [bx((xr - .003, ym, 1.815), (.008, yo - yi - .07, .46), .003), bx((xr - .010, ym + .17, 1.80), (.014, .030, .095), .004, DARK), bx((xr - .010, ym - .10, 1.86), (.010, .20, .12), .002, DARK)]
     # breaker panel: rows of push-pull breakers
     box.append(bx((xr - .004, ym, 2.48), (.012, .62, .62), .003, DARK))
     r = random.Random(9)

@@ -7,6 +7,7 @@ _PARTS = [importlib.import_module("ch47_cabin_" + n) for n in ("shell", "ramp", 
 
 
 R = importlib.import_module("ch47_cabin_ramp")
+P = importlib.import_module("ch47_cabin_paint")
 
 
 def spec(m):
@@ -25,7 +26,11 @@ def build(m):
 
 
 def paint(c):
-    pass
+    P.paint(c)
+
+
+def late(c):
+    P.late(c)
 
 
 E = FZ + 1.65
@@ -49,5 +54,14 @@ VIEWS.update({
     "cab_side_shut": ((-5.8, 9, 1.4), (-5.8, 0, 1.4), 50, 4.6, {}),
     "cab_side_level": ((-5.8, 9, 1.4), (-5.8, 0, 1.4), 50, 4.6, {"pose": {"ramp": R.CLOSED, "ramp_door": R.DOOR_TURN}}),
     "cab_enter": ((-7.9, 0, 1.9), (0, 0, 1.9), 22, None, {"pose": DOWN, "exposure": 1.0}),
+})
+E1 = {"exposure": 1.0}
+VIEWS.update({
+    "cab_blanket": ((.9, -.15, 2.35), (1.75, 1.15, 2.1), 30, None, E1), "cab_seat": ((2.0, .0, 2.1), (2.6, .9, 1.55), 32, None, E1), "cab_belt": ((1.55, .30, 1.95), (1.55, .80, 1.45), 32, None, E1),
+    "cab_ctl": ((-3.1, .25, 2.45), (-3.95, -1.14, 2.15), 32, None, E1), "cab_panel": ((-2.2, -.2, 2.4), (-2.40, -1.14, 2.34), 32, None, E1),
+    "cab_hinge": ((-3.6, .55, 1.75), (-4.25, .85, 1.0), 28, None, {"pose": DOWN, "exposure": 1.0}), "cab_bay": ((-4.0, 0, 1.95), (-5.6, .1, 2.95), 18, None, {"pose": DOWN, "exposure": 1.0}),
+    "cab_cargo": ((-3.6, -.3, E), (3.5, 0, 1.5), 20, None, {"config": "A_HeavyCargo", "exposure": 1.2}), "cab_mixed": ((-3.7, .2, E), (3.5, 0, 1.5), 20, None, {"config": "C_Mixed", "exposure": 1.2}),
+    "cab_medevac": ((.4, -.4, E), (-3.2, .6, 1.8), 20, None, {"config": "D_Medevac", "exposure": 1.2}), "cab_folded": ((-3.7, 0, E), (3.5, 0, 1.6), 20, None, {"pose": {"seats_l": 87, "seats_r": 87}, "exposure": 1.2}),
+    "cab_winch": ((3.3, -.1, 2.0), (4.2, -.95, 1.2), 28, None, E1), "cab_tie": ((-1.2, .35, 1.75), (-1.75, .72, 1.02), 32, None, {"config": "A_HeavyCargo", "exposure": 1.0}),
 })
 PARKED = {}

@@ -77,23 +77,31 @@ def carried(arm, m, bone, point, unit=1.0):
 
 
 def bake(arm, m, name, unit=1.0, fps=30):
-    """Turn one clip into an action keyed on every frame."""
+    """Turn one clip into an action keyed on every frame. Only bones that move in the clip get keys."""
     c = m.clips[name]
     old = bpy.data.actions.get(name)
     if old:
         bpy.data.actions.remove(old)
+    n, frames, moving = max(1, round(c["seconds"] * fps)), [], set()
+    arm.animation_data_clear()
+    for f in range(n + 1):
+        pose(arm, m, c["fn"](f / fps), unit)
+        now = {}
+        for pb in arm.pose.bones:
+            q, l = pb.rotation_quaternion.copy(), pb.location.copy()
+            if frames and frames[-1][pb.name][0].dot(q) < 0:       # stay on the short side, so interpolation never flips
+                q.negate()
+            now[pb.name] = (q, l)
+            if abs(abs(q.w) - 1) > 1e-9 or l.length > 1e-6 * unit:
+                moving.add(pb.name)
+        frames.append(now)
     act = bpy.data.actions.new(name)
     act.use_fake_user = True
     arm.animation_data_create().action = act
-    n, prev = max(1, round(c["seconds"] * fps)), {}
-    for f in range(n + 1):
-        pose(arm, m, c["fn"](f / fps), unit)
-        for pb in arm.pose.bones:
-            q = pb.rotation_quaternion.copy()
-            if pb.name in prev and prev[pb.name].dot(q) < 0:       # stay on the short side, so interpolation never flips
-                q.negate()
-                pb.rotation_quaternion = q
-            prev[pb.name] = q
+    for f, now in enumerate(frames):
+        for b in moving:
+            pb = arm.pose.bones[b]
+            pb.rotation_quaternion, pb.location = now[b]
             pb.keyframe_insert("rotation_quaternion", frame=f)
             pb.keyframe_insert("location", frame=f)
     act.frame_range = (0, n)

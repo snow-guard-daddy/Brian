@@ -130,11 +130,11 @@ def ramp(m):
     skin.append(grid([f(y) for y in wings(y0)[:0:-1] + [0] + [-y for y in wings(y0)[1:]]], INTERIOR, flip=True))
     ins.append(raw([rp(.026, -FLOOR_HALF, 0), rp(.026, FLOOR_HALF, 0), rp(.026, FLOOR_HALF, -.045), rp(.026, -FLOOR_HALF, -.045)], [(0, 1, 2, 3)], BARE))
     # tip: end frame with the slot the cargo door runs in
-    x, sl = TIP_X, .990
+    x, sl = TIP_X, DOOR_HALF + .006
     lo = lambda y: skin_pt(x, y, .004)
     hi = lambda y: Vector((x, y, fl(x) - .016 - .10 * (1 - (y / sl) ** 2)))
     floor_ = lambda y: Vector((x, y, fl(x)))
-    yy = [y for y in wings(1.0) if y < sl] + [sl]
+    yy = wings(1.0) + [sl]
     yy = yy[:0:-1] + [-y for y in yy]
     for a, b, mt in ((lambda y: skin_pt(x, y), lo, 0), (hi, floor_, INTERIOR)):
         skin.append(grid([[a(y), b(y)] for y in yy], mt))
@@ -362,6 +362,10 @@ def aft_bay(m):
     J = [[Vector((x, *bay_sec(x, .050)[0])), Vector((x, A.OPENING(x) + .003, under(round(x, 4), round(A.OPENING(x), 4)) + .006))] for x in reversed(stations)]
     g = grid(J, flip=True)
     sk += [g, flip_y(K.copy(g))]
+    # deep frame that joins the hold's lining to this bay
+    F_ = [[Vector((x, *sec(s, o)[0])) for s in np.linspace(-.02, S3 + .001, 26)] for x, o in ((-4.050, .004), (-4.050, -.006), (-4.112, -.006), (-4.112, .125))]
+    g = grid(F_, flip=True)
+    ribs += [g, flip_y(K.copy(g))]
     # longeron along the opening: ribs and skin end on it
     for a, b in zip(stations[1:], stations[:-1]):
         E = [[Vector((x, *bay_sec(x, o)[0])) + Vector((0, 0, dz)) for o, dz in ((-.012, .070), (-.012, -.004), (.030, -.010))] for x in (a, b)]

@@ -327,8 +327,8 @@ def oil(level):
     z += .0185
     for i in range(8):
         ld.put(pl(i), T((-.47 + (i % 4) * .313, -.157 + (i // 4) * .314, z)) @ R(q.uniform(0, 360)))
-    for x in (-.72, -.31, .29, .70):
-        lash(ld, "x", x, two("x"), .05, "yellow", 1 if x in (-.31, .70) else -1)
+    for x in (-.62, -.19, .60):
+        lash(ld, "x", x, two("x"), .05, "yellow", 1 if x == -.19 else -1)
     return ld
 
 
@@ -471,8 +471,8 @@ def corner_ring(p, d, r=.034, t=.0065):
     """Steel ring where a leg meets the load."""
     d = V(d).normalized()
     u, w, _ = K._frame(d)
-    path = [V(p) + d * (r * math.cos(q) - r * .2) + u * r * math.sin(q) for q in np.linspace(0, math.tau, 16, endpoint=False)]
-    return Item(K.sweep([(math.cos(q) * t, math.sin(q) * t) for q in np.linspace(0, math.tau, 7, endpoint=False)], path, 0, w, closed=True), "steel", "zinc", "cargo_equip", 7, scale=1.4)
+    path = [V(p) + d * (r * math.cos(q) - r * .2) + u * r * math.sin(q) for q in np.linspace(0, math.tau, 14, endpoint=False)]
+    return Item(K.sweep([(math.cos(q) * t, math.sin(q) * t) for q in np.linspace(0, math.tau, 5, endpoint=False)], path, 0, w, closed=True), "steel", "zinc", "cargo_equip", 7, scale=1.4)
 
 
 def sling_net(tri, margin=.52, seedless=True):

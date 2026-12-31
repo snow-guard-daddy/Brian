@@ -51,6 +51,16 @@ def bolts(points, axis, r=.006, h=.004, mat=BARE):
     return [ob]
 
 
+def lathe(profile, p, n, seg=24, mat=0):
+    """Turned part with no more sides than its size deserves."""
+    r = max(a for a, _ in profile)
+    return K.lathe(profile, p, n, min(seg, 14 if r < .045 else 18 if r < .10 else 22 if r < .135 else 28 if r < .24 else 32 if r < .33 else 60), mat)
+
+
+def pillow(center, size, n=5.0, mat=0, rot=None, seg=16):
+    return K.superbox(center, size, n, mat, rot, 18 if max(size) > .18 else 12)
+
+
 V, R3 = Vector, lambda deg, ax: Matrix.Rotation(math.radians(deg), 3, ax)
 SKIN = .040                                     # shell thickness: skin, stringers and inner sheet together
 LEAN, LEAN_Z = .45, 2.24                        # windscreen slope: metres aft per metre up
@@ -91,7 +101,7 @@ def _arc(hw, z0, h, n, a0, a1, count):
     return K._resample(p, count)
 
 
-NT, NM, ND, NL = 13, 8, 9, 22          # points per half station: roof, window band, nose deck, lower side
+NT, NM, ND, NL = 12, 7, 9, 19          # points per half station: roof, window band, nose deck, lower side
 
 
 def _body(s):
@@ -154,7 +164,7 @@ def outer():
         s = float(cv(PLAN, w))
         st.append((nose(s, w), s))
     closed = len(st) - 1                               # from here on the windscreen is behind us
-    for s in list(np.linspace(7.23, 7.5, 7)) + [7.55, 7.60, 7.64, 7.67, 7.695, 7.712, 7.724, 7.732, 7.7355]:
+    for s in list(np.linspace(7.23, 7.5, 6)) + [7.56, 7.615, 7.66, 7.692, 7.714, 7.729, 7.7355]:
         st.append((nose(s, 0), s))
     st[-1][0][:] = (0, st[-1][0][0, 1])                # the nose closes in one point
     n = NT + NM + ND + NL
@@ -203,6 +213,18 @@ def grown(ob, d, mat=None):
             f.material_index = mat
     bm.to_mesh(c.data)
     bm.free()
+    return c
+
+
+def thinned(ob, ratio):
+    """Same closed surface with fewer faces, for sides nobody sees up close."""
+    c = K.copy(ob)
+    d = c.modifiers.new("d", "DECIMATE")
+    d.ratio = ratio
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(c.evaluated_get(dg))
+    c.modifiers.clear()
+    c.data = me
     return c
 
 
@@ -257,7 +279,23 @@ def pad(hit, w, h, t, bev=.003, mat=0, up=(0, 0, 1), turn=0, sink=.006, seg=2, a
     """Box lying on a surface: w along the skin, h up it, t proud of it. at: shift along the skin."""
     p, n = hit
     m = frame(n, up) @ R3(turn, "Z")
-    return box(p + m @ V((at[0], at[1], (t - sink) / 2)), (w, h, t + sink), bev, mat, m, seg)
+    return slab(p + m @ V((at[0], at[1], 0)), m, w, h, t, bev, mat, sink)
+
+
+def slab(p, m, w, h, t, bev=.003, mat=0, sink=.006):
+    """Chamfered plate without a hidden underside."""
+    e = min(bev, t * .8)
+    rows = [(w / 2, h / 2, -sink)] + ([(w / 2, h / 2, t - e)] if t > .008 else []) + [(w / 2 - e, h / 2 - e, t)]
+    v = [p + m @ V((a * x, b * y, z)) for x, y, z in rows for a, b in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+    k = len(rows)
+    F = [(4 * j + i, 4 * j + (i + 1) % 4, 4 * j + 4 + (i + 1) % 4, 4 * j + 4 + i) for j in range(k - 1) for i in range(4)] + [tuple(4 * (k - 1) + i for i in range(4))]
+    me = bpy.data.meshes.new("slab")
+    me.from_pydata([tuple(q) for q in v], [], F)
+    for f in me.polygons:
+        f.material_index = mat
+    ob = bpy.data.objects.new("slab", me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
 
 
 def knob(hit, r, t, mat=0, seg=16, bev=.003, r1=None, sink=.006):
@@ -289,7 +327,7 @@ def hinge(hit, L=.10, r=.009, mat=DARK, up=(0, 0, 1), leaf=.032):
     """Butt hinge: knuckle and two leaves with screws. The pin lies along `up`."""
     p, n = hit
     m = frame(n, up)
-    o = [cyl(p + m @ V((0, -L / 2, r * .6)), p + m @ V((0, L / 2, r * .6)), r, seg=10, mat=mat, bev=.002), box(p + m @ V((0, 0, .001)), (leaf * 2, L * .94, .007), .0015, mat, m, 1)]
+    o = [cyl(p + m @ V((0, -L / 2, r * .6)), p + m @ V((0, L / 2, r * .6)), r, seg=10, mat=mat, bev=.002), slab(p, m, leaf * 2, L * .94, .0045, .0015, mat)]
     o += bolts([p + m @ V((e * leaf * .62, f * L * .3, .0045)) for e in (1, -1) for f in (1, -1)], n, .0045, .002, BARE)
     return o
 
@@ -298,7 +336,7 @@ def latch(hit, up=(0, 0, 1), w=.075, h=.034, mat=DARK):
     """Flush paddle latch."""
     p, n = hit
     m = frame(n, up)
-    return [box(p + m @ V((0, 0, .000)), (w, h, .009), .003, 0, m), box(p + m @ V((-w * .08, 0, .004)), (w * .66, h * .56, .009), .003, mat, m), cyl(p + m @ V((w * .33, 0, 0)), p + m @ V((w * .33, 0, .008)), h * .2, seg=10, mat=BARE, bev=.001)]
+    return [slab(p, m, w, h, .0045, .003, 0), slab(p + m @ V((-w * .08, 0, 0)), m, w * .66, h * .56, .0085, .003, mat), *bolts([p + m @ V((w * .33, 0, .004))], n, h * .2, .004, BARE)]
 
 
 def screen(center, size, m, bars=(6, 9), r=.0022, mat=DARK):
@@ -319,8 +357,8 @@ _chin = [(6.99, 2.185), (7.24, 2.105), (7.50, 1.945), (7.68, 1.78), (7.752, 1.62
 CHIN = [(6.905, 2.16)] + [(p.x, p.y) for p in K.spline([(x, z, 0) for x, z in _chin], 22)] + [at_s(6.878, 1.235)]
 CENTRE_PANE = [(-.205, 2.440), (.205, 2.440), (.205, 2.80), (-.205, 2.80)]
 SIDE_PANE = [(.272, 2.438), (.50, 2.431), (.75, 2.414), (.95, 2.386), (1.055, 2.368), (.957, 2.80), (.272, 2.80)]
-BROW_SIDE = [(6.150, 2.888), (6.168, 2.99), (6.24, 3.12), (6.40, 3.40), (7.20, 3.40), (7.20, 2.888)]
-BROW_FRONT = [(.475, 2.888), (1.6, 2.888), (1.6, 3.5), (.66, 3.5), (.66, 3.10), (.475, 2.985)]
+BROW_SIDE = [(6.150, 2.888), (6.168, 2.99), (6.24, 3.12), (6.40, 3.40), (7.20, 3.40), (7.20, 2.864), (6.62, 2.864), (6.52, 2.888)]
+BROW_FRONT = [(.415, 2.80), (1.6, 2.80), (1.6, 3.5), (.64, 3.5), (.64, 3.12), (.415, 2.985)]
 RIGHT_DOOR = [(D.DOOR_X[0], D.DOOR_Z[0]), (D.DOOR_X[0], D.DOOR_Z[1]), (D.DOOR_X[1], D.DOOR_Z[1]), (D.DOOR_X[1], D.DOOR_Z[0])]
 DOOR_SPLIT = 1.80
 HATCH_WINDOW = (4.79, 2.28)
@@ -366,11 +404,11 @@ def round_window(x, z, s, S, bulge=.060):
     """Returns (frame pieces, glass piece). The axis is square to the skin."""
     p, n = S.side(x, z, s)
     n = V((0, s, 0))
-    ring = K.lathe([(.300, -.004), (.300, .005), (.294, .009), (.268, .011), (.246, .009), (.236, .001), (.236, -.034), (.264, -.034), (.264, -.004)], p, n, 40, DARK)
-    seal = K.lathe([(.2365, -.004), (.2365, .004), (.229, .008), (.2235, .002), (.2235, -.012), (.2365, -.012)], p, n, 40, SEAL)
+    ring = lathe([(.300, -.004), (.300, .005), (.292, .010), (.246, .010), (.236, .001), (.236, -.034), (.264, -.034)], p, n, 40, DARK)
+    seal = lathe([(.2365, .004), (.229, .008), (.2235, .002), (.2235, -.012)], p, n, 40, SEAL)
     clips = [box(p + (V((math.cos(a), 0, math.sin(a))) * .255) + n * .011, (.030, .010, .016), .002, BARE, R3(-math.degrees(a), "Y"), 1) for a in np.linspace(.4, math.tau + .4, 7)[:-1]]
     prof = lambda r, d: (r, bulge * (1 - (r / .236) ** 2) ** .8 - d)
-    glass = K.lathe([prof(r, 0) for r in (0, .06, .115, .16, .195, .22)] + [(.234, .002), (.234, -.006)] + [prof(r, .006) for r in (.216, .19, .155, .11, .055, 0)], p + n * -.002, n, 40)
+    glass = lathe([prof(r, 0) for r in (0, .08, .145, .19, .22)] + [(.234, .002), (.234, -.006)] + [prof(r, .006) for r in (.21, .15, .08, 0)], p + n * -.002, n, 40)
     return [ring, seal, *clips], glass
 
 
@@ -378,7 +416,7 @@ def shell(m):
     """The fuselage: skin, doors, glazing. Returns the surface to hang details on."""
     full = outer()
     S = Surf(full)
-    body = K.boolean(K.copy(full), grown(full, -SKIN, INTERIOR))
+    body = K.boolean(K.copy(full), grown(thinned(full, .35), -SKIN, INTERIOR))
     frames, glass, doors = {0: [], 1: [], -1: []}, {}, {}
     pane = K.boolean(grown(full, -.010), grown(full, -.017))
     lip = K.boolean(grown(full, .0035), grown(full, -.022))
@@ -505,7 +543,7 @@ def pod(s, S):
 
 
 # ---------------------------------------------------------------- pylons
-def tower(S, front, back, width, top, edge, levels, nx=26, sink=.02):
+def tower(S, front, back, width, top, edge, levels, nx=21, sink=.02):
     """Pylon body from horizontal rings: front(z) and back(z) are its edges in side view, width(x, z) its half-width, top(x) its upper line."""
     u = np.linspace(0, 1, nx)
     xi = np.concatenate([(1 - np.cos(u * math.pi / 2)) * .5, .5 + .5 * np.sin(u[1:] * math.pi / 2)])
@@ -632,7 +670,7 @@ def pylon_rear(S):
         w = float(cv(w0, x)) * (1 + .05 * float(1 - smooth(3.2, 3.6, z)))
         d = (front(z) - x) / .56
         return w * max(0, 1 - max(0, 1 - max(d, 0)) ** 2.3) ** (1 / 2.3)
-    o = tower(S, front, back, width, top, .085, (0, .05, .12, .22, .34, .46, .58, .70, .80, .88, .94, 1), 30)
+    o = tower(S, front, back, width, top, .085, (0, .05, .12, .22, .34, .46, .58, .70, .80, .88, .94, 1), 24)
     h, a, _ = MAST["Rear"]
     K.boolean(o, cyl(h + a * (LEDGE - .001), h + a * .4, .612, seg=72, bev=0))
     K.boolean(o, cyl(h + a * (LEDGE - .26), h + a * (LEDGE + .1), .505, seg=56, bev=0, mat=DARK))
@@ -655,7 +693,7 @@ def pylon_rear(S):
         y = -.41 + i * .117
         parts.append(box(mid + m @ V((0, y, -.12)), (.43, .10, .006), .002, DARK, m @ R3(-38, "X"), 1))
     q = mid + m @ V((0, -.05, -.40))
-    parts += [K.lathe([(0, -.05), (.17, -.05), (.185, -.03), (.185, .05), (.175, .05), (.17, .0), (.06, .0), (.055, .05), (0, .06)], q, out, 32, DARK), K.pipe([q + m @ V((.05, .15, .05)), q + m @ V((.06, .30, .08)), q + m @ V((-.05, .42, .0))], .045, 12, BARE),
+    parts += [lathe([(0, -.05), (.17, -.05), (.185, -.03), (.185, .05), (.175, .05), (.17, .0), (.06, .0), (.055, .05), (0, .06)], q, out, 32, DARK), K.pipe([q + m @ V((.05, .15, .05)), q + m @ V((.06, .30, .08)), q + m @ V((-.05, .42, .0))], .045, 12, BARE),
               K.pipe([q + m @ V((-.13, -.36, .10)), q + m @ V((-.12, .1, .13)), q + m @ V((-.14, .4, .05))], .014, 8, COPPER)]
     parts += [to(box((0, .115, 0), (.045, .11, .006), .002, BARE, R3(30, "Y"), 1), Matrix.Translation(q + out * .02) @ m.to_4x4() @ R3(90, "Y").to_4x4() @ R3(t, "X").to_4x4()) for t in range(0, 360, 30)]
     # Work platforms: hinges along the bottom, latches along the top, a grab handle above
@@ -716,10 +754,10 @@ def engine(s):
     xs = [-4.36, -4.40, -4.46, -4.55, -4.7, -4.9, -5.1, -5.3, -5.45, -5.6, -5.70, -5.745, -5.76]
     cowl.append(K.loft([[(x, y + a, z + b) for a, b in K.section(*(lambda q: (q, q * 1.0, q * .985))(float(cv(rows, x))), 0, 2.0, 2.0 + .5 * float(smooth(-4.4, -4.8, x) if x > -4.8 else smooth(-5.7, -5.2, x)), 64)] for x in xs]))
     # Intake: rim, four screens between ribs, gearbox nose
-    rim = K.lathe([(.42, -4.47), (.505, -4.455), (.532, -4.435), (.540, -4.405), (.534, -4.375), (.515, -4.355), (.44, -4.40)], (0, y, z), F, 72, 0)
+    rim = lathe([(.42, -4.47), (.505, -4.455), (.532, -4.435), (.540, -4.405), (.534, -4.375), (.515, -4.355), (.44, -4.40)], (0, y, z), F, 72, 0)
     screenp.append(rim)
     cone = lambda x, d=0: float(np.interp(x, [-4.365, -3.86], [.520, .165])) + d
-    screenp.append(K.lathe([(cone(-4.375, -.016), -4.375), (cone(-4.12, -.010), -4.12), (cone(-3.86, -.016), -3.86), (0, -3.85), (0, -4.375)], (0, y, z), F, 72, DARK))
+    screenp.append(lathe([(cone(-4.375, -.016), -4.375), (cone(-4.12, -.010), -4.12), (cone(-3.86, -.016), -3.86), (0, -3.85), (0, -4.375)], (0, y, z), F, 72, DARK))
     for i in range(4):                                       # ribs: left, right, up, down
         t = math.radians(90 * i)
         m = Matrix.Translation(P(0)) @ Matrix.Rotation(t, 4, "X")
@@ -732,8 +770,8 @@ def engine(s):
             lp.append([(x, R_ * math.sin(q), R_ * math.cos(q)) for R_, q in ((R + .004, -a), (R + .010, -a * .5), (R + .010, a * .5), (R + .004, a), (R - .03, a), (R - .03, -a))])
         screenp.append(to(K.loft(lp), m))
     for x, w in ((-4.335, .030), (-4.13, .012), (-3.895, .030)):
-        screenp.append(K.lathe([(cone(x - w, -.02), x - w), (cone(x - w, .006), x - w), (cone(x + w, .006), x + w), (cone(x + w, -.02), x + w)], (0, y, z), F, 72, 0))
-    screenp.append(K.lathe([(.12, -3.92), (.172, -3.905), (.176, -3.87), (.170, -3.80), (.148, -3.715), (.108, -3.650), (.055, -3.612), (0, -3.60)], (0, y, z), F, 40, 0))
+        screenp.append(lathe([(cone(x - w, -.02), x - w), (cone(x - w, .006), x - w), (cone(x + w, .006), x + w), (cone(x + w, -.02), x + w)], (0, y, z), F, 72, 0))
+    screenp.append(lathe([(.12, -3.92), (.172, -3.905), (.176, -3.87), (.170, -3.80), (.148, -3.715), (.108, -3.650), (.055, -3.612), (0, -3.60)], (0, y, z), F, 40, 0))
     for t in range(0, 360, 45):
         p = P(-4.415, .5395 * math.sin(math.radians(t + 22)), .5395 * math.cos(math.radians(t + 22)))
         n = (p - P(-4.415)).normalized()
@@ -744,7 +782,7 @@ def engine(s):
     # Cowl detail: bands, latches, drain, cooling grilles
     for x in (-4.80, -5.32):
         q = float(cv(rows, x))
-        cowl.append(K.lathe([(q - .01, x - .014), (q + .0035, x - .013), (q + .0035, x + .013), (q - .01, x + .014)], (0, y, z), F, 64, 0))
+        cowl.append(lathe([(q - .01, x - .014), (q + .0035, x - .013), (q + .0035, x + .013), (q - .01, x + .014)], (0, y, z), F, 64, 0))
     side = lambda x, t, d=0: (P(x, (float(cv(rows, x)) + d) * math.sin(math.radians(t)), (float(cv(rows, x)) + d) * math.cos(math.radians(t))), V((0, math.sin(math.radians(t)), math.cos(math.radians(t)))))
     for x in (-4.66, -5.05, -5.48):
         for t in (98, -98, 172):
@@ -755,11 +793,11 @@ def engine(s):
         cowl += [box(p, (h, w, .008), .003, 0, mm, 1), box(p + n * .001, (h - .022, w - .022, .008), .002, SCREEN, mm, 1)]
         cowl += [box(p + n * .005 + mm @ V((0, -w / 2 + .02 + j * (w - .04) / 4, 0)), (h - .02, .003, .004), 0, DARK, mm) for j in range(5)]
     # Tailpipe
-    cowl.append(K.lathe([(.225, -5.70), (.288, -5.705), (.292, -5.72), (.292, -5.79), (.286, -5.80), (.225, -5.80)], (0, y, z), F, 56, SEAL))
+    cowl.append(lathe([(.225, -5.70), (.288, -5.705), (.292, -5.72), (.292, -5.79), (.286, -5.80), (.225, -5.80)], (0, y, z), F, 56, SEAL))
     bell = [(.236, -5.79), (.240, -5.85), (.238, -5.93), (.243, -5.94), (.247, -5.945), (.243, -5.95), (.240, -5.96), (.246, -6.06), (.252, -6.065), (.256, -6.07), (.252, -6.08), (.254, -6.16), (.266, -6.215), (.279, -6.235), (.284, -6.242), (.279, -6.25), (.272, -6.243),
             (.258, -6.215), (.246, -6.16), (.232, -6.0), (.228, -5.85), (.226, -5.45)]
-    hot.append(K.lathe(bell, (0, y, z), F, 56, 0))
-    hot += [K.lathe([(0, -5.98), (.028, -5.955), (.060, -5.88), (.098, -5.74), (.116, -5.60), (.118, -5.45), (0, -5.45)], (0, y, z), F, 36, 0), K.lathe([(.10, -5.47), (.229, -5.47), (.229, -5.46), (.10, -5.46)], (0, y, z), F, 40, DARK)]
+    hot.append(lathe(bell, (0, y, z), F, 56, 0))
+    hot += [lathe([(0, -5.98), (.028, -5.955), (.060, -5.88), (.098, -5.74), (.116, -5.60), (.118, -5.45), (0, -5.45)], (0, y, z), F, 36, 0), lathe([(.10, -5.47), (.229, -5.47), (.229, -5.46), (.10, -5.46)], (0, y, z), F, 40, DARK)]
     for i in range(8):
         t = math.tau * i / 8
         m = Matrix.Translation(P(-5.66)) @ Matrix.Rotation(t, 4, "X")
@@ -792,7 +830,7 @@ def engine_mounts(s, S):
         strut((x, y - .13, z - k - .02), (x, .86, 3.6))
     # Black louvred vents under the engine and the pan below them
     for x in (-4.78, -5.17):
-        o += [K.superbox((x, 1.36, 3.045), (.34, .24, .13), 4, DARK, None, 20)]
+        o += [pillow((x, 1.36, 3.045), (.34, .24, .13), 4, DARK, None, 20)]
         o += [box((x - .12 + i * .06, 1.482, 3.045), (.030, .012, .085), .003, SCREEN, None, 1) for i in range(5)]
     o.append(box((-4.98, 1.28, 3.115), (.92, .20, .05), .015, 0))
     p, n = S.side(-4.95, 2.72)
@@ -822,7 +860,7 @@ def sag(r):
 def blade_local():
     """One blade for the front rotor in local axes. Returns [(name, pieces, material, lod)]."""
     R, c = D.ROTOR_R, D.CHORD
-    n = 16
+    n = 13
     foil = K.airfoil(1, .115, .018, n)             # starts at the leading edge, over the top
     ang = np.concatenate([np.linspace(0, math.pi, n + 1), np.linspace(math.pi, math.tau, n + 1)[1:-1]])
     pitch = lambda r: math.radians(D.TWIST * (r / R - .75))
@@ -856,15 +894,15 @@ def blade_local():
     root = []
     P = lambda *a: V(a)
     # Socket with its collar and bolts, blade fold lugs
-    root += [K.lathe([(.060, 1.02), (.088, 1.025), (.092, 1.04), (.092, 1.13), (.086, 1.145), (.086, 1.20), (.078, 1.215), (.060, 1.215)], (0, 0, 0), (1, 0, 0), 24, 0), K.lathe([(.070, 1.30), (.0785, 1.302), (.0785, 1.348), (.070, 1.35)], (0, 0, sag(1.32)), (1, 0, 0), 24, YELLOW)]
+    root += [lathe([(.060, 1.02), (.088, 1.025), (.092, 1.04), (.092, 1.13), (.086, 1.145), (.086, 1.20), (.078, 1.215), (.060, 1.215)], (0, 0, 0), (1, 0, 0), 24, 0), lathe([(.070, 1.30), (.0785, 1.302), (.0785, 1.348), (.070, 1.35)], (0, 0, sag(1.32)), (1, 0, 0), 24, YELLOW)]
     # Lag-hinge fork on the blade side
     for z in (.052, -.052):
         root.append(K.bevel(K.loft([[(x, y, z + e) for x, y in [(.80, .06), (.86, .105), (1.05, .082), (1.05, -.082), (.86, -.105), (.80, -.06)]] for e in (-.016, .016)]), .005, 2, 50))
     # Lag pin: oil tank above, seal housing and droop damper below
     hub = (.86, 0, 0)
-    root += [K.lathe([(0, .075), (.110, .075), (.128, .088), (.130, .100), (.130, .150), (.122, .163), (.085, .166), (.080, .178), (.050, .180), (.046, .190), (0, .190)], hub, (0, 0, 1), 28, 0),
-             K.lathe([(0, -.075), (.105, -.075), (.122, -.090), (.124, -.150), (.112, -.166), (.088, -.170), (.086, -.205), (.072, -.216), (.045, -.218), (.040, -.236), (0, -.238)], hub, (0, 0, 1), 26, 0),
-             K.lathe([(0, .189), (.030, .189), (.030, .196), (.018, .198), (0, .197)], hub, (0, 0, 1), 20, BARE)]
+    root += [lathe([(0, .075), (.110, .075), (.128, .088), (.130, .100), (.130, .150), (.122, .163), (.085, .166), (.080, .178), (.050, .180), (.046, .190), (0, .190)], hub, (0, 0, 1), 28, 0),
+             lathe([(0, -.075), (.105, -.075), (.122, -.090), (.124, -.150), (.112, -.166), (.088, -.170), (.086, -.205), (.072, -.216), (.045, -.218), (.040, -.236), (0, -.238)], hub, (0, 0, 1), 26, 0),
+             lathe([(0, .189), (.030, .189), (.030, .196), (.018, .198), (0, .197)], hub, (0, 0, 1), 20, BARE)]
     for i, a in enumerate((20, 140, 262)):                         # sight plugs: brass
         d = V((math.cos(math.radians(a)), math.sin(math.radians(a)), 0))
         p = V(hub) + V((0, 0, .126)) + d * .126
@@ -873,8 +911,8 @@ def blade_local():
     d = V((math.cos(.9), math.sin(.9), 0))
     root += [box(V(hub) + d * .06 + P(0, 0, .182), (.05, .035, .022), .005, 0, R3(50, "Z")), K.pipe([V(hub) + d * .07 + P(0, 0, .19), V(hub) + d * .10 + P(0, 0, .215), V(hub) + d * .15 + P(0, 0, .205)], .008, 8, BARE)]
     # Pitch-bearing housing
-    root += [K.lathe([(.055, .40), (.098, .405), (.104, .415), (.104, .455), (.092, .468), (.088, .55), (.098, .560), (.098, .585), (.086, .600), (.084, .70), (.094, .712), (.094, .742), (.082, .755), (.055, .755)], (0, 0, 0), (1, 0, 0), 26, 0),
-             K.lathe([(.080, .622), (.0865, .624), (.0865, .652), (.080, .654)], (0, 0, 0), (1, 0, 0), 26, YELLOW)]
+    root += [lathe([(.055, .40), (.098, .405), (.104, .415), (.104, .455), (.092, .468), (.088, .55), (.098, .560), (.098, .585), (.086, .600), (.084, .70), (.094, .712), (.094, .742), (.082, .755), (.055, .755)], (0, 0, 0), (1, 0, 0), 26, 0),
+             lathe([(.080, .622), (.0865, .628), (.0865, .646), (.080, .648)], (0, 0, 0), (1, 0, 0), 26, YELLOW)]
     root += bolts(K.ring_points(P(.455, 0, 0), (1, 0, 0), .086, 12), (1, 0, 0), .007, .013, BARE) + bolts(K.ring_points(P(.742, 0, 0), (1, 0, 0), .080, 10, .2), (1, 0, 0), .006, .010, BARE)
     root.append(K.loft([[(x, y * w, z * h) for y, z in K.section(1, 1, 1, 0, q, q, 24)] for x, w, h, q in ((.74, .080, .080, 2), (.785, .088, .036, 4), (.86, .100, .034, 4), (.955, .060, .032, 4), (.965, .050, .028, 4))]))
     # Inner block round the flap pin
@@ -900,24 +938,24 @@ def blade_local():
 def hub_local():
     """The part of the hub that only turns, in local axes with blade 1 along x."""
     z = V((0, 0, 1))
-    o = [cyl((0, 0, -.78), (0, 0, -.12), .092, seg=32, mat=BARE, bev=.004), K.lathe([(.10, -.215), (.125, -.21), (.128, -.16), (.10, -.15)], (0, 0, 0), z, 32, 0),
-         K.lathe([(0, -.15), (.135, -.15), (.160, -.125), (.166, -.10), (.166, .085), (.150, .105), (0, .105)], (0, 0, 0), z, 40, 0)]
+    o = [cyl((0, 0, -.78), (0, 0, -.12), .092, seg=32, mat=BARE, bev=.004), lathe([(.10, -.215), (.125, -.21), (.128, -.16), (.10, -.15)], (0, 0, 0), z, 32, 0),
+         lathe([(0, -.15), (.135, -.15), (.160, -.125), (.166, -.10), (.166, .085), (.150, .105), (0, .105)], (0, 0, 0), z, 40, 0)]
     # Central oil tank, crowned, with sight plugs and a bolted ring
-    o += [K.lathe([(0, .100), (.185, .100), (.205, .108), (.212, .122), (.212, .150), (.200, .166), (.150, .176), (.085, .188), (.080, .200), (.045, .204), (.042, .214), (0, .214)], (0, 0, 0), z, 40, 0)]
+    o += [lathe([(0, .100), (.185, .100), (.205, .108), (.212, .122), (.212, .150), (.200, .166), (.150, .176), (.085, .188), (.080, .200), (.045, .204), (.042, .214), (0, .214)], (0, 0, 0), z, 40, 0)]
     o += bolts(K.ring_points((0, 0, .167), z, .178, 18), z, .0065, .007, BARE)
     for k in range(3):
         m = Matrix.Rotation(math.tau * k / 3, 4, "Z")
         q = []
         for s in (1, -1):                         # flap-pin yoke with toothed bearing caps
             q.append(K.bevel(K.loft([[(x, y, zz) for x, zz in K.round_poly([(.10, -.115), (.30, -.092), (.372, -.055), (.372, .055), (.30, .092), (.10, .100)], .030, 4)] for y in (s * .072, s * .135)]), .005, 1, 50))
-            q.append(K.lathe([(0, .130), (.074, .130), (.078, .136), (.078, .150), (.070, .158), (.050, .158), (.046, .150), (.018, .150), (.014, .164), (0, .164)], (.30, 0, 0), (0, s, 0), 24, 0))
+            q.append(lathe([(0, .130), (.074, .130), (.078, .136), (.078, .150), (.070, .158), (.050, .158), (.046, .150), (.018, .150), (.014, .164), (0, .164)], (.30, 0, 0), (0, s, 0), 24, 0))
             q += [box((.30 + .078 * math.cos(a), s * .144, .078 * math.sin(a)), (.012, .016, .010), .002, DARK, R3(-math.degrees(a), "Y"), 1) for a in np.linspace(0, math.tau, 13)[:-1]]
             q += bolts([(.30 + .058 * math.cos(a), s * .158, .058 * math.sin(a)) for a in np.linspace(.26, math.tau + .26, 7)[:-1]], (0, s, 0), .0055, .004, BARE)
         a = math.radians(60)
         d = V((math.cos(a), math.sin(a), 0))
         q += [cyl(d * .206 + z * .135, d * .222 + z * .135, .016, seg=6, mat=COPPER, bev=.002), cyl(d * .218 + z * .135, d * .230 + z * .135, .009, seg=10, mat=COPPER, bev=.002)]
         # Droop stop under each arm: bracket, roller and its counterweight
-        q += [box((.245, 0, -.145), (.13, .085, .045), .008, 0), box((.315, 0, -.118), (.05, .070, .040), .006, BARE), cyl((.27, -.060, -.150), (.27, .060, -.150), .015, seg=12, mat=BARE), K.pipe([(.24, .055, -.155), (.30, .095, -.175), (.35, .095, -.165)], .009, 8, DARK), K.superbox((.365, .095, -.163), (.055, .036, .036), 3, DARK, None, 14)]
+        q += [box((.245, 0, -.145), (.13, .085, .045), .008, 0), box((.315, 0, -.118), (.05, .070, .040), .006, BARE), cyl((.27, -.060, -.150), (.27, .060, -.150), .015, seg=12, mat=BARE), K.pipe([(.24, .055, -.155), (.30, .095, -.175), (.35, .095, -.165)], .009, 8, DARK), pillow((.365, .095, -.163), (.055, .036, .036), 3, DARK, None, 14)]
         # Lubrication line from the hub tank to the flap bearing
         q.append(K.pipe(K.spline([(.16, .10, .165), (.215, .135, .165), (.255, .150, .125), (.285, .140, .085)], 9), .0048, 6, BARE))
         o += [to(x, m) for x in q]
@@ -927,21 +965,21 @@ def hub_local():
 def rain_shield():
     """Rotating dome below the hub: smooth crown, two blisters, one gaiter for each pitch link."""
     z = V((0, 0, 1))
-    o = [K.lathe([(.120, -.262), (.150, -.240), (.30, -.243), (.42, -.254), (.51, -.272), (.565, -.297), (.588, -.325), (.590, -.345), (.580, -.362), (.562, -.366), (.555, -.358), (.560, -.335), (.50, -.300), (.30, -.262), (.13, -.268)], (0, 0, 0), z, 60, 0)]
+    o = [lathe([(.120, -.262), (.150, -.236), (.36, -.238), (.47, -.245), (.54, -.262), (.585, -.290), (.602, -.325), (.598, -.352), (.585, -.369), (.566, -.370), (.556, -.352), (.550, -.315), (.48, -.280), (.13, -.268)], (0, 0, 0), z, 60, 0)]
     for a in (0, 175):
         p = V((.37 * math.cos(math.radians(a)), .37 * math.sin(math.radians(a)), -.262))
-        o.append(K.superbox(p, (.23, .17, .075), 3.2, 0, R3(a, "Z"), 28))
+        o.append(pillow(p, (.23, .17, .075), 3.2, 0, R3(a, "Z"), 28))
     for k in range(3):
         m = R3(120 * k, "Z")
         p = m @ V((LINK[0], LINK[1], 0))
-        o.append(K.lathe([(.024, -.215), (.040, -.216), (.048, -.226), (.056, -.232), (.066, -.246), (.078, -.250), (.078, -.27), (.024, -.27)], (p.x, p.y, -.012), z, 24, SEAL))
-        o += bolts([m @ V((.545 * math.cos(q), .545 * math.sin(q), -.288)) for q in np.linspace(0, math.radians(120), 7)[:-1]], z, .008, .005, BARE)
+        o.append(lathe([(.024, -.215), (.040, -.216), (.048, -.226), (.056, -.232), (.066, -.246), (.078, -.250), (.078, -.27), (.024, -.27)], (p.x, p.y, -.012), z, 24, SEAL))
+        o += bolts([m @ V((.552 * math.cos(q), .552 * math.sin(q), -.268)) for q in np.linspace(0, math.radians(120), 7)[:-1]], z, .008, .005, BARE)
     return o
 
 
 def swash_rotating_local():
     z = V((0, 0, 1))
-    o = [K.lathe([(.20, SWASH_Z + .010), (.33, SWASH_Z + .012), (.345, SWASH_Z + .025), (.345, SWASH_Z + .055), (.33, SWASH_Z + .066), (.20, SWASH_Z + .070)], (0, 0, 0), z, 40, 0)]
+    o = [lathe([(.20, SWASH_Z + .010), (.33, SWASH_Z + .012), (.345, SWASH_Z + .025), (.345, SWASH_Z + .055), (.33, SWASH_Z + .066), (.20, SWASH_Z + .070)], (0, 0, 0), z, 40, 0)]
     for k in range(3):
         m = Matrix.Rotation(math.tau * k / 3, 4, "Z")
         p, q = V((LINK[0], LINK[1], SWASH_Z + .05)), V((LINK[0], LINK[1], LINK_TOP))
@@ -957,7 +995,7 @@ def swash_rotating_local():
 
 def swash_fixed_local():
     z = V((0, 0, 1))
-    o = [K.lathe([(.17, SWASH_Z - .055), (.34, SWASH_Z - .055), (.352, SWASH_Z - .042), (.352, SWASH_Z - .012), (.34, SWASH_Z - .002), (.17, SWASH_Z)], (0, 0, 0), z, 40, 0)]
+    o = [lathe([(.17, SWASH_Z - .055), (.34, SWASH_Z - .055), (.352, SWASH_Z - .042), (.352, SWASH_Z - .012), (.34, SWASH_Z - .002), (.17, SWASH_Z)], (0, 0, 0), z, 40, 0)]
     for a in (35, 145, 270):                       # actuator rods
         d = R3(a, "Z") @ V((1, 0, 0))
         o += [cyl(d * .33 + z * (SWASH_Z - .03), d * .34 + z * (SWASH_Z - .20), .017, seg=12, mat=BARE), box(d * .345 + z * (SWASH_Z - .03), (.05, .05, .045), .008, 0, R3(a, "Z"))]
@@ -1036,9 +1074,9 @@ def tyre(c, r, w, s=1):
     for g, wd in ((-.34, .005), (0, .005), (.34, .005)):
         prof += [(r, g * hw - wd), (r - .009, g * hw - wd * .6), (r - .009, g * hw + wd * .6), (r, g * hw + wd)]
     prof += [(a, -b * hw) for a, b in side[::-1]]
-    o = [K.set_mat(K.lathe(prof, c, (0, 1, 0), 44, 0), RUBBER)]
+    o = [K.set_mat(lathe(prof, c, (0, 1, 0), 44, 0), RUBBER)]
     q = rim
-    o.append(K.lathe([(0, -.30), (q * .55, -.30), (q * .80, -.52), (q - .004, -.60), (q - .004, -.86), (q + .010, -.90), (q + .012, -.82), (q + .002, -.72), (q + .002, .72), (q + .012, .82), (q + .010, .90), (q - .006, .86), (q - .012, .58), (q * .80, .40), (q * .62, .30), (q * .48, .36), (q * .42, .60), (q * .36, .66), (q * .30, .66), (q * .28, .74), (0, .76)],
+    o.append(lathe([(0, -.30), (q * .55, -.30), (q * .80, -.52), (q - .004, -.60), (q - .004, -.86), (q + .010, -.90), (q + .012, -.82), (q + .002, -.72), (q + .002, .72), (q + .012, .82), (q + .010, .90), (q - .006, .86), (q - .012, .58), (q * .80, .40), (q * .62, .30), (q * .48, .36), (q * .42, .60), (q * .36, .66), (q * .30, .66), (q * .28, .74), (0, .76)],
                      (0, 0, 0), (0, s, 0), 36, 0))
     o[-1].data.transform(Matrix.Translation(c) @ Matrix.Diagonal((1, hw, 1, 1)))
     for i in range(8):
@@ -1057,7 +1095,7 @@ def brake(c, s):
     """Disc pack and caliper on the inboard side of a wheel; s points to the wheel."""
     c = V(c)
     y = V((0, s, 0))
-    o = [cyl(c - y * .012, c + y * .012, .118, seg=36, mat=BARE, bev=.002), K.lathe([(.035, -.030), (.075, -.030), (.085, -.022), (.085, .010), (.035, .012)], c, y, 28, 0)]
+    o = [cyl(c - y * .012, c + y * .012, .118, seg=36, mat=BARE, bev=.002), lathe([(.035, -.030), (.075, -.030), (.085, -.022), (.085, .010), (.035, .012)], c, y, 28, 0)]
     for a in (35, 145):
         m = R3(-a, "Y")
         o += [box(c + m @ V((.098, 0, 0)) - y * .008, (.060, .062, .105), .010, 0, m), cyl(c + m @ V((.092, 0, .024)) - y * .045, c + m @ V((.092, 0, .024)) - y * .02, .017, seg=14, mat=BARE), cyl(c + m @ V((.092, 0, -.024)) - y * .045, c + m @ V((.092, 0, -.024)) - y * .02, .017, seg=14, mat=BARE)]
@@ -1085,14 +1123,14 @@ def gear_front():
     c = V((x, y, zc))
     Z = V((0, 0, 1))
     A, B, k = gear_points("FL")
-    fixed = [K.lathe([(0, .30), (.060, .30), (.068, .306), (.068, .328), (.058, .335), (.058, .43), (.064, .435), (.064, .455), (.058, .46), (.058, .56), (.078, .57), (.078, .60), (.070, .61), (.070, .84), (0, .84)], c, Z, 32, 0),
+    fixed = [lathe([(0, .30), (.060, .30), (.068, .306), (.068, .328), (.058, .335), (.058, .43), (.064, .435), (.064, .455), (.058, .46), (.058, .56), (.078, .57), (.078, .60), (.070, .61), (.070, .84), (0, .84)], c, Z, 32, 0),
              box(A + V((.030, 0, 0)), (.055, .085, .055), .010, 0), cyl(A - V((0, .060, 0)), A + V((0, .060, 0)), .019, seg=16, mat=0)]
     fixed += [box(c + V((.075, 0, .445)), (.080, .055, .040), .008, 0), cyl(c + V((.105, 0, .415)), c + V((.105, 0, .475)), .012, seg=10, mat=BARE)]
     for a in (45, -45, 135, -135):                                  # upper braces inside the well
         d = R3(a, "Z") @ V((1, 0, 0))
         fixed.append(cyl(c + d * .06 + Z * .60, c + d * .13 + Z * .72, .014, seg=10, mat=0))
-    fixed += [cyl(c + V((0, .062, .37)), c + V((0, .078, .37)), .010, seg=8, mat=BARE), box(c + V((0, .060, .50)), (.045, .012, .07), .003, BARE)]
-    leg = [cyl(c + Z * .05, c + Z * .36, .0435, seg=28, mat=BARE, bev=.002), K.lathe([(0, -.062), (.050, -.062), (.060, -.052), (.062, .040), (.052, .066), (.0445, .078), (0, .078)], c, Z, 28, 0),
+    fixed += [cyl(c + V((0, .062, .37)), c + V((0, .078, .37)), .010, seg=8, mat=BARE), box(c + V((0, .060, .50)), (.040, .010, .055), .002, DARK)]
+    leg = [cyl(c + Z * .05, c + Z * .36, .0435, seg=28, mat=BARE, bev=.002), lathe([(0, -.062), (.050, -.062), (.060, -.052), (.062, .040), (.052, .066), (.0445, .078), (0, .078)], c, Z, 28, 0),
            cyl(c - V((0, .105, 0)), c + V((0, .105, 0)), .047, seg=24, mat=0), cyl(c - V((0, .255, 0)), c + V((0, .255, 0)), .027, seg=18, mat=BARE), box(B + V((.035, 0, 0)), (.055, .080, .050), .010, 0), cyl(B - V((0, .055, 0)), B + V((0, .055, 0)), .018, seg=16, mat=0),
            box(c + V((.05, 0, -.045)), (.05, .05, .03), .006, DARK), K.pipe([c + V((.06, 0, -.055)), c + V((.095, 0, -.075)), c + V((.095, 0, -.035)), c + V((.062, 0, -.03))], .007, 8, DARK)]
     for e in (1, -1):
@@ -1110,13 +1148,13 @@ def gear_rear():
     zc = wheel_z(wx)
     c, Z = V((x, y, zc)), V((0, 0, 1))
     A, B, k = gear_points("RL")
-    fixed = [K.lathe([(.062, .485), (.088, .485), (.094, .492), (.094, .560), (.084, .570), (.084, .90), (.062, .90)], c, Z, 32, 0),
+    fixed = [lathe([(.062, .485), (.088, .485), (.094, .492), (.094, .560), (.084, .570), (.084, .90), (.062, .90)], c, Z, 32, 0),
              K.bevel(K.loft([[(px, y + e, pz) for px, pz in ((x + .08, zc + .50), (x + .08, zc + .60), (x + .42, zc + .60), (x + .42, zc + .505))] for e in (-.045, .045)]), .008, 2),
              box((x + .30, y, zc + .47), (.10, .13, .07), .012, 0), cyl((x + .30, y - .075, zc + .47), (x + .30, y + .075, zc + .47), .020, seg=14, mat=BARE), box((x - .11, y, zc + .60), (.10, .12, .10), .012, 0)]
     fixed += bolts(K.ring_points(c + Z * .485, -Z, .077, 8), -Z, .008, .007, BARE)
-    swivel = [K.lathe([(0, .300), (.056, .300), (.064, .306), (.064, .326), (.054, .334), (.054, .41), (.070, .420), (.074, .432), (.074, .470), (.056, .482), (.056, .62), (0, .62)], c, Z, 32, 0), box(A - V((.028, 0, 0)), (.055, .080, .055), .010, 0), cyl(A - V((0, .055, 0)), A + V((0, .055, 0)), .018, seg=16, mat=0),
+    swivel = [lathe([(0, .300), (.056, .300), (.064, .306), (.064, .326), (.054, .334), (.054, .41), (.070, .420), (.074, .432), (.074, .470), (.056, .482), (.056, .62), (0, .62)], c, Z, 32, 0), box(A - V((.028, 0, 0)), (.055, .080, .055), .010, 0), cyl(A - V((0, .055, 0)), A + V((0, .055, 0)), .018, seg=16, mat=0),
               box(c + V((-.075, 0, .447)), (.07, .05, .03), .006, 0)]
-    leg = [cyl(c + Z * .06, c + Z * .37, .0405, seg=26, mat=BARE, bev=.002), K.lathe([(0, .010), (.050, .010), (.058, .020), (.060, .125), (.050, .142), (.042, .150), (0, .150)], c, Z, 28, 0), box(B - V((.028, 0, 0)), (.055, .075, .050), .010, 0), cyl(B - V((0, .050, 0)), B + V((0, .050, 0)), .017, seg=16, mat=0),
+    leg = [cyl(c + Z * .06, c + Z * .37, .0405, seg=26, mat=BARE, bev=.002), lathe([(0, .010), (.050, .010), (.058, .020), (.060, .125), (.050, .142), (.042, .150), (0, .150)], c, Z, 28, 0), box(B - V((.028, 0, 0)), (.055, .075, .050), .010, 0), cyl(B - V((0, .050, 0)), B + V((0, .050, 0)), .017, seg=16, mat=0),
            K.loft([[V((px, y + yy, zc + dz + zz)) for yy, zz in K.section(.030, h, h, 0, 3.2, 3.2, 24)] for px, dz, h in ((x + .02, .060, .046), (x - .05, .035, .048), (wx - .01, 0, .046), (wx - .045, 0, .028))]),
            cyl((wx, y - .035, zc), (wx, wy + .060, zc), .026, seg=18, mat=BARE), cyl((wx, y - .05, zc), (wx, y - .034, zc), .034, seg=6, mat=BARE, bev=.003)]
     leg += brake((wx, y + .060, zc), 1)
@@ -1196,19 +1234,19 @@ def fin_antenna(hit, h, c, sweep=.35, thick=.14, rod=0, mat=DARK, foot=True, d=N
 def lamp(hit, r, lens=WHITE, depth=.012, mat=DARK):
     """Flush lamp: bezel, lens, screws."""
     p, n = hit
-    return [K.lathe([(r * 1.24, -.006), (r * 1.24, .004), (r * 1.18, .008), (r * 1.02, .009), (r * .98, .001), (r * .98, -.006)], p, n, 28, mat), K.lathe([(0, depth), (r * .5, depth * .82), (r * .85, depth * .35), (r * .99, -.002), (0, -.004)], p, n, 28, lens)] + \
+    return [lathe([(r * 1.24, -.006), (r * 1.24, .004), (r * 1.18, .008), (r * 1.02, .009), (r * .98, .001), (r * .98, -.006)], p, n, 28, mat), lathe([(0, depth), (r * .5, depth * .82), (r * .85, depth * .35), (r * .99, -.002), (0, -.004)], p, n, 28, lens)] + \
         bolts(K.ring_points(p + n * .008, n, r * 1.12, 6), n, .004, .002, BARE)
 
 
 def beacon(hit, lens, r=.062):
     p, n = hit
-    return [cyl(p - n * .015, p + n * .014, r * 1.25, seg=28, mat=DARK), K.lathe([(r, .012), (r, .045), (r * .90, .072), (r * .60, .090), (0, .098), (0, .012)], p, n, 28, lens), K.lathe([(r * .99, .024), (r * 1.06, .026), (r * 1.06, .034), (r * .99, .036)], p, n, 28, BARE)]
+    return [cyl(p - n * .015, p + n * .014, r * 1.25, seg=28, mat=DARK), lathe([(r, .012), (r, .045), (r * .90, .072), (r * .60, .090), (0, .098), (0, .012)], p, n, 28, lens), lathe([(r * .99, .024), (r * 1.06, .026), (r * 1.06, .034), (r * .99, .036)], p, n, 28, BARE)]
 
 
 def fuel_cap(hit):
     p, n = hit
     m = frame(n, (1, 0, 0))
-    return [K.lathe([(.098, -.008), (.098, .003), (.090, .007), (.072, .006), (.066, -.002), (.066, -.008)], p, n, 32, DARK), cyl(p - n * .008, p + n * .002, .067, seg=28, mat=0, bev=.002), box(p + n * .006, (.095, .018, .012), .004, BARE, m @ R3(35, "Z")), cyl(p, p + n * .008, .018, seg=14, mat=BARE, bev=.002)] + \
+    return [lathe([(.098, -.008), (.098, .003), (.090, .007), (.072, .006), (.066, -.002), (.066, -.008)], p, n, 32, DARK), cyl(p - n * .008, p + n * .002, .067, seg=28, mat=0, bev=.002), box(p + n * .006, (.095, .018, .012), .004, BARE, m @ R3(35, "Z")), cyl(p, p + n * .008, .018, seg=14, mat=BARE, bev=.002)] + \
         bolts(K.ring_points(p + n * .006, n, .082, 8), n, .005, .002, BARE)
 
 
@@ -1232,11 +1270,11 @@ def nose_fittings(S):
         # Pitot-static probe on its cone, radar-warning antenna above it
         p, n = S.cast((9, s * .60, 1.945), (-1, 0, 0))
         d = V((1, 0, .035)).normalized()
-        o += [K.lathe([(.078, -.05), (.078, .0), (.066, .02), (.048, .075), (.030, .125), (.024, .150), (.0, .15)], p, (d * .75 + n * .25).normalized(), 28, 0), cyl(p + d * .10 + n * .02, p + d * .44 + n * .02, .0165, .0125, seg=16, mat=BARE, bev=.003), cyl(p + d * .438 + n * .02, p + d * .4405 + n * .02, .006, seg=10, mat=SEAL, bev=0), cyl(p + d * .15 + n * .02, p + d * .175 + n * .02, .022, seg=16, mat=DARK)]
+        o += [lathe([(.078, -.05), (.078, .0), (.066, .02), (.048, .075), (.030, .125), (.024, .150), (.0, .15)], p, (d * .75 + n * .25).normalized(), 28, 0), cyl(p + d * .10 + n * .02, p + d * .44 + n * .02, .0165, .0125, seg=16, mat=BARE, bev=.003), cyl(p + d * .438 + n * .02, p + d * .4405 + n * .02, .006, seg=10, mat=SEAL, bev=0), cyl(p + d * .15 + n * .02, p + d * .175 + n * .02, .022, seg=16, mat=DARK)]
         o += [pad((p, n), .19, .17, .005, .002), *bolts([p + frame(n) @ V((a * .08, b * .07, .005)) for a in (1, -1) for b in (1, -1)], n, .005, .002, BARE)]
         p, n = S.cast((9, s * .70, 2.125), (-1, 0, 0))
         d = V((.72, s * .60, .10)).normalized()
-        o += [K.lathe([(.082, -.09), (.078, .0), (.064, .030), (.055, .040), (0, .040)], p, d, 28, 0), K.lathe([(.046, .035), (.046, .068), (.040, .078), (0, .080)], p, d, 24, DARK)] + [box(p + frame(d) @ R3(t, "Z") @ V((.046, 0, .055)), (.006, .008, .024), .001, DARK, frame(d) @ R3(t, "Z"), 1) for t in range(0, 360, 30)]
+        o += [lathe([(.082, -.09), (.078, .0), (.064, .030), (.055, .040), (0, .040)], p, d, 28, 0), lathe([(.046, .035), (.046, .068), (.040, .078), (0, .080)], p, d, 24, DARK)] + [box(p + frame(d) @ R3(t, "Z") @ V((.046, 0, .055)), (.006, .008, .024), .001, DARK, frame(d) @ R3(t, "Z"), 1) for t in range(0, 360, 30)]
         # Windscreen wiper: motor boss on the header, arm, blade lying on the glass
         b = S.cast((9, s * .245, 2.885), (-1, 0, 0))
         q = [S.cast((9, s * y, z), (-1, 0, 0)) for y, z in ((.300, 2.70), (.345, 2.50))]
@@ -1259,7 +1297,7 @@ def nose_fittings(S):
         o += [pad((p, n), .17, .17, .008, .003), cyl(p, p + n * .055, .060, .052, seg=26, mat=0, bev=.006), cyl(p + n * .05, p + n * .072, .040, seg=22, mat=DARK), K.ellipsoid(p + n * .066, (.030, .030, .030), 14, SCREEN)]
     # Tow and picket eye, hatch latches on the nose
     p, n = S.cast((8.4, 0, 9), (-.6, 0, -1)) if False else S.top(7.50, 0)
-    o += [K.lathe([(.055, -.004), (.055, .003), (.040, .006), (0, .004)], p, n, 24, DARK), K.pipe([p + V((-.022, 0, 0)), p + V((-.018, 0, .035)), p + V((.018, 0, .030)), p + V((.022, 0, -.005))], .007, 8, BARE)]
+    o += [lathe([(.055, -.004), (.055, .003), (.040, .006), (0, .004)], p, n, 24, DARK), K.pipe([p + V((-.022, 0, 0)), p + V((-.018, 0, .035)), p + V((.018, 0, .030)), p + V((.022, 0, -.005))], .007, 8, BARE)]
     for y in (.21, -.21):
         o += latch(S.top(7.62, y), (1, 0, 0), .06, .026) + latch(S.top(7.36, y), (1, 0, 0), .06, .026)
     p, n = S.cast((9, 0, 2.03), (-1, 0, 0))
@@ -1284,7 +1322,7 @@ def fittings(m, S, pods, skins):
         for x, z in ((-3.35, 1.50), (-3.35, 1.12), (-4.10, 1.55), (-4.55, 1.55)):
             aft += latch(pod_at(x, z, s))
         p, n = pod_at(NAV[0], NAV[1], s)
-        fwd += [K.superbox(p, (.17, .055, .075), 2.6, 0, None, 22), K.superbox(p + n * .016 + V((.012, 0, 0)), (.095, .062, .052), 2.3, RED if s > 0 else GREEN, None, 20)]
+        fwd += [pillow(p, (.17, .055, .075), 2.6, 0, None, 22), pillow(p + n * .016 + V((.012, 0, 0)), (.095, .062, .052), 2.3, RED if s > 0 else GREEN, None, 20)]
         for x in (.2, -1.9):                                             # formation light strips on the pods
             p, n = pod_at(x, 1.30, s)
             mid += [pad((p, n), .46, .070, .006, .002, DARK), pad((p, n), .43, .044, .0085, .002, GREEN)]
@@ -1295,18 +1333,16 @@ def fittings(m, S, pods, skins):
         for x, y, l, k in ((3.2, 1.35, .10, fwd), (1.45, 1.62, .08, mid), (.35, 1.70, .11, mid), (-1.2, 1.55, .09, mid), (-3.6, 1.62, .11, aft)):
             p, n = pods.under(x, s * y)
             k += [K.pipe([p + V((0, 0, .01)), p - V((.0, 0, l * .7)), p - V((.03, 0, l))], .011, 10, BARE), cyl(p + V((0, 0, .003)), p - V((0, 0, .006)), .024, seg=16, mat=0)]
-        # Rounded fairing over the cable conduit along the lower roof edge
-        aft += [K.pipe([S.top(x, s * .93)[0] + V((0, s * .004, .004)) for x in np.linspace(-3.10, -4.25, 8)], .018, 8, 0)]
         # Small vents and bosses between the windows
         for x, z, r in ((1.75, 2.42, .028), (-.35, 2.50, .024), (-.72, 2.50, .024), (-2.45, 2.45, .030)):
             p, n = S.side(x, z, s)
-            mid += [K.lathe([(r * 1.7, -.004), (r * 1.7, .004), (r * 1.1, .008), (r, .006), (r, -.004)], p, n, 20, 0), cyl(p - n * .004, p + n * .002, r, seg=18, mat=SEAL, bev=0)]
+            mid += [lathe([(r * 1.7, -.004), (r * 1.7, .004), (r * 1.1, .008), (r, .006), (r, -.004)], p, n, 20, 0), cyl(p - n * .004, p + n * .002, r, seg=18, mat=SEAL, bev=0)]
         # Flare dispensers and rear sensors
         aft += dispenser(S, -5.70, 2.66, s, 20) + dispenser(S, -5.93, 2.22, s, 22)
         aft += [K.pipe(K.spline([S.side(-5.86, 2.46, s)[0] + V((0, s * .012, 0)), S.side(-6.02, 2.52, s)[0] + V((0, s * .012, 0)), S.side(-6.12, 2.44, s)[0] + V((0, s * .010, 0))], 8), .008, 8, SEAL)]
         for x, z in ((-6.65, 2.70), (-7.05, 2.66)):
             p, n = S.side(x, z, s)
-            aft += [K.superbox(p + n * .015, (.10, .06, .09), 3, DARK, frame(n) @ R3(90, "X"), 18)]
+            aft += [pillow(p + n * .015, (.10, .06, .09), 3, DARK, frame(n) @ R3(90, "X"), 18)]
         # Tie-down rings at the skin joints
         for x, k in ((3.95, fwd), (-4.05, aft)):
             if x < 0:
@@ -1315,17 +1351,17 @@ def fittings(m, S, pods, skins):
     # Long-wire HF antenna down the left side on seven stand-offs
     hf = [S.side(x, 2.93, 1) for x in (5.42, 4.38, 3.36, 2.34, 1.32, .30, -.72)]
     for (p, n), k in zip(hf, (fwd, fwd, fwd, fwd, mid, mid, mid)):
-        k += [cyl(p - n * .01, p + n * .012, .034, seg=20, mat=0), K.lathe([(.017, .010), (.026, .022), (.017, .034), (.026, .046), (.017, .058), (.026, .070), (.015, .084), (0, .084)], p, n, 16, DARK), K.pipe([p + n * .075, p - V((0, 0, .17)) + n * .006], .006, 6, DARK)]
+        k += [cyl(p - n * .01, p + n * .012, .034, seg=20, mat=0), lathe([(.017, .010), (.026, .022), (.017, .034), (.026, .046), (.017, .058), (.026, .070), (.015, .084), (0, .084)], p, n, 16, DARK), K.pipe([p + n * .075, p - V((0, 0, .17)) + n * .006], .006, 6, DARK)]
     wire = [p + n * .086 for p, n in hf]
     for a, b, k in zip(wire[:-1], wire[1:], (fwd, fwd, fwd, mid, mid, mid)):
         k.append(K.pipe(K.arc(a, b, (0, 0, -.012), 6), .0075, 8, DARK))
     # Roof antennas and domes
     fwd += fin_antenna(S.top(2.72, .46), .27, .24, .10, rod=.62, d=(0, .12, 1))
-    fwd += [K.superbox(S.top(3.55, .40)[0], (.46, .15, .13), 2.4, 0, R3(0, "Z"), 26), K.superbox(S.top(3.35, -.50)[0], (.20, .20, .12), 2.3, 0, None, 24)]
+    fwd += [pillow(S.top(3.55, .40)[0], (.46, .15, .13), 2.4, 0, R3(0, "Z"), 26), pillow(S.top(3.35, -.50)[0], (.20, .20, .12), 2.3, 0, None, 24)]
     mid += fin_antenna(S.top(-.35, -.48), .27, .24, .10, rod=.62, d=(0, -.12, 1)) + fin_antenna(S.top(1.10, .52), .20, .20, .5)
     p, n = S.top(1.55, -.50)
-    mid += [K.lathe([(.055, -.01), (.055, .008), (.030, .030), (.018, .045), (0, .045)], p, (0, 0, 1), 20, DARK), cyl(p + V((0, 0, .04)), p + V((-.02, 0, .34)), .010, .006, seg=10, mat=DARK), K.superbox(S.top(-1.55, .50)[0], (.24, .24, .12), 2.3, WHITE if False else 0, None, 24),
-            K.superbox(S.top(.45, -.56)[0], (.30, .13, .15), 2.6, DARK, None, 22), K.superbox(S.top(2.0, .62)[0], (.34, .12, .11), 2.3, 0, R3(-3, "Z"), 22)]
+    mid += [lathe([(.055, -.01), (.055, .008), (.030, .030), (.018, .045), (0, .045)], p, (0, 0, 1), 20, DARK), cyl(p + V((0, 0, .04)), p + V((-.02, 0, .34)), .010, .006, seg=10, mat=DARK), pillow(S.top(-1.55, .50)[0], (.24, .24, .12), 2.3, WHITE if False else 0, None, 24),
+            pillow(S.top(.45, -.56)[0], (.30, .13, .15), 2.6, DARK, None, 22), pillow(S.top(2.0, .62)[0], (.34, .12, .11), 2.3, 0, R3(-3, "Z"), 22)]
     # Belly: blade antennas, altimeter horns, beacon, drain masts, hatch latches
     fwd += fin_antenna(S.under(6.30, 0), .24, .26, .55, rod=.42) + fin_antenna(S.under(5.25, .22), .34, .30, .20, rod=.50) + fin_antenna(S.under(5.25, -.22), .34, .30, .20) + fin_antenna(S.under(3.55, .30), .20, .17, .12) + fin_antenna(S.under(3.15, -.34), .20, .22, .12)
     fwd += [K.pipe([S.under(5.85, -.45)[0] + V((0, 0, .01)), S.under(5.85, -.45)[0] - V((.02, 0, .12)), S.under(5.85, -.45)[0] - V((.10, 0, .16))], .012, 10, BARE)]
@@ -1351,7 +1387,7 @@ def fittings(m, S, pods, skins):
     aft += [box(p + V((.015, 0, 0)), (.09, .15, .13), .02, 0), cyl(p + V((-.02, 0, 0)), p + V((-.10, 0, 0)), .046, seg=24, mat=0, bev=.006), cyl(p + V((-.095, 0, 0)), p + V((-.115, 0, 0)), .032, seg=20, mat=SCREEN)]
     p, n = S.top(-7.42, -.42)
     d = V((-.80, -.42, .42)).normalized()
-    aft += [K.lathe([(.082, -.10), (.090, .10), (.094, .13), (.088, .135), (.078, .13), (.072, -.02), (0, -.02)], p, d, 32, BARE), K.lathe([(.115, -.03), (.118, -.01), (.100, .012), (.086, .014), (.086, -.03)], p, d, 32, DARK)]
+    aft += [lathe([(.082, -.10), (.090, .10), (.094, .13), (.088, .135), (.078, .13), (.072, -.02), (0, -.02)], p, d, 32, BARE), lathe([(.115, -.03), (.118, -.01), (.100, .012), (.086, .014), (.086, -.03)], p, d, 32, DARK)]
     return fwd, mid, aft
 
 
@@ -2123,14 +2159,15 @@ def late_gear(c):
 
 
 VIEWS = {
-    "left": ((0, 40, 2.9), (0, 0, 2.9), 50, 20), "right": ((0, -40, 2.9), (0, 0, 2.9), 50, 20), "front": ((40, 0, 2.9), (0, 0, 2.9), 50, 12), "rear": ((-40, 0, 2.9), (0, 0, 2.9), 50, 12),
+    "left": ((0, 40, 2.9), (0, 0, 2.9), 50, 20), "right": ((0, -40, 2.9), (0, 0, 2.9), 50, 20, {"sun": 20}), "front": ((40, 0, 2.9), (0, 0, 2.9), 50, 12), "rear": ((-40, 0, 2.9), (0, 0, 2.9), 50, 12, {"sun": 300}),
     "top": ((0, 0, 40), (0, 0, 0), 50, 33), "bottom": ((0, 0, -40), (0, 0, 0), 50, 18, {"ground": False, "exposure": 1.0}),
-    "front34": ((14.5, 9.0, 2.2), (.4, 0, 2.7), 38, None), "rear34": ((-15.5, 9.0, 3.4), (-.8, 0, 2.7), 38, None), "right34": ((13.0, -10.5, 2.0), (.8, 0, 2.6), 38, None),
-    "nose": ((11.6, 3.2, 2.3), (6.7, .1, 2.45), 45, None), "tail": ((-12.0, 3.6, 2.0), (-6.4, 0, 3.0), 38, None), "tail_low": ((-10.6, 1.4, 1.5), (-5.6, 0, 1.9), 38, None),
+    "front34": ((14.5, 9.0, 2.2), (.4, 0, 2.7), 38, None), "rear34": ((-15.5, 9.0, 3.4), (-.8, 0, 2.7), 38, None), "right34": ((13.0, -10.5, 2.0), (.8, 0, 2.6), 38, None, {"sun": 20}),
+    "nose": ((11.6, 3.2, 2.3), (6.7, .1, 2.45), 45, None), "tail": ((-12.0, 3.6, 2.0), (-6.4, 0, 3.0), 38, None), "tail_low": ((-10.6, 1.4, 1.5), (-5.6, 0, 1.9), 38, None, {"sun": 300}),
+    "nose_front": ((14.5, .5, 2.75), (7, .02, 2.35), 105, None), "nose_right": ((10.6, -4.2, 2.0), (6.5, -.3, 2.3), 48, None, {"sun": 20}),
     "rotor_front": ((8.3, 1.7, 5.45), (5.7, 0, 4.55), 42, None), "rotor_rear": ((-8.4, 2.0, 6.5), (-6.0, 0, 5.65), 42, None),
     "engine": ((-2.0, 3.9, 3.9), (-4.6, 1.1, 3.15), 45, None), "engine_rear": ((-8.4, 3.2, 3.7), (-5.6, 1.2, 3.1), 45, None),
     "gear_front": ((3.5, 3.4, .75), (2.05, 1.55, .5), 50, None), "gear_rear": ((-3.6, 3.7, .85), (-4.95, 1.55, .55), 50, None), "gear_rear2": ((-6.7, .6, .7), (-4.95, 1.5, .55), 45, None),
-    "door": ((7.4, -4.6, 2.0), (4.9, -1.1, 2.0), 42, None, {"pose": {"door_right": 100, "door_right_lower": 100}}), "door_shut": ((6.6, -4.4, 2.2), (4.9, -1.1, 2.1), 42, None),
+    "door": ((7.4, -4.6, 2.0), (4.9, -1.1, 2.0), 42, None, {"sun": 20, "pose": {"door_right": 100, "door_right_lower": 100}}), "door_shut": ((6.6, -4.4, 2.2), (4.9, -1.1, 2.1), 42, None, {"sun": 20}),
     "cockpit_door": ((9.4, 4.2, 2.6), (6.4, 1.0, 2.3), 42, None, {"pose": {"door_left_cockpit": 70}}), "belly": ((4.4, -2.6, .25), (.2, 0, .95), 28, None, {"exposure": 1.0}),
     "roof": ((7.5, 5.0, 6.2), (.5, 0, 3.3), 38, None), "side_left": ((1.5, 7.5, 2.2), (.6, 1.2, 2.0), 38, None), "intake": ((-1.6, .9, 4.9), (-4.0, 0, 4.2), 42, None),
 }
