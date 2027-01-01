@@ -338,6 +338,19 @@ def bay_sec(x, off):
     return a + [(y * t, z) for t in (.66, .33, 0)]
 
 
+def _solid(rows):
+    """Closed bar through a row of equal outlines."""
+    n = len(rows[0])
+    V = [p for r in rows for p in r]
+    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(rows) - 1) for j in range(n)]
+    F += [tuple(range(n)), tuple((len(rows) - 1) * n + j for j in reversed(range(n)))]
+    bm = bmesh.new()
+    vs = [bm.verts.new(p) for p in V]
+    for f in F:
+        bm.faces.new([vs[i] for i in f])
+    return K.from_bm("bar", bm)
+
+
 def aft_bay(m):
     sk, ribs, bl, hard = [], [], [], []
     stations = [-4.085] + AFT + [-7.70]
@@ -376,7 +389,11 @@ def aft_bay(m):
     xt, zt = D.CARGO_DOOR_TOP
     zd = under(-7.72, 0) + DOOR_T + .012                                     # top edge of the shut door
     w = A.OPENING(xt) + .02
-    sk.append(K.prism([(xt + .065, zd + .10), (xt + .065, zceil(xt) + .05), (xt - .030, zceil(xt) + .05), (xt - .045, zd + .02), (xt - .024, zd - .004), (xt + .026, zd + .030)], "xz", -w - .03, w + .03, 0))
+    prof = [(xt + .065, zd + .10), (xt + .065, zceil(xt) + .05), (xt - .030, zceil(xt) + .05), (xt - .045, zd + .02), (xt - .024, zd - .004), (xt + .026, zd + .030)]
+    drop = lambda y: under(xt, round(min(abs(y), w), 3)) - under(xt, 0)        # its lower edge follows the curve of the belly
+    yy = np.linspace(-w - .03, w + .03, 11)
+    rows = [[Vector((x, y, z + (drop(y) if z < zceil(xt) else 0))) for x, z in prof] for y in yy]
+    sk.append(_solid(rows))
     # blankets high on the walls of the first bays, left and right different
     r = random.Random(4)
     for e, cells in ((1, (0, 1, 2)), (-1, (0, 2, 3))):

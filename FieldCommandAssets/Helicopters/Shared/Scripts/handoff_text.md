@@ -76,8 +76,37 @@ Names vary a little between Unreal versions and between the old and the new impo
 
 ## 7. Verified results
 
+Every exported FBX was read back into Blender and compared with its source: size and axes, bone names and positions, one bone per vertex, material slots, convex collision pieces, and the pose of every bone at sampled frames of every clip.
+
 @@results@@
+
+Other checks that were run on the models:
+
+- No part of any model hangs free of its neighbours (`check_loose.py`).
+- No inside part shows through the skin (`check_poke.py`).
+- Blade clearance over a full turn of the two Chinook rotors, at the lowest, middle and highest blade pitch used in the clips: 1.55 m between the rotors, 0.31 m to the airframe, 3.21 m to the ground. Blade bending in flight is not simulated.
+- People of about 1.75 m with helmet, armour and pack were put on every seat and bench, in the cockpits, and in the aisle of the Chinook.
 
 ## 8. Limits and what is missing
 
-@@limits@@
+**Not done**
+
+- No import into Unreal has been tried. Do that first, in a scratch project.
+- No damaged or destroyed versions. Parts are separate enough to add them later.
+- No sounds and no effects, only the points where they attach.
+- No Unreal materials, Blueprints or animation Blueprints. The `Materials` folders hold lists of slots and maps, not `.uasset` files.
+
+**Visual limits**
+
+- The large skins are not equally sharp everywhere. The Chinook hull has about 300 pixels per metre, because it is so large. Panel lines and rivets hold up at arm's length, but the smallest stencils there are soft. Use the detail normal maps at close range, or split the hull sheets if that is not enough. The Little Bird hull has about 650 pixels per metre, its instrument panel about 1,600.
+- Instrument needles and screens are painted. They do not move. The screens are separate slots with an emissive map, so a live screen can replace them.
+- Blade pitch is collective only. The blades do not feather through each turn or cone in flight.
+- The Little Bird cockpit is tight. A person of 1.80 m with a helmet touches the roof. The seats are posed for a 1.73 m pilot.
+- Shapes come from public photographs and small three-view drawings, not from factory drawings. The *Confidence* column in each dimensions table says which numbers are estimates.
+- Serials, unit codes, screen pages and labels are invented.
+- LOD1 to LOD3 are made by automatic reduction. Look at LOD2 and LOD3 in the engine and set the switch distances there.
+
+**Things to decide in the game**
+
+- Total triangles are for close, first-person view. Ten Chinooks on screen need the LODs or Nanite.
+- Passenger counts: 4 on the MH-6 benches, 24 seats in the Chinook, of which the brief needs 20.

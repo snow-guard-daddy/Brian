@@ -163,9 +163,8 @@ def liner(c):
                 wall_label(c, i, xc + (.02 if side > 0 else -.02), D.WINDOW_Z - .3005, side, (.215, .032), ["EMERGENCY EXIT - PULL TAB PUSH WINDOW OUT"], lin("b89a26"))
             if kind == "A":
                 xc = (xf + xa) / 2
-                e = np.minimum(np.abs(x - xa - .035), np.abs(x - xf + .035))
                 k = np.flatnonzero((x > xa) & (x < xf) & (s > .97) & (s < 1.57))
-                rivets(c, i[k], np.minimum(np.minimum(x[k] - xa - .035, xf - .035 - x[k]), np.minimum(s[k] - .984, 1.55 - s[k])), np.where(np.minimum(x[k] - xa, xf - x[k]) < .055, s[k], x[k]), [.014], .072)
+                rivets(c, i[k], np.minimum(np.minimum(x[k] - xa - .026, xf - .026 - x[k]), np.minimum(s[k] - .984, 1.55 - s[k])), np.where(np.minimum(x[k] - xa, xf - x[k]) < .055, s[k], x[k]), [.014], .072)
                 wall_label(c, i, xc, 2.40, side, (.19, .075), ["ACCESS", "FUEL QTY JUNCTION BOX"] if side > 0 else ["ACCESS", "HYD SHUTOFF VALVE"])
                 c.text(i, ["CLOSE BEFORE FLIGHT"], (xc, 2.19), .013, "right" if side > 0 else "left", INK, .75)
     i = c.at("Cab_DoorFrame", mat="interior")
@@ -514,7 +513,7 @@ def floor_wear(c, i, mud=.0, Q=None):
     b, f, cav = fbm(P, 1.6, 4, 1), fbm(P, 46, 3, 3), 1 - c.ao[i]
     c.col[i] *= (1 + .26 * (b - .5) + .14 * (f - .5))[:, None]
     c.blend(i, lin("6f6d66"), (.30 + mud) * smooth(.45, .8, fbm(P, 7, 4, 19)) * up, .88, 0)
-    for sc, seed, a in (((5, 190, 190), 23, .45), ((190, 7, 190), 24, .13), ((30, 150, 150), 25, .30)):                                         # drag marks: mostly fore and aft
+    for sc, seed, a in (((3, 190, 190), 23, .34), ((190, 5, 190), 24, .08), ((18, 150, 150), 25, .14)):                                         # drag marks: mostly fore and aft
         c.blend(i, lin("9b9c9a"), a * smooth(.745, .80, fbm(Q, sc, 3, seed)) * smooth(.45, .65, fbm(P, 1.9, 3, seed)) * up, .40, .8)
     c.blend(i, lin("24211c"), np.clip(1.2 * cav, 0, .75), .85, 0)
     c.col[i] *= (1 - np.clip(.6 * cav ** 1.5, 0, .5))[:, None]

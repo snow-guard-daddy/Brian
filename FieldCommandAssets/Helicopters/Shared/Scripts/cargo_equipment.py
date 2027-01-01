@@ -16,19 +16,19 @@ HANG = 2.35                                                      # height of the
 # name: (x, y, z of the pivot in the layout, size, kg, what it is)
 LIST = {
     "Pallet_Wood": (0, E1, 0, (1.2, 1.0, .144), 24, "four-way timber pallet"),
-    "Pallet_463L_Half": (2.4, E1, 0, (2.24, 1.37, .06), 85, "aluminium half pallet with fourteen tie-down rings; rated 2270 kg here"),
-    "Net_Internal": (5.6, E1, 0, (2.2, 1.45, 1.5), 14, "cargo net draped over a full 2.0 x 1.2 m load; same pivot as the load"),
-    "Net_Sling": (9.0, E1, 0, (2.3, 1.5, 1.9), 22, "sling net closed round a full 2.0 x 1.2 m load; same pivot as the load"),
+    "Pallet_463L_Half": (2.4, E1, 0, (2.24, 1.37, .058), 85, "aluminium half pallet with fourteen tie-down rings; rated 2270 kg here"),
+    "Net_Internal": (5.6, E1, 0, (2.06, 1.36, 1.44), 14, "cargo net draped over a full 2.0 x 1.2 m load; same pivot as the load"),
+    "Net_Sling": (9.0, E1, 0, (2.05, 1.32, 1.59), 22, "sling net closed round a full 2.0 x 1.2 m load; same pivot as the load"),
     "Container_Small": (0, E2, 0, (2.4, 1.9, 2.0), 1180, "steel container; too tall for the cabin, underslung only"),
-    "Fuel_Bladder": (3.1, E2, 0, (1.66, 1.36, 1.22), 1720, "500 US gal collapsible drum, full"),
+    "Fuel_Bladder": (3.1, E2, 0, (1.6, 1.32, 1.26), 1680, "500 US gal collapsible drum, full"),
     "Crate_Large": (5.4, E2, 0, (1.2, 1.0, 1.0), 420, "timber-framed plywood crate"),
     "Crate_Small": (7.2, E2, 0, (.8, .6, .55), 120, "timber-framed plywood crate with rope handles"),
     "Drum_208L": (8.5, E2, 0, (.59, .59, .88), 195, "steel drum, full of oil"),
     "Jerrycan_20L": (9.5, E2, 0, (.36, .17, .46), 21, "steel can, full"),
-    "Sling_Set_4Leg": (0, E3, HANG, (1.0, .8, 2.3), 26, "four-leg sling hanging free from its apex link"),
+    "Sling_Set_4Leg": (0, E3, HANG, (.71, .6, 2.32), 26, "four-leg sling hanging free from its apex link"),
     "Sling_Hook": (1.6, E3, 0, (.11, .05, .29), 3.2, "swivel load hook with latch, standing on its point"),
-    "Strap_Ratchet": (3.9, E3, 0, (3.0, .07, .07), 2.1, "50 mm ratchet strap, 3 m between the hooks, tensioned along X"),
-    "Chain_Binder": (6.9, E3, 0, (1.9, .16, .09), 7.5, "10 mm chain with a lever binder, tensioned along X"),
+    "Strap_Ratchet": (3.9, E3, 0, (3.0, .08, .06), 2.1, "50 mm ratchet strap, 3 m between the hooks, tensioned along X"),
+    "Chain_Binder": (6.9, E3, 0, (1.87, .05, .07), 7.5, "10 mm chain with a lever binder, tensioned along X"),
     "Tiedown_Ring": (8.6, E3, 0, (.14, .14, .08), .9, "floor fitting with a hinged D-ring"),
 }
 

@@ -140,7 +140,7 @@ def walls(m):
                 sm = 1.80 + .05 * (seed % 3)
                 trims.append(lining([xa + .02, xf - .02], [sm - .012, sm + .032], .0075, 0, .03, side))
             elif c == "A":
-                trims.append(lining([xa + .035, xf - .035], [.984, 1.55], .012, 0, .035, side))
+                trims.append(lining([xa + .026, xf - .026], [.984, 1.55], .012, 0, .035, side))
             elif c == "B":
                 bare.append(lining([xa, xf], arc_s(.66, S3), SKIN, side=side))
                 bare += [stringer(xa, xf, s, side) for s in (1.12, 1.30, 1.48, 1.66, 1.86, 2.08, 2.30, 2.50)]

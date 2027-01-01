@@ -436,7 +436,7 @@ def jerrycan(seed=0, col="6b1c14", grade="DIESEL"):
     o += [K.cyl(p, p + d * .044, .027, seg=12, bev=0, mat=0), K.cyl(p + d * .040, p + d * .058, .031, .029, 12, .003, DARK)]
     o += [K.sweep([(-.012, -.002), (.012, -.002), (.012, .002), (-.012, .002)], [p + d * .058 + V((-.02, 0, .026)), p + d * .066, p + d * .058 + V((.028, 0, -.020)), p + d * .02 + V((.035, 0, -.028))], DARK, d)]
     dec = [text(grade, (-.004, -s * W / 2, H * .80), X if s > 0 else NX, Z, .030, "dad5c4", .85, tol=.014) for s in (1, -1)] + [text("20 L", (-.004, -s * W / 2, H * .13), X if s > 0 else NX, Z, .026, "dad5c4", .85, tol=.014) for s in (1, -1)] + [
-        label("un1202" if grade == "DIESEL" else "un1203", (-.004, -s * (W / 2 + .004), H * .46), X if s > 0 else NX, Z, .105, .105, tol=.010, rot=0) for s in (1, -1)]
+        label("un1202" if grade == "DIESEL" else "un1203", (-.004 + s * .106, -s * W / 2, H * .46), X if s > 0 else NX, Z, .076, .076, tol=.004, rot=0) for s in (1, -1)]
     return Item(o, "crate", "can", "cargo_c", seed, dec, col=col)
 
 
@@ -755,7 +755,7 @@ def container():
     dec = []
     for y in (1, -1):
         r = NX if y > 0 else X
-        dec += [text(["FCLU 230417 6"], (0, y * (W / 2 - .012), H - .34), r, Z, .085, "d9d8d0", .85, tol=.05, thr=.2)]
+        dec += [text(list("FCLU 230417 6"), (.650 if y > 0 else .8166, y * (W / 2 - .012), H - .80), r, Z, .066, "d9d8d0", .85, tol=.004)]      # stacked on one flat rib
     for s in (1, -1):
         dec.append(text(["FCLU 230417", "22G1"] if s < 0 else ["MAX GR 6350 KG", "TARE 1180 KG"], (dx + .010, s * dw * .50, H - .275), Y, Z, .040, "d9d8d0", .85, tol=.02))
     dec += [label("csc", (dx + .010, -dw * .55, .62), Y, Z, .20, .14, tol=.012), text(["SLING HERE", "^"], (0, W / 2 - .003, H - .040), NX, Z, .018, "d9d8d0", .85, tol=.006)]

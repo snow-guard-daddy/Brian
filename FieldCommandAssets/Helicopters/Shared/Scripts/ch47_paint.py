@@ -2,6 +2,9 @@
 from ch47 import subs
 
 
+WEATHER = dict(wear=.7)
+
+
 def paint(c):
     for s in subs():
         s.paint(c)

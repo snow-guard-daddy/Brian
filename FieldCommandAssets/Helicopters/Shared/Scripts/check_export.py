@@ -160,6 +160,7 @@ def main(key):
     print(f"{key}: {done:,} checks, {len(bad)} failed; largest animation error {worst:.4f} (cm or degrees); {time.time() - t0:.0f} s")
     for b in bad[:25]:
         print("   FAIL", b)
+    (paths.ROOT / paths.FOLDER[key] / "Documentation" / f"{paths.NAME[key]}_ExportCheck.json").write_text(json.dumps({"checks": done, "failed": bad, "largest_animation_error_cm_or_deg": round(worst, 4)}, indent=1))
     sys.exit(bool(bad))
 
 

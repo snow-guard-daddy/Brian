@@ -639,6 +639,7 @@ def net_mesh(x, idx, sub, hull, r, border, tol=.004, knots=True, skip=None, cls=
     if hull is not None:
         import copy as _c
         fine = _c.copy(hull)
+        fine.d = hull.d + tol * .6                                 # room for what simplify() straightens
 
     def run(pts, rad, c):
         n = 8
@@ -646,6 +647,14 @@ def net_mesh(x, idx, sub, hull, r, border, tol=.004, knots=True, skip=None, cls=
         q = np.vstack([q, pts[-1]])
         if fine is not None:
             fine.push(q)
+            for _ in range(5):                                     # close in on the edge wherever the stretch between two points still dips into the load
+                mid = (q[1:] + q[:-1]) / 2
+                was = mid.copy()
+                fine.push(mid)
+                at = np.flatnonzero(np.linalg.norm(mid - was, axis=1) > .0012)
+                if not len(at):
+                    break
+                q = np.insert(q, at + 1, mid[at], axis=0)
         k = simplify(q, tol)
         o, g = cord(q[k], rad, cls, 4 if rad < border else 5, mat=0, step=CORD_STEP)
         obs.append(o), reg.extend(g)

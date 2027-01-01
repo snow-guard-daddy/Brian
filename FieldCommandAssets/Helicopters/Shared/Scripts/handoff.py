@@ -109,11 +109,25 @@ def chapter(key):
     return "\n".join(L)
 
 
+
+def results():
+    rows = []
+    for k in KEYS:
+        f = paths.ROOT / paths.FOLDER[k] / "Documentation" / f"{paths.NAME[k]}_ExportCheck.json"
+        if f.exists():
+            r = json.loads(f.read_text())
+            rows.append((paths.NAME[k], f"{r['checks']:,}", len(r["failed"]), r["largest_animation_error_cm_or_deg"] or "none animated"))
+        else:
+            rows.append((paths.NAME[k], "not run", "", ""))
+    return table(["Asset", "Checks", "Failed", "Largest animation error (cm or degrees)"], rows)
+
+
 def main():
     t = (Path(__file__).resolve().parent / "handoff_text.md").read_text()
     for k in KEYS:
         f = paths.ROOT / paths.FOLDER[k] / "Documentation" / f"{paths.NAME[k]}_manifest.json"
         t = t.replace(f"@@{k}@@", chapter(k) if f.exists() else f"## {k}\n\nNot exported yet.\n")
+    t = t.replace("@@results@@", results())
     out = paths.ROOT / "HELICOPTER_INTEGRATION_HANDOFF.md"
     out.write_text(t)
     print(f"{out.name}: {len(t.splitlines()):,} lines, {len(t) / 1e3:.0f} kB")

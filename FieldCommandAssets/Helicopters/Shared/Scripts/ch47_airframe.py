@@ -16,6 +16,7 @@ from mathutils.bvhtree import BVHTree
 import ch47_dims as D
 from fc import kit as K
 from fc import rig, shapes
+from fc import lettering
 from fc.canvas import MARK, PAINT, fbm, lin, smooth
 from fc.model import BARE, COPPER, DARK, GREEN, INTERIOR, RED, REDPAINT, RUBBER, SCREEN, SEAL, WHITE, YELLOW
 
@@ -697,7 +698,7 @@ def pylon_rear(S):
         parts.append(box(mid + m @ V((0, y, -.12)), (.43, .10, .006), .002, DARK, m @ R3(-38, "X"), 1))
     q = mid + m @ V((0, -.05, -.40))
     parts += [lathe([(0, -.05), (.17, -.05), (.185, -.03), (.185, .05), (.175, .05), (.17, .0), (.06, .0), (.055, .05), (0, .06)], q, out, 32, DARK), K.pipe([q + m @ V((.05, .15, .05)), q + m @ V((.06, .30, .08)), q + m @ V((-.05, .42, .0))], .045, 12, BARE),
-              K.pipe([q + m @ V((-.13, -.36, .10)), q + m @ V((-.12, .1, .13)), q + m @ V((-.14, .4, .05))], .014, 8, COPPER)]
+              K.pipe([q + m @ V((-.215, -.36, .10)), q + m @ V((-.15, -.30, .11)), q + m @ V((-.12, .1, .13)), q + m @ V((-.15, .36, .07)), q + m @ V((-.215, .41, .05))], .014, 8, COPPER)]
     parts += [to(box((0, .115, 0), (.045, .11, .006), .002, BARE, R3(30, "Y"), 1), Matrix.Translation(q + out * .02) @ m.to_4x4() @ R3(90, "Y").to_4x4() @ R3(t, "X").to_4x4()) for t in range(0, 360, 30)]
     # Work platforms: hinges along the bottom, latches along the top, a grab handle above
     for s in (1, -1):
@@ -720,7 +721,7 @@ def pylon_rear(S):
         d = V((-.55, s * .83, 0)).normalized()
         parts += [pad((p, n), .19, .19, .006, .003), cyl(p - d * .03, p + d * .085, .062, .056, seg=24, mat=0, bev=.006), cyl(p + d * .08, p + d * .105, .044, seg=24, mat=DARK, bev=.004), K.ellipsoid(p + d * .098, (.034, .034, .034), 14, SCREEN)]
         p, n = skin.side(-7.02, 4.92, s)
-        parts += [box(p + n * .02, (.24, .09, .17), .012, 0, frame(n) @ R3(90, "X") if False else R3(0, "Z")), cyl(p + n * .06 + V((-.12, 0, 0)), p + n * .06 + V((-.128, 0, 0)), .03, seg=16, mat=DARK)]
+        parts += [box(p + n * .02, (.24, .09, .17), .012, 0, R3(0, "Z")), cyl(p + n * .03 + V((-.10, 0, 0)), p + n * .03 + V((-.132, 0, 0)), .03, seg=16, mat=DARK)]
     return parts, skin
 
 
@@ -834,7 +835,7 @@ def engine_mounts(s, S):
     # Black louvred vents under the engine and the pan below them
     for x in (-4.78, -5.17):
         o += [pillow((x, 1.36, 3.045), (.34, .24, .13), 4, DARK, None, 20)]
-        o += [box((x - .12 + i * .06, 1.482, 3.045), (.030, .012, .085), .003, SCREEN, None, 1) for i in range(5)]
+        o += [box((x - .12 + i * .06, 1.473, 3.045), (.030, .030, .085), .003, SCREEN, None, 1) for i in range(5)]
     o.append(box((-4.98, 1.28, 3.115), (.92, .20, .05), .015, 0))
     p, n = S.side(-4.95, 2.72)
     o += [pad((p, n), .44, .26, .010, .004), *latch((p + n * .008 + V((.12, 0, .08)), n)), *latch((p + n * .008 + V((-.12, 0, .08)), n))]
@@ -1041,10 +1042,6 @@ def cone_disc(which):
     return [K.loft([ring(r) for r in (1.75, 4.0, 6.6, D.ROTOR_R)], cap=False)]
 
 
-def rest_z(which, r, az):
-    pass
-
-
 # ---------------------------------------------------------------- landing gear
 SINK = .008                                        # tyres settle this much into the ground
 TWIN, REAR_LEG_Y, TRAIL = .19, 1.52, .10
@@ -1134,7 +1131,7 @@ def gear_front():
     for a in (45, -45, 135, -135):                                  # upper braces inside the well
         d = R3(a, "Z") @ V((1, 0, 0))
         fixed.append(cyl(c + d * .06 + Z * .60, c + d * .13 + Z * .72, .014, seg=10, mat=0))
-    fixed += [cyl(c + V((0, .062, .37)), c + V((0, .078, .37)), .010, seg=8, mat=BARE), box(c + V((0, .060, .50)), (.040, .010, .055), .002, DARK)]
+    fixed += [cyl(c + V((0, .050, .37)), c + V((0, .078, .37)), .010, seg=8, mat=BARE), box(c + V((0, .060, .50)), (.040, .010, .055), .002, DARK)]
     leg = [cyl(c + Z * .05, c + Z * .46, .0435, seg=28, mat=BARE, bev=.002), lathe([(0, -.062), (.050, -.062), (.060, -.052), (.062, .040), (.052, .066), (.0445, .078), (0, .078)], c, Z, 28, 0),
            cyl(c - V((0, .105, 0)), c + V((0, .105, 0)), .047, seg=24, mat=0), cyl(c - V((0, .255, 0)), c + V((0, .255, 0)), .027, seg=18, mat=BARE), box(B + V((.035, 0, 0)), (.055, .080, .050), .010, 0), cyl(B - V((0, .055, 0)), B + V((0, .055, 0)), .018, seg=16, mat=0),
            box(c + V((.05, 0, -.045)), (.05, .05, .03), .006, DARK), K.pipe([c + V((.06, 0, -.055)), c + V((.095, 0, -.075)), c + V((.095, 0, -.035)), c + V((.062, 0, -.03))], .007, 8, DARK)]
@@ -1301,7 +1298,7 @@ def nose_fittings(S):
         p, n = S.side(5.55, 1.13, s)
         o += [pad((p, n), .17, .17, .008, .003), cyl(p, p + n * .055, .060, .052, seg=26, mat=0, bev=.006), cyl(p + n * .05, p + n * .072, .040, seg=22, mat=DARK), K.ellipsoid(p + n * .066, (.030, .030, .030), 14, SCREEN)]
     # Tow and picket eye, hatch latches on the nose
-    p, n = S.cast((8.4, 0, 9), (-.6, 0, -1)) if False else S.top(7.50, 0)
+    p, n = S.top(7.50, 0)
     o += [lathe([(.055, -.004), (.055, .003), (.040, .006), (0, .004)], p, n, 24, DARK), K.pipe([p + V((-.022, 0, 0)), p + V((-.018, 0, .035)), p + V((.018, 0, .030)), p + V((.022, 0, -.005))], .007, 8, BARE)]
     for y in (.21, -.21):
         o += latch(S.top(7.62, y), (1, 0, 0), .06, .026) + latch(S.top(7.36, y), (1, 0, 0), .06, .026)
@@ -1365,7 +1362,7 @@ def fittings(m, S, pods, skins):
     fwd += [pillow(S.top(3.55, .40)[0], (.46, .15, .13), 2.4, 0, R3(0, "Z"), 26), pillow(S.top(3.35, -.50)[0], (.20, .20, .12), 2.3, 0, None, 24)]
     mid += fin_antenna(S.top(-.35, -.48), .27, .24, .10, rod=.62, d=(0, -.12, 1)) + fin_antenna(S.top(1.10, .52), .20, .20, .5)
     p, n = S.top(1.55, -.50)
-    mid += [lathe([(.055, -.01), (.055, .008), (.030, .030), (.018, .045), (0, .045)], p, (0, 0, 1), 20, DARK), cyl(p + V((0, 0, .04)), p + V((-.02, 0, .34)), .010, .006, seg=10, mat=DARK), pillow(S.top(-1.55, .50)[0], (.24, .24, .12), 2.3, WHITE if False else 0, None, 24),
+    mid += [lathe([(.055, -.01), (.055, .008), (.030, .030), (.018, .045), (0, .045)], p, (0, 0, 1), 20, DARK), cyl(p + V((0, 0, .04)), p + V((-.02, 0, .34)), .010, .006, seg=10, mat=DARK), pillow(S.top(-1.55, .50)[0], (.24, .24, .12), 2.3, 0, None, 24),
             pillow(S.top(.45, -.56)[0], (.30, .13, .15), 2.6, DARK, None, 22), pillow(S.top(2.0, .62)[0], (.34, .12, .11), 2.3, 0, R3(-3, "Z"), 22)]
     # Belly: blade antennas, altimeter horns, beacon, drain masts, hatch latches
     fwd += fin_antenna(S.under(6.30, 0), .24, .26, .55, rod=.42) + fin_antenna(S.under(5.25, .22), .34, .30, .20, rod=.50) + fin_antenna(S.under(5.25, -.22), .34, .30, .20) + fin_antenna(S.under(3.55, .30), .20, .17, .12) + fin_antenna(S.under(3.15, -.34), .20, .22, .12)
@@ -1379,7 +1376,7 @@ def fittings(m, S, pods, skins):
     mid += hinge(S.under(-.505, .25), .12, up=(0, 1, 0)) + hinge(S.under(-.505, -.25), .12, up=(0, 1, 0))
     aft += [K.pipe([S.under(-3.6, y)[0] + V((0, 0, .01)), S.under(-3.6, y)[0] - V((.0, 0, .09)), S.under(-3.6, y)[0] - V((.05, 0, .13))], .013, 10, BARE) for y in (.4, -.55)]
     # Teardrop heater vent on the left, forward
-    p, n = S.side(4.02, 1.62, 1) if False else S.side(4.72, 1.36, 1)
+    p, n = S.side(4.72, 1.36, 1)
     fwd += [K.loft([[(p.x + a, p.y - .012 + max(.001, w) * math.cos(q), p.z + max(.001, h) * math.sin(q)) for q in np.linspace(0, math.tau, 21)[:-1]] for a, w, h in ((.17, .002, .002), (.150, .040, .028), (.10, .066, .046), (.02, .080, .055), (-.08, .070, .050), (-.17, .040, .034), (-.23, .002, .002))]), cyl((p.x - .13, p.y + .05, p.z), (p.x - .16, p.y + .058, p.z), .020, seg=14, mat=SEAL)]
     # External-power receptacle doors
     fwd += [pad(S.side(4.02, 2.32, -1), .22, .20, .004, .002), *latch(S.side(4.02, 2.36, -1))]
@@ -1622,7 +1619,7 @@ def collision(m):
 def clips(m):
     """Proposed animations of the outside. Rotor angles stay whole multiples of 120 degrees at every loop end, below 60 degrees a frame."""
     q = rig.ramp
-    fast = 45.0 * 30 if False else 1350.0                             # degrees a second at flight speed (225 rpm), 45 degrees a frame
+    fast = 1350.0                             # degrees a second at flight speed (225 rpm), 45 degrees a frame
 
     def spin_up(T):                                                    # smooth acceleration that ends exactly at flight speed; whole turns
         n = round(fast * T / 2 / 120) * 120
@@ -1837,7 +1834,6 @@ def paint_shell(c):
     for y in (.25, -.25):
         c.plane(ahead[c.P[ahead, 2] < 2.42], "y", [y], rivets=.034, inset=.012)
     c.plane(ahead[(np.abs(c.P[ahead, 1]) > .25) & (c.P[ahead, 2] < 2.2)], "z", [1.86], seam=False, rivets=.036)
-    c.plane(nose, "z", [1.70], rivets=.036, inset=.012) if False else None
     c.plane(nose[np.abs(c.P[nose, 1]) < .30], "z", [1.62], rivets=.036, inset=.012)
     s_ = lambda j: c.P[j, 0] + LEAN * (c.P[j, 2] - LEAN_Z)
     under = nose[(c.P[nose, 2] < 1.42)]
@@ -1972,15 +1968,14 @@ def paint_marks(c):
         x = 5.76
         c.image(both, arr if s < 0 else arr[:, ::-1], (x if s < 0 else 5.72, 1.70 if s < 0 else 1.76), (.30, .105), v, YEL, .9, .6)
         c.text(both, "RESCUE", (5.755 if s < 0 else 5.735, 1.70 if s < 0 else 1.76), .038, v, lin("191a17"))
-        c.text(both, ["EXIT RELEASE", "PULL HANDLE", "PUSH DOOR"], (5.76, 2.11), .066, v)
-        c.text(door, ["PULL TO", "OPEN"], (6.10, 2.150), .026, v) if False else None
-        c.text(both, ["DANGER", "ROTOR DROOPS", "KEEP LOW"], (5.66, 2.60), .062, v, WARN)
+        c.text(both, ["EXIT RELEASE", "PULL HANDLE", "PUSH DOOR"], (5.75, 2.11), .036, v)
+        c.text(both, ["DANGER", "ROTOR DROOPS", "KEEP LOW"], (5.66, 2.60), .036, v, WARN)
         c.text(both, ["US ARMY CH-47F", SERIAL, "FUEL JP-8"], (6.12, 1.285), .056, v)
         c.text(both, ["STATIC PORT", "KEEP CLEAR"], (6.64, 1.095), .024, v)
         c.text(both, ["JACK", "POINT"], (3.92 if s > 0 else 3.72, 2.30), .040, v)
         for x in (4.0, 1.6, -.9, -3.9):
             c.text(both, ["GROUND HERE"], (x, 2.135), .017, v)
-        c.image(both, tri, (-6.22, 2.75), (.11, .10), v, WARN, .95, .55), c.text(both, ["DANGER", "FLARES", "NO TOUCH"], (-6.22, 2.62), .066, v, WARN)
+        c.image(both, tri, (-6.22, 2.755), (.11, .10), v, WARN, .95, .55), c.text(both, ["DANGER", "FLARES", "NO TOUCH"], (-6.22, 2.61), .038, v, WARN)
         c.text(both, ["DRAIN", "DAILY"], (-3.95, 2.40), .035, v)
         # Fuel pods
         for x in (3.02, .92, -2.42):
@@ -2013,7 +2008,7 @@ def paint_rotor(c):
         for k in (40, 220):
             d = V(u) * math.cos(math.radians(k)) + V(w) * math.sin(math.radians(k))
             up = -d
-            c.image(i, __import__("fc.lettering", fromlist=["render"]).render("NO STEP")[0], (0, 0), (.20, .035), (h + a * -.262 + d * .455, a.cross(-d) * -1 if False else (-d).cross(a), -d), lin("b9b9b2"), .8, .6)
+            c.image(i, lettering.render("NO STEP")[0], (0, 0), (.20, .035), (h + a * -.262 + d * .455, (-d).cross(a), -d), lin("b9b9b2"), .8, .6)
         for b in (1, 2, 3):
             j = c.at(f"Blade_{which}_{b}", mat="blade")
             if not len(j):

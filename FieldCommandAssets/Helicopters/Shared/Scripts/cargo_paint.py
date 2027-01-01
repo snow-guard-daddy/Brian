@@ -590,7 +590,7 @@ def forged(c, g):
     fill(c, g, g.p["col"], .52, 0, m)
     c.h[g.i] += .0004 * (fbm(g.q, 180, 3, 3) - .5)
     mul(c, g.i, .86 + .26 * fbm(g.q, 26, 3, 2))
-    c.blend(g.i, lin("8a8780"), .85 * np.clip(g.edge + smooth(.62, .72, fbm(g.q, 38, 4, 7)), 0, 1) * m, .38, .95)
+    c.blend(g.i, lin("8a8780"), .80 * np.clip(.30 * g.edge * smooth(.45, .60, fbm(g.q, 50, 3, 3)) + smooth(.60, .68, fbm(g.q, 38, 4, 7)), 0, 1) * m, .38, .95)
     c.blend(g.i, lin("55351f"), .4 * smooth(.62, .76, fbm(g.q, 55, 4, 9)) * m, .82, .1)
 
 
