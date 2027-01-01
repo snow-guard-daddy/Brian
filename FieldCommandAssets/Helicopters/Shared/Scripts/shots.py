@@ -70,10 +70,12 @@ CH47 = {
 CARGO = {}
 for _i, _r in enumerate(("ConstructionMaterials", "Steel", "Aluminum", "Food", "Oil", "Fuel", "Electronics")):
     _y = -3.4 * _i
-    CARGO[f"{_i + 1:02d}_{_r}"] = dict(cam=(9.4, _y + 7.6, 2.7), at=(3.3, _y, .65), mm=44, config=_r)
-    CARGO[f"{_i + 8:02d}_{_r}_Sling"] = dict(cam=(9.2 + 4.6, _y + 4.4, 2.1), at=(9.2, _y, 1.95), mm=46, config=_r)
-CARGO["15_Equipment"] = dict(cam=(9.0, -34, 5.4), at=(4.2, -26, .3), mm=40, config="Equipment")
-CARGO["16_All"] = dict(cam=(22, 9, 9.5), at=(4.6, -11, .4), mm=40, config="All")
+    CARGO[f"{_i + 1:02d}_{_r}"] = dict(cam=(8.3, _y + 6.2, 2.4), at=(3.75, _y, .50), mm=39, config=_r)
+    CARGO[f"{_i + 8:02d}_{_r}_Sling"] = dict(cam=(9.2 + 5.2, _y + 4.0, 1.9), at=(9.2, _y, 1.95), mm=42, config=_r)
+CARGO["15_Equipment"] = dict(cam=(12.6, -2.6, 4.6), at=(4.7, 6.9, .45), mm=36, config="Equipment")
+CARGO["17_Ratchet_Strap"] = dict(cam=(5.3, 12.9, 1.1), at=(3.95, 11.2, .03), mm=34, config="Equipment")
+CARGO["18_Chain_Binder"] = dict(cam=(8.3, 12.7, 1.0), at=(7.5, 11.2, .03), mm=32, config="Equipment")
+CARGO["16_All"] = dict(cam=(20, 6, 8), at=(5.6, -8.0, .2), mm=32, config="All")
 _L = [("mh6", "Transport", (9.5, 13.0, 0, 0)), ("ah6", "Mixed", (9.5, -13.0, 0, 0))]
 COMPARE = {"All_Three_Same_Scale": dict(asset="ch47", cam=(33, 0, 6.0), at=(0, 0, 2.2), mm=34, extra=_L, figures=[((11.5, 9.6, 0, 0), "stand"), ((11.5, -9.6, 0, 0), "stand"), ((11.5, 3.0, 0, 0), "stand")], aspect=.46, **B),
            "All_Three_Side": dict(asset="ch47", cam=(0, 90, 2.9), at=(-1.0, 0, 2.9), ortho=54, sun=290, extra=[("mh6", "Transport", (18.5, 0, 0, 0)), ("ah6", "Mixed", (-20.5, 0, 0, 0))], aspect=.27, **B)}
