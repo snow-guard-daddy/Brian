@@ -1,0 +1,81 @@
+Name,ParentBone,X_cm,Y_cm,Z_cm,Roll,Pitch,Yaw,RelX_cm,RelY_cm,RelZ_cm,RelRoll,RelPitch,RelYaw,Purpose
+Door_Left_Mount,Door_Left,98.5,-62.616,135.0,0.0,0.0,0.0,0.0,-0.0,0.0,-90.0,90.0,0.0,Left door hinge: the door module attaches here and swings with the bone
+Door_Left_Rear_Mount,Door_Left_Rear,2.6,-70.619,135.0,0.0,0.0,0.0,0.0,-0.0,0.0,-90.0,90.0,0.0,Left rear door hinge: the door module attaches here and swings with the bone
+Door_Right_Mount,Door_Right,98.5,62.616,135.0,0.0,0.0,0.0,0.0,-0.0,-0.0,-90.0,90.0,0.0,Right door hinge: the door module attaches here and swings with the bone
+Door_Right_Rear_Mount,Door_Right_Rear,2.6,70.619,135.0,0.0,0.0,0.0,0.0,-0.0,0.0,-90.0,90.0,0.0,Right rear door hinge: the door module attaches here and swings with the bone
+WireCutter_Mount,Fuselage,130.0,-0.0,68.0,0.0,0.0,0.0,0.0,-130.0,-62.0,0.0,0.0,-90.0,Lower wire-strike cutter under the nose
+NavLight_L,Fuselage,-83.5,-61.139,105.0,0.0,0.0,-90.0,-61.139,83.5,-25.0,0.0,0.0,180.0,Red navigation light
+NavLight_R,Fuselage,-83.5,61.139,105.0,0.0,0.0,90.0,61.139,83.5,-25.0,0.0,0.0,0.0,Green navigation light
+NavLight_Tail,Fuselage,-493.0,-0.0,290.0,0.0,0.0,180.0,0.0,493.0,160.0,0.0,0.0,90.0,White tail light
+AntiCollision_Tail,Fuselage,-458.5,-0.0,143.0,0.0,0.0,180.0,0.0,458.5,13.0,0.0,0.0,90.0,Red flashing beacon
+LandingLight,Fuselage,190.0,-0.0,97.0,0.0,-12.0,0.0,0.0,-190.0,-33.0,0.0,-12.0,-90.0,"Landing light beam origin, pointing forward and down"
+Engine_Exhaust,Fuselage,-190.0,-0.0,117.0,0.0,0.0,180.0,0.0,190.0,-13.0,0.0,0.0,90.0,"Exhaust heat haze and smoke, pointing aft"
+Engine_Intake,Fuselage,30.0,-0.0,215.0,0.0,0.0,0.0,0.0,-30.0,85.0,0.0,0.0,-90.0,Air intake
+RotorWash,Root,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,0.0,0.0,-90.0,"Rotor wash dust, on the ground under the main rotor"
+Audio_Rotor_Main,Fuselage,0.0,-0.0,250.0,0.0,0.0,0.0,0.0,-0.0,120.0,0.0,0.0,-90.0,Main rotor sound
+Audio_Rotor_Tail,Fuselage,-495.0,-34.0,186.0,0.0,0.0,0.0,-34.0,495.0,56.0,0.0,0.0,-90.0,Tail rotor sound
+Audio_Engine,Fuselage,-110.0,-0.0,125.0,0.0,0.0,0.0,0.0,110.0,-5.0,0.0,0.0,-90.0,Engine sound
+Audio_Cockpit,Fuselage,50.0,-0.0,160.0,0.0,0.0,0.0,0.0,-50.0,30.0,0.0,0.0,-90.0,Cockpit interior sound
+ThirdPersonCamera,Root,-950.0,-0.0,420.0,0.0,-12.0,0.0,0.0,950.0,420.0,0.0,-12.0,-90.0,Reference position for the chase camera
+SkidContact_FL,Root,150.0,-96.0,0.0,0.0,0.0,0.0,-96.0,-150.0,0.0,0.0,0.0,-90.0,Skid ground contact
+SkidContact_FR,Root,150.0,96.0,0.0,0.0,0.0,0.0,96.0,-150.0,0.0,0.0,0.0,-90.0,Skid ground contact
+SkidContact_RL,Root,-60.0,-96.0,0.0,0.0,0.0,0.0,-96.0,60.0,0.0,0.0,0.0,-90.0,Skid ground contact
+SkidContact_RR,Root,-60.0,96.0,0.0,0.0,0.0,0.0,96.0,60.0,0.0,0.0,0.0,-90.0,Skid ground contact
+Maintenance_Engine,Root,-145.0,-95.0,0.0,0.0,0.0,90.0,-95.0,145.0,0.0,0.0,0.0,0.0,"Standing point for engine work, facing the engine door"
+Maintenance_Rotor,Root,-35.0,-95.0,0.0,0.0,0.0,90.0,-95.0,35.0,0.0,0.0,0.0,0.0,Standing point for rotor head work
+Maintenance_TailRotor,Root,-495.0,-125.0,0.0,0.0,0.0,90.0,-125.0,495.0,0.0,0.0,0.0,0.0,Standing point at the tail rotor
+Maintenance_Fuel,Root,-95.0,115.0,0.0,0.0,0.0,-90.0,115.0,95.0,0.0,0.0,0.0,180.0,"Refuelling point, right side"
+Seat_Pilot_Mount,Fuselage,3.2,33.0,96.0,0.0,0.0,0.0,33.0,-3.2,-34.0,0.0,0.0,-90.0,Pilot seat hangs here: on the guide tubes of the bulkhead
+Pilot,Fuselage,37.2,33.0,110.5,0.0,0.0,0.0,33.0,-37.2,-19.5,0.0,0.0,-90.0,"Pilot hip point, facing forward"
+PilotCamera,Fuselage,47.0,33.0,180.0,0.0,0.0,0.0,33.0,-47.0,50.0,0.0,0.0,-90.0,Pilot first-person eye point
+Pilot_Entry,Root,55.0,135.0,0.0,0.0,0.0,-90.0,135.0,-55.0,0.0,0.0,0.0,180.0,"Standing point outside the pilot door, facing the seat"
+Pilot_Exit,Root,45.0,145.0,0.0,0.0,0.0,90.0,145.0,-45.0,0.0,0.0,0.0,0.0,"Where the pilot stands after leaving, facing away"
+PilotHand_Cyclic,Control_Cyclic,67.8,33.0,125.0,0.0,0.0,0.0,-1.2,-0.0,40.0,0.0,0.0,0.0,Pilot right hand on the stick grip
+PilotHand_Collective,Control_Collective,43.0,6.8,102.3,0.0,17.0,0.0,-34.5,-0.0,11.8,0.0,17.0,-180.0,Pilot left hand on the twist grip
+PilotFoot_L,Pedal_Left,111.5,25.0,96.5,0.0,34.0,0.0,-3.5,-0.0,9.1,0.0,34.0,0.0,Pilot left foot on the pedal
+PilotFoot_R,Pedal_Right,111.5,38.0,96.5,0.0,34.0,0.0,-3.5,-0.0,9.1,0.0,34.0,0.0,Pilot right foot on the pedal
+Seat_Copilot_Mount,Fuselage,3.2,-33.0,96.0,0.0,0.0,0.0,-33.0,-3.2,-34.0,0.0,0.0,-90.0,Copilot seat hangs here: on the guide tubes of the bulkhead
+Copilot,Fuselage,37.2,-33.0,110.5,0.0,0.0,0.0,-33.0,-37.2,-19.5,0.0,0.0,-90.0,"Copilot hip point, facing forward"
+CopilotCamera,Fuselage,47.0,-33.0,180.0,0.0,0.0,0.0,-33.0,-47.0,50.0,0.0,0.0,-90.0,Copilot first-person eye point
+Copilot_Entry,Root,55.0,-135.0,0.0,0.0,0.0,90.0,-135.0,-55.0,0.0,0.0,0.0,0.0,"Standing point outside the copilot door, facing the seat"
+Copilot_Exit,Root,45.0,-145.0,0.0,0.0,0.0,-90.0,-145.0,-45.0,0.0,0.0,0.0,180.0,"Where the copilot stands after leaving, facing away"
+CopilotHand_Cyclic,Control_Cyclic_Copilot,67.8,-33.0,125.0,0.0,0.0,0.0,-1.2,-0.0,40.0,0.0,0.0,0.0,Copilot right hand on the stick grip
+CopilotHand_Collective,Control_Collective_Copilot,43.0,-59.1,106.3,0.0,17.0,0.0,-34.5,-0.0,11.8,0.0,17.0,-180.0,Copilot left hand on the twist grip
+CopilotFoot_L,Pedal_Left_Copilot,111.5,-38.0,96.5,0.0,34.0,0.0,-3.5,-0.0,9.1,0.0,34.0,0.0,Copilot left foot on the pedal
+CopilotFoot_R,Pedal_Right_Copilot,111.5,-25.0,96.5,0.0,34.0,0.0,-3.5,-0.0,9.1,0.0,34.0,0.0,Copilot right foot on the pedal
+Bench_Rear_Mount,Fuselage,-78.0,-0.0,106.0,0.0,0.0,0.0,0.0,78.0,-24.0,0.0,0.0,-90.0,"Folding rear bench, hinged on the aft wall"
+PanelLight,Fuselage,93.0,-0.0,148.5,0.0,-60.0,0.0,0.0,-93.0,18.5,0.0,-60.0,-90.0,"Soft light under the glare shield, shining down the instrument panel"
+CabinLight,Fuselage,-40.0,-0.0,190.0,180.0,-90.0,-180.0,0.0,40.0,60.0,-180.0,-90.0,90.0,"Rear cabin dome light, shining down"
+Cabin_Interact_Console,Fuselage,80.0,-0.0,112.0,0.0,0.0,180.0,0.0,-80.0,-18.0,0.0,0.0,90.0,Avionics and radios
+Cabin_Interact_Overhead,Fuselage,72.0,-0.0,190.0,0.0,0.0,180.0,0.0,-72.0,60.0,0.0,0.0,90.0,Start switches and circuit breakers
+Cabin_Interact_Ammo,Fuselage,-34.0,-0.0,80.0,0.0,0.0,0.0,0.0,34.0,-50.0,0.0,0.0,-90.0,Clear floor between the tie-downs: ammunition boxes or cargo
+Cabin_Seat_L,Fuselage,-57.0,-24.0,119.0,0.0,0.0,0.0,-24.0,57.0,-11.0,0.0,0.0,-90.0,Passenger hip point on the rear bench
+Cabin_Seat_R,Fuselage,-57.0,24.0,119.0,0.0,0.0,0.0,24.0,57.0,-11.0,0.0,0.0,-90.0,Passenger hip point on the rear bench
+Bench_Left_Mount,Fuselage,4.0,-74.0,79.5,0.0,0.0,0.0,-74.0,-4.0,-50.5,0.0,0.0,-90.0,"Left external bench, or the equipment rack in its place"
+Passenger_Left_Front,Bench_Left,47.0,-95.5,85.0,0.0,0.0,-90.0,-21.5,-43.0,5.5,0.0,0.0,180.0,"Seated passenger, hip point on the cushion, facing outwards (left front)"
+Passenger_Left_Front_Camera,Bench_Left,47.0,-106.0,161.0,0.0,0.0,-90.0,-32.0,-43.0,81.5,0.0,0.0,180.0,Eye point of the seated passenger
+Passenger_Left_Front_Exit,Root,47.0,-178.0,0.0,0.0,0.0,-90.0,-178.0,-47.0,0.0,0.0,0.0,180.0,"Where the passenger stands after getting off, and boards from"
+Passenger_Left_Front_Feet,Bench_Left_Foot,47.0,-124.5,38.5,0.0,0.0,-90.0,-11.0,-43.0,-40.0,0.0,0.0,180.0,Foot rail
+Passenger_Left_Rear,Bench_Left,-39.0,-95.5,85.0,0.0,0.0,-90.0,-21.5,43.0,5.5,0.0,0.0,180.0,"Seated passenger, hip point on the cushion, facing outwards (left rear)"
+Passenger_Left_Rear_Camera,Bench_Left,-39.0,-106.0,161.0,0.0,0.0,-90.0,-32.0,43.0,81.5,0.0,0.0,180.0,Eye point of the seated passenger
+Passenger_Left_Rear_Exit,Root,-39.0,-178.0,0.0,0.0,0.0,-90.0,-178.0,39.0,0.0,0.0,0.0,180.0,"Where the passenger stands after getting off, and boards from"
+Passenger_Left_Rear_Feet,Bench_Left_Foot,-39.0,-124.5,38.5,0.0,0.0,-90.0,-11.0,43.0,-40.0,0.0,0.0,180.0,Foot rail
+Rack_Left_Load,Fuselage,4.0,-95.5,83.5,0.0,0.0,0.0,-95.5,-4.0,-46.5,0.0,0.0,-90.0,"Centre of the rack floor, 1.70 x .36 m"
+Armor_Left_Mount,Fuselage,56.0,-70.0,92.0,0.0,0.0,0.0,-70.0,-56.0,-38.0,0.0,0.0,-90.0,"Crew side armour panel, lower edge of the front door opening"
+Bench_Right_Mount,Fuselage,4.0,74.0,79.5,0.0,0.0,0.0,74.0,-4.0,-50.5,0.0,0.0,-90.0,"Right external bench, or the equipment rack in its place"
+Passenger_Right_Front,Bench_Right,47.0,95.5,85.0,0.0,0.0,90.0,21.5,-43.0,5.5,0.0,0.0,0.0,"Seated passenger, hip point on the cushion, facing outwards (right front)"
+Passenger_Right_Front_Camera,Bench_Right,47.0,106.0,161.0,0.0,0.0,90.0,32.0,-43.0,81.5,0.0,0.0,0.0,Eye point of the seated passenger
+Passenger_Right_Front_Exit,Root,47.0,178.0,0.0,0.0,0.0,90.0,178.0,-47.0,0.0,0.0,0.0,0.0,"Where the passenger stands after getting off, and boards from"
+Passenger_Right_Front_Feet,Bench_Right_Foot,47.0,124.5,38.5,0.0,0.0,90.0,11.0,-43.0,-40.0,0.0,0.0,0.0,Foot rail
+Passenger_Right_Rear,Bench_Right,-39.0,95.5,85.0,0.0,0.0,90.0,21.5,43.0,5.5,0.0,0.0,0.0,"Seated passenger, hip point on the cushion, facing outwards (right rear)"
+Passenger_Right_Rear_Camera,Bench_Right,-39.0,106.0,161.0,0.0,0.0,90.0,32.0,43.0,81.5,0.0,0.0,0.0,Eye point of the seated passenger
+Passenger_Right_Rear_Exit,Root,-39.0,178.0,0.0,0.0,0.0,90.0,178.0,39.0,0.0,0.0,0.0,0.0,"Where the passenger stands after getting off, and boards from"
+Passenger_Right_Rear_Feet,Bench_Right_Foot,-39.0,124.5,38.5,0.0,0.0,90.0,11.0,43.0,-40.0,0.0,0.0,0.0,Foot rail
+Rack_Right_Load,Fuselage,4.0,95.5,83.5,0.0,0.0,0.0,95.5,-4.0,-46.5,0.0,0.0,-90.0,"Centre of the rack floor, 1.70 x .36 m"
+Armor_Right_Mount,Fuselage,56.0,70.0,92.0,0.0,0.0,0.0,70.0,-56.0,-38.0,0.0,0.0,-90.0,"Crew side armour panel, lower edge of the front door opening"
+RopeBar_Mount,Fuselage,-38.0,-0.0,194.0,0.0,0.0,0.0,0.0,38.0,64.0,0.0,0.0,-90.0,Fast-rope bar across the cabin roof
+FastRope_Left,Fuselage,-38.0,-102.0,193.0,0.0,0.0,-90.0,-102.0,38.0,63.0,0.0,0.0,180.0,Rope hanging point
+FastRope_Right,Fuselage,-38.0,102.0,193.0,0.0,0.0,90.0,102.0,38.0,63.0,0.0,0.0,0.0,Rope hanging point
+Searchlight_Mount,Fuselage,102.0,-0.0,67.2,0.0,0.0,0.0,0.0,-102.0,-62.8,0.0,0.0,-90.0,Belly hard point under the nose
+Searchlight_Beam,Fuselage,114.0,-0.0,50.5,0.0,-8.0,0.0,0.0,-114.0,-79.5,0.0,-8.0,-90.0,Searchlight beam origin
+CabinStore_Mount,Fuselage,-40.0,-0.0,80.0,0.0,0.0,0.0,0.0,40.0,-50.0,0.0,0.0,-90.0,"Rear cabin floor, for stowage"

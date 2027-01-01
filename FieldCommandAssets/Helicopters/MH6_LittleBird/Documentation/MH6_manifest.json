@@ -1,0 +1,4209 @@
+{
+ "asset": "MH6",
+ "title": "MH-6 Little Bird",
+ "units": "Unreal: centimetres, X forward, Y right, Z up; rotations are roll, pitch, yaw in degrees",
+ "ground_stance_nose_up_deg": 0.0,
+ "dimensions_m": {
+  "Main rotor diameter": {
+   "value": 8.36,
+   "source": "Vertipedia MD 530F: 8.38 m (rounded to 8.36)",
+   "conf": "published"
+  },
+  "Tail rotor diameter": {
+   "value": 1.44,
+   "source": "MH-6M four-blade tail rotor, scaled from the MH-6 photo",
+   "conf": "estimate"
+  },
+  "Overall length, rotors turning": {
+   "value": 9.85,
+   "source": "GlobalAir MD 530F: 9.94 m; MH-6M listed 9.80 to 9.94 m",
+   "conf": "derived"
+  },
+  "Cabin width outside": {
+   "value": 1.42,
+   "source": "4 ft 6 in inside (GlobalAir) plus structure; matches the AH-6 front photo",
+   "conf": "derived"
+  },
+  "Height over rotor hub": {
+   "value": 2.62,
+   "source": "GlobalAir MD 530F: 2.67 m; MH-6M about 2.6 m",
+   "conf": "derived"
+  },
+  "Skid track": {
+   "value": 1.92,
+   "source": "measured from the AH-6 front photo",
+   "conf": "estimate"
+  },
+  "Blade chord": {
+   "value": 0.171,
+   "source": "Vertipedia MD 530F",
+   "conf": "published"
+  },
+  "Pilot eye point above the floor": {
+   "value": 1.0,
+   "source": "standard seated eye height for a 1.80 m pilot",
+   "conf": "derived"
+  },
+  "Multifunction display glass": {
+   "value": 0.2032,
+   "source": "6 by 8 inch display units",
+   "conf": "derived"
+  },
+  "External bench length": {
+   "value": 1.7999999999999998,
+   "source": "sized for two equipped soldiers side by side, checked with figures",
+   "conf": "estimate"
+  },
+  "Bench height above ground": {
+   "value": 0.815,
+   "source": "level with the door sill",
+   "conf": "estimate"
+  }
+ },
+ "bones": [
+  {
+   "name": "Root",
+   "parent": null,
+   "head_cm": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Fuselage",
+   "parent": "Root",
+   "head_cm": [
+    0.0,
+    -0.0,
+    130.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Rotor_Main",
+   "parent": "Fuselage",
+   "head_cm": [
+    0.0,
+    -0.0,
+    250.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Blade_Main_1",
+   "parent": "Rotor_Main",
+   "head_cm": [
+    13.0,
+    -0.0,
+    250.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Blade_Main_2",
+   "parent": "Rotor_Main",
+   "head_cm": [
+    6.5,
+    -11.258,
+    250.0
+   ],
+   "axis": [
+    0.5,
+    -0.866,
+    0.0
+   ]
+  },
+  {
+   "name": "Blade_Main_3",
+   "parent": "Rotor_Main",
+   "head_cm": [
+    -6.5,
+    -11.258,
+    250.0
+   ],
+   "axis": [
+    -0.5,
+    -0.866,
+    0.0
+   ]
+  },
+  {
+   "name": "Blade_Main_4",
+   "parent": "Rotor_Main",
+   "head_cm": [
+    -13.0,
+    -0.0,
+    250.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Blade_Main_5",
+   "parent": "Rotor_Main",
+   "head_cm": [
+    -6.5,
+    11.258,
+    250.0
+   ],
+   "axis": [
+    -0.5,
+    0.866,
+    0.0
+   ]
+  },
+  {
+   "name": "Blade_Main_6",
+   "parent": "Rotor_Main",
+   "head_cm": [
+    6.5,
+    11.258,
+    250.0
+   ],
+   "axis": [
+    0.5,
+    0.866,
+    0.0
+   ]
+  },
+  {
+   "name": "Swashplate_Fixed",
+   "parent": "Fuselage",
+   "head_cm": [
+    0.0,
+    -0.0,
+    223.5
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Swashplate_Rotating",
+   "parent": "Rotor_Main",
+   "head_cm": [
+    0.0,
+    -0.0,
+    227.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Rotor_Tail",
+   "parent": "Fuselage",
+   "head_cm": [
+    -495.0,
+    -34.0,
+    186.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Blade_Tail_1",
+   "parent": "Rotor_Tail",
+   "head_cm": [
+    -495.0,
+    -36.8,
+    191.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Blade_Tail_2",
+   "parent": "Rotor_Tail",
+   "head_cm": [
+    -495.0,
+    -36.8,
+    181.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "Blade_Tail_3",
+   "parent": "Rotor_Tail",
+   "head_cm": [
+    -490.904,
+    -31.2,
+    188.868
+   ],
+   "axis": [
+    0.8192,
+    0.0,
+    0.5736
+   ]
+  },
+  {
+   "name": "Blade_Tail_4",
+   "parent": "Rotor_Tail",
+   "head_cm": [
+    -499.096,
+    -31.2,
+    183.132
+   ],
+   "axis": [
+    -0.8192,
+    0.0,
+    -0.5736
+   ]
+  },
+  {
+   "name": "Door_Left",
+   "parent": "Fuselage",
+   "head_cm": [
+    98.5,
+    -62.616,
+    135.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Door_Left_Rear",
+   "parent": "Fuselage",
+   "head_cm": [
+    2.6,
+    -70.619,
+    135.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "EngineDoor_Left",
+   "parent": "Fuselage",
+   "head_cm": [
+    -120.0,
+    -43.0,
+    136.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Door_Right",
+   "parent": "Fuselage",
+   "head_cm": [
+    98.5,
+    62.616,
+    135.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Door_Right_Rear",
+   "parent": "Fuselage",
+   "head_cm": [
+    2.6,
+    70.619,
+    135.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "EngineDoor_Right",
+   "parent": "Fuselage",
+   "head_cm": [
+    -120.0,
+    43.0,
+    136.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Control_Cyclic",
+   "parent": "Fuselage",
+   "head_cm": [
+    69.0,
+    33.0,
+    85.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Control_Collective",
+   "parent": "Fuselage",
+   "head_cm": [
+    8.5,
+    6.8,
+    90.5
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pedal_Left",
+   "parent": "Fuselage",
+   "head_cm": [
+    115.0,
+    25.0,
+    87.4
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pedal_Right",
+   "parent": "Fuselage",
+   "head_cm": [
+    115.0,
+    38.0,
+    87.4
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Control_Cyclic_Copilot",
+   "parent": "Fuselage",
+   "head_cm": [
+    69.0,
+    -33.0,
+    85.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Control_Collective_Copilot",
+   "parent": "Fuselage",
+   "head_cm": [
+    8.5,
+    -59.1,
+    94.5
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pedal_Left_Copilot",
+   "parent": "Fuselage",
+   "head_cm": [
+    115.0,
+    -38.0,
+    87.4
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pedal_Right_Copilot",
+   "parent": "Fuselage",
+   "head_cm": [
+    115.0,
+    -25.0,
+    87.4
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Bench_Left",
+   "parent": "Fuselage",
+   "head_cm": [
+    4.0,
+    -74.0,
+    79.5
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Bench_Left_Stays",
+   "parent": "Bench_Left",
+   "head_cm": [
+    4.0,
+    -109.0,
+    77.5
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Bench_Left_Foot",
+   "parent": "Bench_Left",
+   "head_cm": [
+    4.0,
+    -113.5,
+    78.5
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Bench_Left_Grips",
+   "parent": "Bench_Left",
+   "head_cm": [
+    4.0,
+    -76.7,
+    82.7
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Bench_Right",
+   "parent": "Fuselage",
+   "head_cm": [
+    4.0,
+    74.0,
+    79.5
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Bench_Right_Stays",
+   "parent": "Bench_Right",
+   "head_cm": [
+    4.0,
+    109.0,
+    77.5
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Bench_Right_Foot",
+   "parent": "Bench_Right",
+   "head_cm": [
+    4.0,
+    113.5,
+    78.5
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Bench_Right_Grips",
+   "parent": "Bench_Right",
+   "head_cm": [
+    4.0,
+    76.7,
+    82.7
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "channels": {
+  "door_left": {
+   "drives": [
+    [
+     "Door_Left",
+     "rot",
+     -1
+    ]
+   ],
+   "min": 0,
+   "max": 105
+  },
+  "door_left_rear": {
+   "drives": [
+    [
+     "Door_Left_Rear",
+     "rot",
+     -1
+    ]
+   ],
+   "min": 0,
+   "max": 110
+  },
+  "engine_door_left": {
+   "drives": [
+    [
+     "EngineDoor_Left",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 100
+  },
+  "door_right": {
+   "drives": [
+    [
+     "Door_Right",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 105
+  },
+  "door_right_rear": {
+   "drives": [
+    [
+     "Door_Right_Rear",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 110
+  },
+  "engine_door_right": {
+   "drives": [
+    [
+     "EngineDoor_Right",
+     "rot",
+     -1
+    ]
+   ],
+   "min": 0,
+   "max": 100
+  },
+  "rotor": {
+   "drives": [
+    [
+     "Rotor_Main",
+     "rot",
+     1
+    ]
+   ],
+   "min": null,
+   "max": null
+  },
+  "rotor_tail": {
+   "drives": [
+    [
+     "Rotor_Tail",
+     "rot",
+     1
+    ]
+   ],
+   "min": null,
+   "max": null
+  },
+  "blade_pitch": {
+   "drives": [
+    [
+     "Blade_Main_1",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Main_2",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Main_3",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Main_4",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Main_5",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Main_6",
+     "rot",
+     1
+    ],
+    [
+     "Swashplate_Fixed",
+     "loc",
+     0.0017
+    ],
+    [
+     "Swashplate_Rotating",
+     "loc",
+     0.0017
+    ]
+   ],
+   "min": -2,
+   "max": 12
+  },
+  "tail_pitch": {
+   "drives": [
+    [
+     "Blade_Tail_1",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Tail_2",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Tail_3",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Tail_4",
+     "rot",
+     1
+    ]
+   ],
+   "min": -12,
+   "max": 20
+  },
+  "cyclic_pitch": {
+   "drives": [
+    [
+     "Control_Cyclic",
+     "rot",
+     1
+    ],
+    [
+     "Control_Cyclic_Copilot",
+     "rot",
+     1
+    ]
+   ],
+   "min": -11,
+   "max": 11
+  },
+  "cyclic_roll": {
+   "drives": [
+    [
+     "Control_Cyclic",
+     "rot",
+     1
+    ],
+    [
+     "Control_Cyclic_Copilot",
+     "rot",
+     1
+    ]
+   ],
+   "min": -10,
+   "max": 10
+  },
+  "collective": {
+   "drives": [
+    [
+     "Control_Collective",
+     "rot",
+     0.22
+    ],
+    [
+     "Control_Collective_Copilot",
+     "rot",
+     0.22
+    ]
+   ],
+   "min": 0,
+   "max": 100
+  },
+  "pedals": {
+   "drives": [
+    [
+     "Pedal_Left",
+     "rot",
+     -13
+    ],
+    [
+     "Pedal_Right",
+     "rot",
+     13
+    ],
+    [
+     "Pedal_Left_Copilot",
+     "rot",
+     -13
+    ],
+    [
+     "Pedal_Right_Copilot",
+     "rot",
+     13
+    ]
+   ],
+   "min": -1,
+   "max": 1
+  },
+  "bench_left_grips": {
+   "drives": [
+    [
+     "Bench_Left_Grips",
+     "rot",
+     -1
+    ]
+   ],
+   "min": 0,
+   "max": 80
+  },
+  "bench_left": {
+   "drives": [
+    [
+     "Bench_Left",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 86
+  },
+  "bench_left_stays": {
+   "drives": [
+    [
+     "Bench_Left_Stays",
+     "rot",
+     -1
+    ]
+   ],
+   "min": 0,
+   "max": -9.372092708579087
+  },
+  "bench_left_foot": {
+   "drives": [
+    [
+     "Bench_Left_Foot",
+     "rot",
+     -1
+    ]
+   ],
+   "min": 0,
+   "max": 93
+  },
+  "bench_right_grips": {
+   "drives": [
+    [
+     "Bench_Right_Grips",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 80
+  },
+  "bench_right": {
+   "drives": [
+    [
+     "Bench_Right",
+     "rot",
+     -1
+    ]
+   ],
+   "min": 0,
+   "max": 86
+  },
+  "bench_right_stays": {
+   "drives": [
+    [
+     "Bench_Right_Stays",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": -9.372092708579087
+  },
+  "bench_right_foot": {
+   "drives": [
+    [
+     "Bench_Right_Foot",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 93
+  }
+ },
+ "attach_points": [
+  {
+   "name": "Door_Left_Mount",
+   "bone": "Door_Left",
+   "use": "Left door hinge: the door module attaches here and swings with the bone",
+   "location_cm": [
+    98.5,
+    -62.616,
+    135.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    -90.0,
+    90.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Door_Left_Rear_Mount",
+   "bone": "Door_Left_Rear",
+   "use": "Left rear door hinge: the door module attaches here and swings with the bone",
+   "location_cm": [
+    2.6,
+    -70.619,
+    135.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    -90.0,
+    90.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Door_Right_Mount",
+   "bone": "Door_Right",
+   "use": "Right door hinge: the door module attaches here and swings with the bone",
+   "location_cm": [
+    98.5,
+    62.616,
+    135.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    -90.0,
+    90.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Door_Right_Rear_Mount",
+   "bone": "Door_Right_Rear",
+   "use": "Right rear door hinge: the door module attaches here and swings with the bone",
+   "location_cm": [
+    2.6,
+    70.619,
+    135.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    -90.0,
+    90.0,
+    0.0
+   ]
+  },
+  {
+   "name": "WireCutter_Mount",
+   "bone": "Fuselage",
+   "use": "Lower wire-strike cutter under the nose",
+   "location_cm": [
+    130.0,
+    -0.0,
+    68.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -130.0,
+    -62.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "NavLight_L",
+   "bone": "Fuselage",
+   "use": "Red navigation light",
+   "location_cm": [
+    -83.5,
+    -61.139,
+    105.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -61.139,
+    83.5,
+    -25.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "NavLight_R",
+   "bone": "Fuselage",
+   "use": "Green navigation light",
+   "location_cm": [
+    -83.5,
+    61.139,
+    105.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    61.139,
+    83.5,
+    -25.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "NavLight_Tail",
+   "bone": "Fuselage",
+   "use": "White tail light",
+   "location_cm": [
+    -493.0,
+    -0.0,
+    290.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    493.0,
+    160.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "AntiCollision_Tail",
+   "bone": "Fuselage",
+   "use": "Red flashing beacon",
+   "location_cm": [
+    -458.5,
+    -0.0,
+    143.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    458.5,
+    13.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "LandingLight",
+   "bone": "Fuselage",
+   "use": "Landing light beam origin, pointing forward and down",
+   "location_cm": [
+    190.0,
+    -0.0,
+    97.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -12.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -190.0,
+    -33.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -12.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Engine_Exhaust",
+   "bone": "Fuselage",
+   "use": "Exhaust heat haze and smoke, pointing aft",
+   "location_cm": [
+    -190.0,
+    -0.0,
+    117.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    190.0,
+    -13.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Engine_Intake",
+   "bone": "Fuselage",
+   "use": "Air intake",
+   "location_cm": [
+    30.0,
+    -0.0,
+    215.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -30.0,
+    85.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "RotorWash",
+   "bone": "Root",
+   "use": "Rotor wash dust, on the ground under the main rotor",
+   "location_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Audio_Rotor_Main",
+   "bone": "Fuselage",
+   "use": "Main rotor sound",
+   "location_cm": [
+    0.0,
+    -0.0,
+    250.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    120.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Audio_Rotor_Tail",
+   "bone": "Fuselage",
+   "use": "Tail rotor sound",
+   "location_cm": [
+    -495.0,
+    -34.0,
+    186.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -34.0,
+    495.0,
+    56.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Audio_Engine",
+   "bone": "Fuselage",
+   "use": "Engine sound",
+   "location_cm": [
+    -110.0,
+    -0.0,
+    125.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    110.0,
+    -5.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Audio_Cockpit",
+   "bone": "Fuselage",
+   "use": "Cockpit interior sound",
+   "location_cm": [
+    50.0,
+    -0.0,
+    160.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -50.0,
+    30.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "ThirdPersonCamera",
+   "bone": "Root",
+   "use": "Reference position for the chase camera",
+   "location_cm": [
+    -950.0,
+    -0.0,
+    420.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -12.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    950.0,
+    420.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -12.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "SkidContact_FL",
+   "bone": "Root",
+   "use": "Skid ground contact",
+   "location_cm": [
+    150.0,
+    -96.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -96.0,
+    -150.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "SkidContact_FR",
+   "bone": "Root",
+   "use": "Skid ground contact",
+   "location_cm": [
+    150.0,
+    96.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    96.0,
+    -150.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "SkidContact_RL",
+   "bone": "Root",
+   "use": "Skid ground contact",
+   "location_cm": [
+    -60.0,
+    -96.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -96.0,
+    60.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "SkidContact_RR",
+   "bone": "Root",
+   "use": "Skid ground contact",
+   "location_cm": [
+    -60.0,
+    96.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    96.0,
+    60.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Maintenance_Engine",
+   "bone": "Root",
+   "use": "Standing point for engine work, facing the engine door",
+   "location_cm": [
+    -145.0,
+    -95.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -95.0,
+    145.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Maintenance_Rotor",
+   "bone": "Root",
+   "use": "Standing point for rotor head work",
+   "location_cm": [
+    -35.0,
+    -95.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -95.0,
+    35.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Maintenance_TailRotor",
+   "bone": "Root",
+   "use": "Standing point at the tail rotor",
+   "location_cm": [
+    -495.0,
+    -125.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -125.0,
+    495.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Maintenance_Fuel",
+   "bone": "Root",
+   "use": "Refuelling point, right side",
+   "location_cm": [
+    -95.0,
+    115.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    115.0,
+    95.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Seat_Pilot_Mount",
+   "bone": "Fuselage",
+   "use": "Pilot seat hangs here: on the guide tubes of the bulkhead",
+   "location_cm": [
+    3.2,
+    33.0,
+    96.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    33.0,
+    -3.2,
+    -34.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Pilot",
+   "bone": "Fuselage",
+   "use": "Pilot hip point, facing forward",
+   "location_cm": [
+    37.2,
+    33.0,
+    110.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    33.0,
+    -37.2,
+    -19.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "PilotCamera",
+   "bone": "Fuselage",
+   "use": "Pilot first-person eye point",
+   "location_cm": [
+    47.0,
+    33.0,
+    180.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    33.0,
+    -47.0,
+    50.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Pilot_Entry",
+   "bone": "Root",
+   "use": "Standing point outside the pilot door, facing the seat",
+   "location_cm": [
+    55.0,
+    135.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    135.0,
+    -55.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Pilot_Exit",
+   "bone": "Root",
+   "use": "Where the pilot stands after leaving, facing away",
+   "location_cm": [
+    45.0,
+    145.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    145.0,
+    -45.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "PilotHand_Cyclic",
+   "bone": "Control_Cyclic",
+   "use": "Pilot right hand on the stick grip",
+   "location_cm": [
+    67.8,
+    33.0,
+    125.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -1.2,
+    -0.0,
+    40.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "PilotHand_Collective",
+   "bone": "Control_Collective",
+   "use": "Pilot left hand on the twist grip",
+   "location_cm": [
+    43.0,
+    6.8,
+    102.3
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    17.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -34.5,
+    -0.0,
+    11.8
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    17.0,
+    -180.0
+   ]
+  },
+  {
+   "name": "PilotFoot_L",
+   "bone": "Pedal_Left",
+   "use": "Pilot left foot on the pedal",
+   "location_cm": [
+    111.5,
+    25.0,
+    96.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -3.5,
+    -0.0,
+    9.1
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ]
+  },
+  {
+   "name": "PilotFoot_R",
+   "bone": "Pedal_Right",
+   "use": "Pilot right foot on the pedal",
+   "location_cm": [
+    111.5,
+    38.0,
+    96.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -3.5,
+    -0.0,
+    9.1
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Seat_Copilot_Mount",
+   "bone": "Fuselage",
+   "use": "Copilot seat hangs here: on the guide tubes of the bulkhead",
+   "location_cm": [
+    3.2,
+    -33.0,
+    96.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -33.0,
+    -3.2,
+    -34.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Copilot",
+   "bone": "Fuselage",
+   "use": "Copilot hip point, facing forward",
+   "location_cm": [
+    37.2,
+    -33.0,
+    110.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -33.0,
+    -37.2,
+    -19.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CopilotCamera",
+   "bone": "Fuselage",
+   "use": "Copilot first-person eye point",
+   "location_cm": [
+    47.0,
+    -33.0,
+    180.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -33.0,
+    -47.0,
+    50.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Copilot_Entry",
+   "bone": "Root",
+   "use": "Standing point outside the copilot door, facing the seat",
+   "location_cm": [
+    55.0,
+    -135.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -135.0,
+    -55.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Copilot_Exit",
+   "bone": "Root",
+   "use": "Where the copilot stands after leaving, facing away",
+   "location_cm": [
+    45.0,
+    -145.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -145.0,
+    -45.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "CopilotHand_Cyclic",
+   "bone": "Control_Cyclic_Copilot",
+   "use": "Copilot right hand on the stick grip",
+   "location_cm": [
+    67.8,
+    -33.0,
+    125.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -1.2,
+    -0.0,
+    40.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CopilotHand_Collective",
+   "bone": "Control_Collective_Copilot",
+   "use": "Copilot left hand on the twist grip",
+   "location_cm": [
+    43.0,
+    -59.1,
+    106.3
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    17.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -34.5,
+    -0.0,
+    11.8
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    17.0,
+    -180.0
+   ]
+  },
+  {
+   "name": "CopilotFoot_L",
+   "bone": "Pedal_Left_Copilot",
+   "use": "Copilot left foot on the pedal",
+   "location_cm": [
+    111.5,
+    -38.0,
+    96.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -3.5,
+    -0.0,
+    9.1
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CopilotFoot_R",
+   "bone": "Pedal_Right_Copilot",
+   "use": "Copilot right foot on the pedal",
+   "location_cm": [
+    111.5,
+    -25.0,
+    96.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -3.5,
+    -0.0,
+    9.1
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Bench_Rear_Mount",
+   "bone": "Fuselage",
+   "use": "Folding rear bench, hinged on the aft wall",
+   "location_cm": [
+    -78.0,
+    -0.0,
+    106.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    78.0,
+    -24.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "PanelLight",
+   "bone": "Fuselage",
+   "use": "Soft light under the glare shield, shining down the instrument panel",
+   "location_cm": [
+    93.0,
+    -0.0,
+    148.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -60.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -93.0,
+    18.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -60.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CabinLight",
+   "bone": "Fuselage",
+   "use": "Rear cabin dome light, shining down",
+   "location_cm": [
+    -40.0,
+    -0.0,
+    190.0
+   ],
+   "rotation_rpy_deg": [
+    180.0,
+    -90.0,
+    -180.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    40.0,
+    60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    -180.0,
+    -90.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Cabin_Interact_Console",
+   "bone": "Fuselage",
+   "use": "Avionics and radios",
+   "location_cm": [
+    80.0,
+    -0.0,
+    112.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -80.0,
+    -18.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Cabin_Interact_Overhead",
+   "bone": "Fuselage",
+   "use": "Start switches and circuit breakers",
+   "location_cm": [
+    72.0,
+    -0.0,
+    190.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -72.0,
+    60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Cabin_Interact_Ammo",
+   "bone": "Fuselage",
+   "use": "Clear floor between the tie-downs: ammunition boxes or cargo",
+   "location_cm": [
+    -34.0,
+    -0.0,
+    80.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    34.0,
+    -50.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cabin_Seat_L",
+   "bone": "Fuselage",
+   "use": "Passenger hip point on the rear bench",
+   "location_cm": [
+    -57.0,
+    -24.0,
+    119.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -24.0,
+    57.0,
+    -11.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cabin_Seat_R",
+   "bone": "Fuselage",
+   "use": "Passenger hip point on the rear bench",
+   "location_cm": [
+    -57.0,
+    24.0,
+    119.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    24.0,
+    57.0,
+    -11.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Bench_Left_Mount",
+   "bone": "Fuselage",
+   "use": "Left external bench, or the equipment rack in its place",
+   "location_cm": [
+    4.0,
+    -74.0,
+    79.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -74.0,
+    -4.0,
+    -50.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Passenger_Left_Front",
+   "bone": "Bench_Left",
+   "use": "Seated passenger, hip point on the cushion, facing outwards (left front)",
+   "location_cm": [
+    47.0,
+    -95.5,
+    85.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -21.5,
+    -43.0,
+    5.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_Left_Front_Camera",
+   "bone": "Bench_Left",
+   "use": "Eye point of the seated passenger",
+   "location_cm": [
+    47.0,
+    -106.0,
+    161.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -32.0,
+    -43.0,
+    81.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_Left_Front_Exit",
+   "bone": "Root",
+   "use": "Where the passenger stands after getting off, and boards from",
+   "location_cm": [
+    47.0,
+    -178.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -178.0,
+    -47.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_Left_Front_Feet",
+   "bone": "Bench_Left_Foot",
+   "use": "Foot rail",
+   "location_cm": [
+    47.0,
+    -124.5,
+    38.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -11.0,
+    -43.0,
+    -40.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_Left_Rear",
+   "bone": "Bench_Left",
+   "use": "Seated passenger, hip point on the cushion, facing outwards (left rear)",
+   "location_cm": [
+    -39.0,
+    -95.5,
+    85.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -21.5,
+    43.0,
+    5.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_Left_Rear_Camera",
+   "bone": "Bench_Left",
+   "use": "Eye point of the seated passenger",
+   "location_cm": [
+    -39.0,
+    -106.0,
+    161.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -32.0,
+    43.0,
+    81.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_Left_Rear_Exit",
+   "bone": "Root",
+   "use": "Where the passenger stands after getting off, and boards from",
+   "location_cm": [
+    -39.0,
+    -178.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -178.0,
+    39.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_Left_Rear_Feet",
+   "bone": "Bench_Left_Foot",
+   "use": "Foot rail",
+   "location_cm": [
+    -39.0,
+    -124.5,
+    38.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -11.0,
+    43.0,
+    -40.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Rack_Left_Load",
+   "bone": "Fuselage",
+   "use": "Centre of the rack floor, 1.70 x .36 m",
+   "location_cm": [
+    4.0,
+    -95.5,
+    83.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -95.5,
+    -4.0,
+    -46.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Armor_Left_Mount",
+   "bone": "Fuselage",
+   "use": "Crew side armour panel, lower edge of the front door opening",
+   "location_cm": [
+    56.0,
+    -70.0,
+    92.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -70.0,
+    -56.0,
+    -38.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Bench_Right_Mount",
+   "bone": "Fuselage",
+   "use": "Right external bench, or the equipment rack in its place",
+   "location_cm": [
+    4.0,
+    74.0,
+    79.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    74.0,
+    -4.0,
+    -50.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Passenger_Right_Front",
+   "bone": "Bench_Right",
+   "use": "Seated passenger, hip point on the cushion, facing outwards (right front)",
+   "location_cm": [
+    47.0,
+    95.5,
+    85.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    21.5,
+    -43.0,
+    5.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_Right_Front_Camera",
+   "bone": "Bench_Right",
+   "use": "Eye point of the seated passenger",
+   "location_cm": [
+    47.0,
+    106.0,
+    161.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    32.0,
+    -43.0,
+    81.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_Right_Front_Exit",
+   "bone": "Root",
+   "use": "Where the passenger stands after getting off, and boards from",
+   "location_cm": [
+    47.0,
+    178.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    178.0,
+    -47.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_Right_Front_Feet",
+   "bone": "Bench_Right_Foot",
+   "use": "Foot rail",
+   "location_cm": [
+    47.0,
+    124.5,
+    38.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    11.0,
+    -43.0,
+    -40.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_Right_Rear",
+   "bone": "Bench_Right",
+   "use": "Seated passenger, hip point on the cushion, facing outwards (right rear)",
+   "location_cm": [
+    -39.0,
+    95.5,
+    85.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    21.5,
+    43.0,
+    5.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_Right_Rear_Camera",
+   "bone": "Bench_Right",
+   "use": "Eye point of the seated passenger",
+   "location_cm": [
+    -39.0,
+    106.0,
+    161.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    32.0,
+    43.0,
+    81.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_Right_Rear_Exit",
+   "bone": "Root",
+   "use": "Where the passenger stands after getting off, and boards from",
+   "location_cm": [
+    -39.0,
+    178.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    178.0,
+    39.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_Right_Rear_Feet",
+   "bone": "Bench_Right_Foot",
+   "use": "Foot rail",
+   "location_cm": [
+    -39.0,
+    124.5,
+    38.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    11.0,
+    43.0,
+    -40.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Rack_Right_Load",
+   "bone": "Fuselage",
+   "use": "Centre of the rack floor, 1.70 x .36 m",
+   "location_cm": [
+    4.0,
+    95.5,
+    83.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    95.5,
+    -4.0,
+    -46.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Armor_Right_Mount",
+   "bone": "Fuselage",
+   "use": "Crew side armour panel, lower edge of the front door opening",
+   "location_cm": [
+    56.0,
+    70.0,
+    92.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    70.0,
+    -56.0,
+    -38.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "RopeBar_Mount",
+   "bone": "Fuselage",
+   "use": "Fast-rope bar across the cabin roof",
+   "location_cm": [
+    -38.0,
+    -0.0,
+    194.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    38.0,
+    64.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "FastRope_Left",
+   "bone": "Fuselage",
+   "use": "Rope hanging point",
+   "location_cm": [
+    -38.0,
+    -102.0,
+    193.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -102.0,
+    38.0,
+    63.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "FastRope_Right",
+   "bone": "Fuselage",
+   "use": "Rope hanging point",
+   "location_cm": [
+    -38.0,
+    102.0,
+    193.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    102.0,
+    38.0,
+    63.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Searchlight_Mount",
+   "bone": "Fuselage",
+   "use": "Belly hard point under the nose",
+   "location_cm": [
+    102.0,
+    -0.0,
+    67.2
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -102.0,
+    -62.8
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Searchlight_Beam",
+   "bone": "Fuselage",
+   "use": "Searchlight beam origin",
+   "location_cm": [
+    114.0,
+    -0.0,
+    50.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -8.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -114.0,
+    -79.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -8.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CabinStore_Mount",
+   "bone": "Fuselage",
+   "use": "Rear cabin floor, for stowage",
+   "location_cm": [
+    -40.0,
+    -0.0,
+    80.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    40.0,
+    -50.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ ],
+ "modules": {
+  "Door_Left": {
+   "socket": "Door_Left_Mount",
+   "use": "Removable left front door",
+   "kind": "static"
+  },
+  "Door_Left_Rear": {
+   "socket": "Door_Left_Rear_Mount",
+   "use": "Removable left rear door",
+   "kind": "static"
+  },
+  "Door_Right": {
+   "socket": "Door_Right_Mount",
+   "use": "Removable right front door",
+   "kind": "static"
+  },
+  "Door_Right_Rear": {
+   "socket": "Door_Right_Rear_Mount",
+   "use": "Removable right rear door",
+   "kind": "static"
+  },
+  "WireCutter_Lower": {
+   "socket": "WireCutter_Mount",
+   "use": "Lower wire-strike cutter. Take it off when a sensor ball is fitted",
+   "kind": "static"
+  },
+  "Seat_Pilot": {
+   "socket": "Seat_Pilot_Mount",
+   "use": "Removable pilot seat with armour, struts and harness",
+   "kind": "static"
+  },
+  "Seat_Copilot": {
+   "socket": "Seat_Copilot_Mount",
+   "use": "Removable copilot seat with armour, struts and harness",
+   "kind": "static"
+  },
+  "Bench_Rear": {
+   "socket": "Bench_Rear_Mount",
+   "use": "Removable folding bench for two in the rear cabin",
+   "kind": "static"
+  },
+  "Bench_Left": {
+   "socket": "Bench_Left_Mount",
+   "use": "Two-man external bench with footrest, handholds and restraints. Folds up through its bones",
+   "kind": "static"
+  },
+  "Rack_Left": {
+   "socket": "Bench_Left_Mount",
+   "use": "Tubular cargo rack carried instead of the bench",
+   "kind": "static"
+  },
+  "Armor_Left": {
+   "socket": "Armor_Left_Mount",
+   "use": "Bolt-on ballistic side panel for the crew, used with the front doors off",
+   "kind": "static"
+  },
+  "Bench_Right": {
+   "socket": "Bench_Right_Mount",
+   "use": "Two-man external bench with footrest, handholds and restraints. Folds up through its bones",
+   "kind": "static"
+  },
+  "Rack_Right": {
+   "socket": "Bench_Right_Mount",
+   "use": "Tubular cargo rack carried instead of the bench",
+   "kind": "static"
+  },
+  "Armor_Right": {
+   "socket": "Armor_Right_Mount",
+   "use": "Bolt-on ballistic side panel for the crew, used with the front doors off",
+   "kind": "static"
+  },
+  "Rope_Bar": {
+   "socket": "RopeBar_Mount",
+   "use": "Fast-rope bar with a hanging point on both sides",
+   "kind": "static"
+  },
+  "Searchlight": {
+   "socket": "Searchlight_Mount",
+   "use": "Steerable infrared and white searchlight",
+   "kind": "static"
+  }
+ },
+ "configurations": {
+  "Transport": {
+   "modules": [
+    "Seat_Pilot",
+    "Seat_Copilot",
+    "WireCutter_Lower",
+    "Bench_Left",
+    "Bench_Right",
+    "Rope_Bar",
+    "Searchlight"
+   ],
+   "use": "Doors off, four soldiers on the external benches"
+  },
+  "Enclosed": {
+   "modules": [
+    "Seat_Pilot",
+    "Seat_Copilot",
+    "WireCutter_Lower",
+    "Door_Left",
+    "Door_Right",
+    "Door_Left_Rear",
+    "Door_Right_Rear"
+   ],
+   "use": "All doors fitted, no external kit"
+  },
+  "Utility": {
+   "modules": [
+    "Seat_Pilot",
+    "Seat_Copilot",
+    "WireCutter_Lower",
+    "Door_Left",
+    "Door_Right",
+    "Rack_Left",
+    "Bench_Right",
+    "Searchlight"
+   ],
+   "use": "Front doors on, cargo rack on the left and a bench on the right"
+  },
+  "Protected": {
+   "modules": [
+    "Seat_Pilot",
+    "Seat_Copilot",
+    "WireCutter_Lower",
+    "Bench_Left",
+    "Bench_Right",
+    "Armor_Left",
+    "Armor_Right",
+    "Searchlight"
+   ],
+   "use": "Transport with crew side armour"
+  }
+ },
+ "materials": {
+  "M_LittleBird_hull": {
+   "use": "Cabin shell, doors, nose, engine doors",
+   "folder": "Shared/Textures",
+   "files": [
+    "T_LittleBird_hull_BaseColor_Black.png",
+    "T_LittleBird_hull_BaseColor_DesertTan.png",
+    "T_LittleBird_hull_BaseColor_OliveDrab.png",
+    "T_LittleBird_hull_Emissive.png",
+    "T_LittleBird_hull_Mask.png",
+    "T_LittleBird_hull_Normal.png",
+    "T_LittleBird_hull_ORM.png",
+    "T_LittleBird_hull_Tint.png"
+   ],
+   "layout": "bce0f3d3c883",
+   "density_px_per_m": 648,
+   "size": 4096,
+   "covered": 0.569,
+   "painted": true,
+   "emissive": true
+  },
+  "M_LittleBird_tail": {
+   "use": "Boom, fins, tailplane, mast fairing, skids and struts",
+   "folder": "Shared/Textures",
+   "files": [
+    "T_LittleBird_tail_BaseColor_Black.png",
+    "T_LittleBird_tail_BaseColor_DesertTan.png",
+    "T_LittleBird_tail_BaseColor_OliveDrab.png",
+    "T_LittleBird_tail_Emissive.png",
+    "T_LittleBird_tail_Mask.png",
+    "T_LittleBird_tail_Normal.png",
+    "T_LittleBird_tail_ORM.png",
+    "T_LittleBird_tail_Tint.png"
+   ],
+   "layout": "bdb72474a660",
+   "density_px_per_m": 945,
+   "size": 4096,
+   "covered": 0.636,
+   "painted": true,
+   "emissive": true
+  },
+  "M_LittleBird_rotor": {
+   "use": "Main and tail rotor, hub, controls",
+   "folder": "Shared/Textures",
+   "files": [
+    "T_LittleBird_rotor_BaseColor.png",
+    "T_LittleBird_rotor_Normal.png",
+    "T_LittleBird_rotor_ORM.png"
+   ],
+   "layout": "72775045046f",
+   "density_px_per_m": 941,
+   "size": 4096,
+   "covered": 0.706,
+   "painted": false,
+   "emissive": false
+  },
+  "M_LittleBird_engine": {
+   "use": "Engine bay, exhaust and small hardware",
+   "folder": "Shared/Textures",
+   "files": [
+    "T_LittleBird_engine_BaseColor.png",
+    "T_LittleBird_engine_Normal.png",
+    "T_LittleBird_engine_ORM.png"
+   ],
+   "layout": "3e55f1950b36",
+   "density_px_per_m": 1152,
+   "size": 2048,
+   "covered": 0.697,
+   "painted": false,
+   "emissive": false
+  },
+  "M_LittleBird_cockpit": {
+   "use": "Cockpit and rear cabin: seats, controls, floor, bulkhead, inside of shell and doors",
+   "folder": "Shared/Textures",
+   "files": [
+    "T_LittleBird_cockpit_BaseColor.png",
+    "T_LittleBird_cockpit_Emissive.png",
+    "T_LittleBird_cockpit_Normal.png",
+    "T_LittleBird_cockpit_ORM.png"
+   ],
+   "layout": "3fbf50a1e7a2",
+   "density_px_per_m": 580,
+   "size": 4096,
+   "covered": 0.544,
+   "painted": false,
+   "emissive": true
+  },
+  "M_LittleBird_panel": {
+   "use": "Instrument panel, pedestal, overhead breakers: dials, displays, legends",
+   "folder": "Shared/Textures",
+   "files": [
+    "T_LittleBird_panel_BaseColor.png",
+    "T_LittleBird_panel_Emissive.png",
+    "T_LittleBird_panel_Normal.png",
+    "T_LittleBird_panel_ORM.png"
+   ],
+   "layout": "c355f09401d8",
+   "density_px_per_m": 1585,
+   "size": 4096,
+   "covered": 0.639,
+   "painted": false,
+   "emissive": true
+  },
+  "M_MH6_kit": {
+   "use": "Benches, racks, armour, rope bars, searchlight",
+   "folder": "MH6_LittleBird/Textures",
+   "files": [
+    "T_MH6_kit_BaseColor_Black.png",
+    "T_MH6_kit_BaseColor_DesertTan.png",
+    "T_MH6_kit_BaseColor_OliveDrab.png",
+    "T_MH6_kit_Emissive.png",
+    "T_MH6_kit_Mask.png",
+    "T_MH6_kit_Normal.png",
+    "T_MH6_kit_ORM.png",
+    "T_MH6_kit_Tint.png"
+   ],
+   "layout": "88e3434e4892",
+   "density_px_per_m": 734,
+   "size": 4096,
+   "covered": 0.574,
+   "painted": true,
+   "emissive": true
+  }
+ },
+ "clips": {
+  "Rotor_Startup": {
+   "seconds": 12,
+   "loop": false,
+   "use": "Standstill to full speed; ends in phase with Rotor_Operating"
+  },
+  "Rotor_Idle": {
+   "seconds": 1.3333333333333333,
+   "loop": true,
+   "use": "Ground idle loop, half speed"
+  },
+  "Rotor_Operating": {
+   "seconds": 1.2,
+   "loop": true,
+   "use": "Flight speed loop; pair with the blur meshes"
+  },
+  "Rotor_Shutdown": {
+   "seconds": 16,
+   "loop": false,
+   "use": "Full speed to standstill"
+  },
+  "Door_Left_Open": {
+   "seconds": 1,
+   "loop": false,
+   "use": "Left front door opens"
+  },
+  "Door_Left_Close": {
+   "seconds": 1,
+   "loop": false,
+   "use": "Left front door closes"
+  },
+  "Door_Left_Rear_Open": {
+   "seconds": 1,
+   "loop": false,
+   "use": "Left rear door opens"
+  },
+  "Door_Left_Rear_Close": {
+   "seconds": 1,
+   "loop": false,
+   "use": "Left rear door closes"
+  },
+  "Door_Right_Open": {
+   "seconds": 1,
+   "loop": false,
+   "use": "Right front door opens"
+  },
+  "Door_Right_Close": {
+   "seconds": 1,
+   "loop": false,
+   "use": "Right front door closes"
+  },
+  "Door_Right_Rear_Open": {
+   "seconds": 1,
+   "loop": false,
+   "use": "Right rear door opens"
+  },
+  "Door_Right_Rear_Close": {
+   "seconds": 1,
+   "loop": false,
+   "use": "Right rear door closes"
+  },
+  "EngineDoors_Open": {
+   "seconds": 1.5,
+   "loop": false,
+   "use": "Engine bay doors open for maintenance"
+  },
+  "Controls_Check": {
+   "seconds": 4,
+   "loop": false,
+   "use": "Cyclic circle, collective up and down, pedals left and right"
+  },
+  "Bench_Left_Fold": {
+   "seconds": 2,
+   "loop": false,
+   "use": "Left bench: footrest, stays and handholds swing in, then the bench folds up"
+  },
+  "Bench_Left_Deploy": {
+   "seconds": 2,
+   "loop": false,
+   "use": "Left bench comes down into use"
+  },
+  "Bench_Right_Fold": {
+   "seconds": 2,
+   "loop": false,
+   "use": "Right bench: footrest, stays and handholds swing in, then the bench folds up"
+  },
+  "Bench_Right_Deploy": {
+   "seconds": 2,
+   "loop": false,
+   "use": "Right bench comes down into use"
+  }
+ },
+ "export": {
+  "SK": [
+   "SK_MH6.fbx",
+   226935,
+   7
+  ],
+  "SK_LOD1": [
+   "SK_MH6_LOD1.fbx",
+   111098,
+   7
+  ],
+  "SK_LOD2": [
+   "SK_MH6_LOD2.fbx",
+   30854,
+   7
+  ],
+  "SK_LOD3": [
+   "SK_MH6_LOD3.fbx",
+   6992,
+   7
+  ],
+  "clips": {
+   "Rotor_Startup": {
+    "file": "A_MH6_Rotor_Startup.fbx",
+    "frames": 360,
+    "fps": 30,
+    "seconds": 12.0,
+    "loop": false,
+    "use": "Standstill to full speed; ends in phase with Rotor_Operating"
+   },
+   "Rotor_Idle": {
+    "file": "A_MH6_Rotor_Idle.fbx",
+    "frames": 40,
+    "fps": 30,
+    "seconds": 1.333,
+    "loop": true,
+    "use": "Ground idle loop, half speed"
+   },
+   "Rotor_Operating": {
+    "file": "A_MH6_Rotor_Operating.fbx",
+    "frames": 36,
+    "fps": 30,
+    "seconds": 1.2,
+    "loop": true,
+    "use": "Flight speed loop; pair with the blur meshes"
+   },
+   "Rotor_Shutdown": {
+    "file": "A_MH6_Rotor_Shutdown.fbx",
+    "frames": 480,
+    "fps": 30,
+    "seconds": 16.0,
+    "loop": false,
+    "use": "Full speed to standstill"
+   },
+   "Door_Left_Open": {
+    "file": "A_MH6_Door_Left_Open.fbx",
+    "frames": 30,
+    "fps": 30,
+    "seconds": 1.0,
+    "loop": false,
+    "use": "Left front door opens"
+   },
+   "Door_Left_Close": {
+    "file": "A_MH6_Door_Left_Close.fbx",
+    "frames": 30,
+    "fps": 30,
+    "seconds": 1.0,
+    "loop": false,
+    "use": "Left front door closes"
+   },
+   "Door_Left_Rear_Open": {
+    "file": "A_MH6_Door_Left_Rear_Open.fbx",
+    "frames": 30,
+    "fps": 30,
+    "seconds": 1.0,
+    "loop": false,
+    "use": "Left rear door opens"
+   },
+   "Door_Left_Rear_Close": {
+    "file": "A_MH6_Door_Left_Rear_Close.fbx",
+    "frames": 30,
+    "fps": 30,
+    "seconds": 1.0,
+    "loop": false,
+    "use": "Left rear door closes"
+   },
+   "Door_Right_Open": {
+    "file": "A_MH6_Door_Right_Open.fbx",
+    "frames": 30,
+    "fps": 30,
+    "seconds": 1.0,
+    "loop": false,
+    "use": "Right front door opens"
+   },
+   "Door_Right_Close": {
+    "file": "A_MH6_Door_Right_Close.fbx",
+    "frames": 30,
+    "fps": 30,
+    "seconds": 1.0,
+    "loop": false,
+    "use": "Right front door closes"
+   },
+   "Door_Right_Rear_Open": {
+    "file": "A_MH6_Door_Right_Rear_Open.fbx",
+    "frames": 30,
+    "fps": 30,
+    "seconds": 1.0,
+    "loop": false,
+    "use": "Right rear door opens"
+   },
+   "Door_Right_Rear_Close": {
+    "file": "A_MH6_Door_Right_Rear_Close.fbx",
+    "frames": 30,
+    "fps": 30,
+    "seconds": 1.0,
+    "loop": false,
+    "use": "Right rear door closes"
+   },
+   "EngineDoors_Open": {
+    "file": "A_MH6_EngineDoors_Open.fbx",
+    "frames": 45,
+    "fps": 30,
+    "seconds": 1.5,
+    "loop": false,
+    "use": "Engine bay doors open for maintenance"
+   },
+   "Controls_Check": {
+    "file": "A_MH6_Controls_Check.fbx",
+    "frames": 120,
+    "fps": 30,
+    "seconds": 4.0,
+    "loop": false,
+    "use": "Cyclic circle, collective up and down, pedals left and right"
+   },
+   "Bench_Left_Fold": {
+    "file": "A_MH6_Bench_Left_Fold.fbx",
+    "frames": 60,
+    "fps": 30,
+    "seconds": 2.0,
+    "loop": false,
+    "use": "Left bench: footrest, stays and handholds swing in, then the bench folds up"
+   },
+   "Bench_Left_Deploy": {
+    "file": "A_MH6_Bench_Left_Deploy.fbx",
+    "frames": 60,
+    "fps": 30,
+    "seconds": 2.0,
+    "loop": false,
+    "use": "Left bench comes down into use"
+   },
+   "Bench_Right_Fold": {
+    "file": "A_MH6_Bench_Right_Fold.fbx",
+    "frames": 60,
+    "fps": 30,
+    "seconds": 2.0,
+    "loop": false,
+    "use": "Right bench: footrest, stays and handholds swing in, then the bench folds up"
+   },
+   "Bench_Right_Deploy": {
+    "file": "A_MH6_Bench_Right_Deploy.fbx",
+    "frames": 60,
+    "fps": 30,
+    "seconds": 2.0,
+    "loop": false,
+    "use": "Right bench comes down into use"
+   }
+  },
+  "collision": {
+   "SM_MH6_Collision": {
+    "bone": "Root",
+    "pivot_ue_cm": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_MH6_Collision_00",
+      "part": "Floor",
+      "use": "Cabin floor and belly"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_01",
+      "part": "NosePan",
+      "use": "Nose"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_02",
+      "part": "Windscreen",
+      "use": "Upper glazing"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_03",
+      "part": "Roof",
+      "use": "Roof"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_04",
+      "part": "Post_L",
+      "use": "Post between the doors"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_05",
+      "part": "Strut_FL",
+      "use": "Skid strut"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_06",
+      "part": "Strut_RL",
+      "use": "Skid strut"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_07",
+      "part": "Skid_L",
+      "use": "Skid tube"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_08",
+      "part": "Post_R",
+      "use": "Post between the doors"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_09",
+      "part": "Strut_FR",
+      "use": "Skid strut"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_10",
+      "part": "Strut_RR",
+      "use": "Skid strut"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_11",
+      "part": "Skid_R",
+      "use": "Skid tube"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_12",
+      "part": "EngineBay",
+      "use": "Engine bay"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_13",
+      "part": "MastFairing",
+      "use": "Mast fairing"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_14",
+      "part": "BoomRoot",
+      "use": "Boom fairing"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_15",
+      "part": "Boom",
+      "use": "Tail boom"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_16",
+      "part": "FinUpper",
+      "use": "Upper fin"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_17",
+      "part": "FinLower",
+      "use": "Lower fin"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_18",
+      "part": "Tailplane",
+      "use": "Tailplane"
+     },
+     {
+      "name": "UCX_SM_MH6_Collision_19",
+      "part": "Mast",
+      "use": "Rotor mast and hub"
+     }
+    ]
+   }
+  },
+  "glb": {
+   "file": "mh6.glb",
+   "mb": 27.0
+  },
+  "modules": {
+   "SM_MH6_Door_Left": {
+    "module": "Door_Left",
+    "folder": "ModularParts",
+    "bone": "Door_Left",
+    "socket": "Door_Left_Mount",
+    "pivot_ue_cm": [
+     98.5,
+     -62.616,
+     135.0
+    ],
+    "size_cm": [
+     98.1,
+     34.9,
+     98.9
+    ],
+    "tris": [
+     8852,
+     3980,
+     1182
+    ],
+    "materials": [
+     "M_Glass",
+     "M_LittleBird_hull"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_Door_Left_Rear": {
+    "module": "Door_Left_Rear",
+    "folder": "ModularParts",
+    "bone": "Door_Left_Rear",
+    "socket": "Door_Left_Rear_Mount",
+    "pivot_ue_cm": [
+     2.6,
+     -70.619,
+     135.0
+    ],
+    "size_cm": [
+     83.2,
+     24.9,
+     93.6
+    ],
+    "tris": [
+     7716,
+     3472,
+     1024
+    ],
+    "materials": [
+     "M_Glass",
+     "M_LittleBird_hull"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_Door_Right": {
+    "module": "Door_Right",
+    "folder": "ModularParts",
+    "bone": "Door_Right",
+    "socket": "Door_Right_Mount",
+    "pivot_ue_cm": [
+     98.5,
+     62.616,
+     135.0
+    ],
+    "size_cm": [
+     98.1,
+     34.9,
+     98.9
+    ],
+    "tris": [
+     8852,
+     3980,
+     1182
+    ],
+    "materials": [
+     "M_Glass",
+     "M_LittleBird_hull"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_Door_Right_Rear": {
+    "module": "Door_Right_Rear",
+    "folder": "ModularParts",
+    "bone": "Door_Right_Rear",
+    "socket": "Door_Right_Rear_Mount",
+    "pivot_ue_cm": [
+     2.6,
+     70.619,
+     135.0
+    ],
+    "size_cm": [
+     83.2,
+     24.9,
+     93.6
+    ],
+    "tris": [
+     7716,
+     3472,
+     1024
+    ],
+    "materials": [
+     "M_Glass",
+     "M_LittleBird_hull"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_WireCutter_Lower": {
+    "module": "WireCutter_Lower",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "WireCutter_Mount",
+    "pivot_ue_cm": [
+     130.0,
+     -0.0,
+     68.0
+    ],
+    "size_cm": [
+     57.3,
+     33.2,
+     33.4
+    ],
+    "tris": [
+     372,
+     166,
+     52
+    ],
+    "materials": [
+     "M_LittleBird_hull"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Seat_Pilot": {
+    "module": "Seat_Pilot",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Seat_Pilot_Mount",
+    "pivot_ue_cm": [
+     3.2,
+     33.0,
+     96.0
+    ],
+    "size_cm": [
+     59.4,
+     46.6,
+     87.9
+    ],
+    "tris": [
+     9088,
+     4087,
+     910
+    ],
+    "materials": [
+     "M_LittleBird_cockpit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Seat_Copilot": {
+    "module": "Seat_Copilot",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Seat_Copilot_Mount",
+    "pivot_ue_cm": [
+     3.2,
+     -33.0,
+     96.0
+    ],
+    "size_cm": [
+     59.4,
+     46.6,
+     87.9
+    ],
+    "tris": [
+     9088,
+     4086,
+     910
+    ],
+    "materials": [
+     "M_LittleBird_cockpit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Bench_Rear": {
+    "module": "Bench_Rear",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Bench_Rear_Mount",
+    "pivot_ue_cm": [
+     -78.0,
+     -0.0,
+     106.0
+    ],
+    "size_cm": [
+     44.0,
+     101.0,
+     80.4
+    ],
+    "tris": [
+     5628,
+     2530,
+     682
+    ],
+    "materials": [
+     "M_LittleBird_cockpit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Bench_Left_Bench_Left": {
+    "module": "Bench_Left",
+    "folder": "ModularParts",
+    "bone": "Bench_Left",
+    "socket": null,
+    "pivot_ue_cm": [
+     4.0,
+     -74.0,
+     79.5
+    ],
+    "size_cm": [
+     182.7,
+     46.4,
+     20.0
+    ],
+    "tris": [
+     15452,
+     6952,
+     1894
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_Bench_Left": {
+    "module": "Bench_Left",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Bench_Left_Mount",
+    "pivot_ue_cm": [
+     4.0,
+     -74.0,
+     79.5
+    ],
+    "size_cm": [
+     62.4,
+     40.6,
+     17.1
+    ],
+    "tris": [
+     2312,
+     1040,
+     296
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Bench_Left_Bench_Left_Foot": {
+    "module": "Bench_Left",
+    "folder": "ModularParts",
+    "bone": "Bench_Left_Foot",
+    "socket": null,
+    "pivot_ue_cm": [
+     4.0,
+     -113.5,
+     78.5
+    ],
+    "size_cm": [
+     175.4,
+     14.8,
+     46.8
+    ],
+    "tris": [
+     4832,
+     2174,
+     676
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_Bench_Left_Bench_Left_Grips": {
+    "module": "Bench_Left",
+    "folder": "ModularParts",
+    "bone": "Bench_Left_Grips",
+    "socket": null,
+    "pivot_ue_cm": [
+     4.0,
+     -76.7,
+     82.7
+    ],
+    "size_cm": [
+     173.6,
+     3.4,
+     24.0
+    ],
+    "tris": [
+     3648,
+     1640,
+     510
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Bench_Left_Bench_Left_Stays": {
+    "module": "Bench_Left",
+    "folder": "ModularParts",
+    "bone": "Bench_Left_Stays",
+    "socket": null,
+    "pivot_ue_cm": [
+     4.0,
+     -109.0,
+     77.5
+    ],
+    "size_cm": [
+     62.2,
+     53.7,
+     11.2
+    ],
+    "tris": [
+     3216,
+     1446,
+     418
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Rack_Left": {
+    "module": "Rack_Left",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Bench_Left_Mount",
+    "pivot_ue_cm": [
+     4.0,
+     -74.0,
+     79.5
+    ],
+    "size_cm": [
+     174.5,
+     80.9,
+     36.1
+    ],
+    "tris": [
+     6800,
+     3058,
+     924
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_Armor_Left": {
+    "module": "Armor_Left",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Armor_Left_Mount",
+    "pivot_ue_cm": [
+     56.0,
+     -70.0,
+     92.0
+    ],
+    "size_cm": [
+     90.1,
+     22.6,
+     45.3
+    ],
+    "tris": [
+     3286,
+     1478,
+     412
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Bench_Right_Bench_Right": {
+    "module": "Bench_Right",
+    "folder": "ModularParts",
+    "bone": "Bench_Right",
+    "socket": null,
+    "pivot_ue_cm": [
+     4.0,
+     74.0,
+     79.5
+    ],
+    "size_cm": [
+     182.7,
+     46.4,
+     20.0
+    ],
+    "tris": [
+     15452,
+     6952,
+     1894
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_Bench_Right": {
+    "module": "Bench_Right",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Bench_Right_Mount",
+    "pivot_ue_cm": [
+     4.0,
+     74.0,
+     79.5
+    ],
+    "size_cm": [
+     62.4,
+     40.6,
+     17.1
+    ],
+    "tris": [
+     2312,
+     1040,
+     296
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Bench_Right_Bench_Right_Foot": {
+    "module": "Bench_Right",
+    "folder": "ModularParts",
+    "bone": "Bench_Right_Foot",
+    "socket": null,
+    "pivot_ue_cm": [
+     4.0,
+     113.5,
+     78.5
+    ],
+    "size_cm": [
+     175.4,
+     14.8,
+     46.8
+    ],
+    "tris": [
+     4832,
+     2174,
+     676
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_Bench_Right_Bench_Right_Grips": {
+    "module": "Bench_Right",
+    "folder": "ModularParts",
+    "bone": "Bench_Right_Grips",
+    "socket": null,
+    "pivot_ue_cm": [
+     4.0,
+     76.7,
+     82.7
+    ],
+    "size_cm": [
+     173.6,
+     3.4,
+     24.0
+    ],
+    "tris": [
+     3648,
+     1640,
+     510
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Bench_Right_Bench_Right_Stays": {
+    "module": "Bench_Right",
+    "folder": "ModularParts",
+    "bone": "Bench_Right_Stays",
+    "socket": null,
+    "pivot_ue_cm": [
+     4.0,
+     109.0,
+     77.5
+    ],
+    "size_cm": [
+     62.2,
+     53.7,
+     11.2
+    ],
+    "tris": [
+     3216,
+     1446,
+     418
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Rack_Right": {
+    "module": "Rack_Right",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Bench_Right_Mount",
+    "pivot_ue_cm": [
+     4.0,
+     74.0,
+     79.5
+    ],
+    "size_cm": [
+     174.5,
+     80.9,
+     36.1
+    ],
+    "tris": [
+     6800,
+     3058,
+     924
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_MH6_Armor_Right": {
+    "module": "Armor_Right",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Armor_Right_Mount",
+    "pivot_ue_cm": [
+     56.0,
+     70.0,
+     92.0
+    ],
+    "size_cm": [
+     90.1,
+     22.6,
+     45.3
+    ],
+    "tris": [
+     3286,
+     1478,
+     412
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Rope_Bar": {
+    "module": "Rope_Bar",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "RopeBar_Mount",
+    "pivot_ue_cm": [
+     -38.0,
+     -0.0,
+     194.0
+    ],
+    "size_cm": [
+     65.5,
+     222.6,
+     32.2
+    ],
+    "tris": [
+     5568,
+     2504,
+     672
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Searchlight": {
+    "module": "Searchlight",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Searchlight_Mount",
+    "pivot_ue_cm": [
+     102.0,
+     -0.0,
+     67.2
+    ],
+    "size_cm": [
+     24.4,
+     19.6,
+     26.2
+    ],
+    "tris": [
+     3944,
+     1774,
+     510
+    ],
+    "materials": [
+     "M_MH6_kit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Blur_Main": {
+    "module": "FX",
+    "folder": "ModularParts",
+    "bone": "Rotor_Main",
+    "socket": null,
+    "pivot_ue_cm": [
+     0.0,
+     -0.0,
+     250.0
+    ],
+    "size_cm": [
+     836.0,
+     836.0,
+     0.0
+    ],
+    "tris": [
+     384
+    ],
+    "materials": [
+     "M_RotorBlur"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_MH6_Blur_Tail": {
+    "module": "FX",
+    "folder": "ModularParts",
+    "bone": "Rotor_Tail",
+    "socket": null,
+    "pivot_ue_cm": [
+     -495.0,
+     -34.0,
+     186.0
+    ],
+    "size_cm": [
+     144.0,
+     0.0,
+     144.0
+    ],
+    "tris": [
+     256
+    ],
+    "materials": [
+     "M_RotorBlur"
+    ],
+    "collision_pieces": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "M_LittleBird_hull": {
+  "use": "Cabin shell, doors, nose, engine doors",
+  "folder": "Shared/Textures",
+  "files": [
+   "T_LittleBird_hull_BaseColor_Black.png",
+   "T_LittleBird_hull_BaseColor_DesertTan.png",
+   "T_LittleBird_hull_BaseColor_OliveDrab.png",
+   "T_LittleBird_hull_Emissive.png",
+   "T_LittleBird_hull_Mask.png",
+   "T_LittleBird_hull_Normal.png",
+   "T_LittleBird_hull_ORM.png",
+   "T_LittleBird_hull_Tint.png"
+  ],
+  "layout": "bce0f3d3c883",
+  "density_px_per_m": 648,
+  "size": 4096,
+  "covered": 0.569,
+  "painted": true,
+  "emissive": true
+ },
+ "M_LittleBird_tail": {
+  "use": "Boom, fins, tailplane, mast fairing, skids and struts",
+  "folder": "Shared/Textures",
+  "files": [
+   "T_LittleBird_tail_BaseColor_Black.png",
+   "T_LittleBird_tail_BaseColor_DesertTan.png",
+   "T_LittleBird_tail_BaseColor_OliveDrab.png",
+   "T_LittleBird_tail_Emissive.png",
+   "T_LittleBird_tail_Mask.png",
+   "T_LittleBird_tail_Normal.png",
+   "T_LittleBird_tail_ORM.png",
+   "T_LittleBird_tail_Tint.png"
+  ],
+  "layout": "bdb72474a660",
+  "density_px_per_m": 945,
+  "size": 4096,
+  "covered": 0.636,
+  "painted": true,
+  "emissive": true
+ },
+ "M_LittleBird_rotor": {
+  "use": "Main and tail rotor, hub, controls",
+  "folder": "Shared/Textures",
+  "files": [
+   "T_LittleBird_rotor_BaseColor.png",
+   "T_LittleBird_rotor_Normal.png",
+   "T_LittleBird_rotor_ORM.png"
+  ],
+  "layout": "72775045046f",
+  "density_px_per_m": 941,
+  "size": 4096,
+  "covered": 0.706,
+  "painted": false,
+  "emissive": false
+ },
+ "M_LittleBird_engine": {
+  "use": "Engine bay, exhaust and small hardware",
+  "folder": "Shared/Textures",
+  "files": [
+   "T_LittleBird_engine_BaseColor.png",
+   "T_LittleBird_engine_Normal.png",
+   "T_LittleBird_engine_ORM.png"
+  ],
+  "layout": "3e55f1950b36",
+  "density_px_per_m": 1152,
+  "size": 2048,
+  "covered": 0.697,
+  "painted": false,
+  "emissive": false
+ },
+ "M_LittleBird_cockpit": {
+  "use": "Cockpit and rear cabin: seats, controls, floor, bulkhead, inside of shell and doors",
+  "folder": "Shared/Textures",
+  "files": [
+   "T_LittleBird_cockpit_BaseColor.png",
+   "T_LittleBird_cockpit_Emissive.png",
+   "T_LittleBird_cockpit_Normal.png",
+   "T_LittleBird_cockpit_ORM.png"
+  ],
+  "layout": "3fbf50a1e7a2",
+  "density_px_per_m": 580,
+  "size": 4096,
+  "covered": 0.544,
+  "painted": false,
+  "emissive": true
+ },
+ "M_LittleBird_panel": {
+  "use": "Instrument panel, pedestal, overhead breakers: dials, displays, legends",
+  "folder": "Shared/Textures",
+  "files": [
+   "T_LittleBird_panel_BaseColor.png",
+   "T_LittleBird_panel_Emissive.png",
+   "T_LittleBird_panel_Normal.png",
+   "T_LittleBird_panel_ORM.png"
+  ],
+  "layout": "c355f09401d8",
+  "density_px_per_m": 1585,
+  "size": 4096,
+  "covered": 0.639,
+  "painted": false,
+  "emissive": true
+ },
+ "M_MH6_kit": {
+  "use": "Benches, racks, armour, rope bars, searchlight",
+  "folder": "MH6_LittleBird/Textures",
+  "files": [
+   "T_MH6_kit_BaseColor_Black.png",
+   "T_MH6_kit_BaseColor_DesertTan.png",
+   "T_MH6_kit_BaseColor_OliveDrab.png",
+   "T_MH6_kit_Emissive.png",
+   "T_MH6_kit_Mask.png",
+   "T_MH6_kit_Normal.png",
+   "T_MH6_kit_ORM.png",
+   "T_MH6_kit_Tint.png"
+  ],
+  "layout": "88e3434e4892",
+  "density_px_per_m": 734,
+  "size": 4096,
+  "covered": 0.574,
+  "painted": true,
+  "emissive": true
+ }
+}
