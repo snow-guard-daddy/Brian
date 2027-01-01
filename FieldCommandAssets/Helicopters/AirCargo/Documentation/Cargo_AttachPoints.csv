@@ -1,0 +1,205 @@
+Name,ParentBone,X_cm,Y_cm,Z_cm,Roll,Pitch,Yaw,RelX_cm,RelY_cm,RelZ_cm,RelRoll,RelPitch,RelYaw,Purpose
+Cargo_ConstructionMaterials_33,Root,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,0.0,0.0,0.0,pivot of Cargo_ConstructionMaterials_33
+Cargo_ConstructionMaterials_66,Root,260.0,-0.0,0.0,0.0,0.0,0.0,260.0,-0.0,0.0,0.0,0.0,0.0,pivot of Cargo_ConstructionMaterials_66
+Cargo_ConstructionMaterials_100,Root,560.0,-0.0,0.0,0.0,0.0,0.0,560.0,-0.0,0.0,0.0,0.0,0.0,pivot of Cargo_ConstructionMaterials_100
+Cargo_ConstructionMaterials_Sling,Root,920.0,-0.0,325.0,0.0,0.0,0.0,920.0,-0.0,325.0,0.0,0.0,0.0,"pivot of Cargo_ConstructionMaterials_Sling: apex ring, hang it on the aircraft's cargo hook"
+Cargo_Steel_33,Root,0.0,340.0,0.0,0.0,0.0,0.0,0.0,340.0,0.0,0.0,0.0,0.0,pivot of Cargo_Steel_33
+Cargo_Steel_66,Root,260.0,340.0,0.0,0.0,0.0,0.0,260.0,340.0,0.0,0.0,0.0,0.0,pivot of Cargo_Steel_66
+Cargo_Steel_100,Root,560.0,340.0,0.0,0.0,0.0,0.0,560.0,340.0,0.0,0.0,0.0,0.0,pivot of Cargo_Steel_100
+Cargo_Steel_Sling,Root,920.0,340.0,286.0,0.0,0.0,0.0,920.0,340.0,286.0,0.0,0.0,0.0,"pivot of Cargo_Steel_Sling: apex ring, hang it on the aircraft's cargo hook"
+Cargo_Aluminum_33,Root,0.0,680.0,0.0,0.0,0.0,0.0,0.0,680.0,0.0,0.0,0.0,0.0,pivot of Cargo_Aluminum_33
+Cargo_Aluminum_66,Root,260.0,680.0,0.0,0.0,0.0,0.0,260.0,680.0,0.0,0.0,0.0,0.0,pivot of Cargo_Aluminum_66
+Cargo_Aluminum_100,Root,560.0,680.0,0.0,0.0,0.0,0.0,560.0,680.0,0.0,0.0,0.0,0.0,pivot of Cargo_Aluminum_100
+Cargo_Aluminum_Sling,Root,920.0,680.0,310.0,0.0,0.0,0.0,920.0,680.0,310.0,0.0,0.0,0.0,"pivot of Cargo_Aluminum_Sling: apex ring, hang it on the aircraft's cargo hook"
+Cargo_Food_33,Root,0.0,1020.0,0.0,0.0,0.0,0.0,0.0,1020.0,0.0,0.0,0.0,0.0,pivot of Cargo_Food_33
+Cargo_Food_66,Root,260.0,1020.0,0.0,0.0,0.0,0.0,260.0,1020.0,0.0,0.0,0.0,0.0,pivot of Cargo_Food_66
+Cargo_Food_100,Root,560.0,1020.0,0.0,0.0,0.0,0.0,560.0,1020.0,0.0,0.0,0.0,0.0,pivot of Cargo_Food_100
+Cargo_Food_Sling,Root,920.0,1020.0,347.0,0.0,0.0,0.0,920.0,1020.0,347.0,0.0,0.0,0.0,"pivot of Cargo_Food_Sling: apex ring, hang it on the aircraft's cargo hook"
+Cargo_Oil_33,Root,0.0,1360.0,0.0,0.0,0.0,0.0,0.0,1360.0,0.0,0.0,0.0,0.0,pivot of Cargo_Oil_33
+Cargo_Oil_66,Root,260.0,1360.0,0.0,0.0,0.0,0.0,260.0,1360.0,0.0,0.0,0.0,0.0,pivot of Cargo_Oil_66
+Cargo_Oil_100,Root,560.0,1360.0,0.0,0.0,0.0,0.0,560.0,1360.0,0.0,0.0,0.0,0.0,pivot of Cargo_Oil_100
+Cargo_Oil_Sling,Root,920.0,1360.0,372.0,0.0,0.0,0.0,920.0,1360.0,372.0,0.0,0.0,0.0,"pivot of Cargo_Oil_Sling: apex ring, hang it on the aircraft's cargo hook"
+Cargo_Fuel_33,Root,0.0,1700.0,0.0,0.0,0.0,0.0,0.0,1700.0,0.0,0.0,0.0,0.0,pivot of Cargo_Fuel_33
+Cargo_Fuel_66,Root,260.0,1700.0,0.0,0.0,0.0,0.0,260.0,1700.0,0.0,0.0,0.0,0.0,pivot of Cargo_Fuel_66
+Cargo_Fuel_100,Root,560.0,1700.0,0.0,0.0,0.0,0.0,560.0,1700.0,0.0,0.0,0.0,0.0,pivot of Cargo_Fuel_100
+Cargo_Fuel_Sling,Root,920.0,1700.0,364.0,0.0,0.0,0.0,920.0,1700.0,364.0,0.0,0.0,0.0,"pivot of Cargo_Fuel_Sling: apex ring, hang it on the aircraft's cargo hook"
+Cargo_Electronics_33,Root,0.0,2040.0,0.0,0.0,0.0,0.0,0.0,2040.0,0.0,0.0,0.0,0.0,pivot of Cargo_Electronics_33
+Cargo_Electronics_66,Root,260.0,2040.0,0.0,0.0,0.0,0.0,260.0,2040.0,0.0,0.0,0.0,0.0,pivot of Cargo_Electronics_66
+Cargo_Electronics_100,Root,560.0,2040.0,0.0,0.0,0.0,0.0,560.0,2040.0,0.0,0.0,0.0,0.0,pivot of Cargo_Electronics_100
+Cargo_Electronics_Sling,Root,920.0,2040.0,353.0,0.0,0.0,0.0,920.0,2040.0,353.0,0.0,0.0,0.0,"pivot of Cargo_Electronics_Sling: apex ring, hang it on the aircraft's cargo hook"
+Pallet_Wood,Root,0.0,-440.0,0.0,0.0,0.0,0.0,0.0,-440.0,0.0,0.0,0.0,0.0,pivot of Pallet_Wood
+Pallet_463L_Half,Root,240.0,-440.0,0.0,0.0,0.0,0.0,240.0,-440.0,0.0,0.0,0.0,0.0,pivot of Pallet_463L_Half
+Net_Internal,Root,560.0,-440.0,0.0,0.0,0.0,0.0,560.0,-440.0,0.0,0.0,0.0,0.0,pivot of Net_Internal
+Net_Sling,Root,900.0,-440.0,0.0,0.0,0.0,0.0,900.0,-440.0,0.0,0.0,0.0,0.0,pivot of Net_Sling
+Container_Small,Root,0.0,-800.0,0.0,0.0,0.0,0.0,0.0,-800.0,0.0,0.0,0.0,0.0,pivot of Container_Small
+Fuel_Bladder,Root,310.0,-800.0,0.0,0.0,0.0,0.0,310.0,-800.0,0.0,0.0,0.0,0.0,pivot of Fuel_Bladder
+Crate_Large,Root,540.0,-800.0,0.0,0.0,0.0,0.0,540.0,-800.0,0.0,0.0,0.0,0.0,pivot of Crate_Large
+Crate_Small,Root,720.0,-800.0,0.0,0.0,0.0,0.0,720.0,-800.0,0.0,0.0,0.0,0.0,pivot of Crate_Small
+Drum_208L,Root,850.0,-800.0,0.0,0.0,0.0,0.0,850.0,-800.0,0.0,0.0,0.0,0.0,pivot of Drum_208L
+Jerrycan_20L,Root,950.0,-800.0,0.0,0.0,0.0,0.0,950.0,-800.0,0.0,0.0,0.0,0.0,pivot of Jerrycan_20L
+Sling_Set_4Leg,Root,0.0,-1120.0,235.0,0.0,0.0,0.0,0.0,-1120.0,235.0,0.0,0.0,0.0,pivot of Sling_Set_4Leg: apex ring
+Sling_Hook,Root,160.0,-1120.0,0.0,0.0,0.0,0.0,160.0,-1120.0,0.0,0.0,0.0,0.0,pivot of Sling_Hook
+Strap_Ratchet,Root,390.0,-1120.0,0.0,0.0,0.0,0.0,390.0,-1120.0,0.0,0.0,0.0,0.0,pivot of Strap_Ratchet
+Chain_Binder,Root,690.0,-1120.0,0.0,0.0,0.0,0.0,690.0,-1120.0,0.0,0.0,0.0,0.0,pivot of Chain_Binder
+Tiedown_Ring,Root,860.0,-1120.0,0.0,0.0,0.0,0.0,860.0,-1120.0,0.0,0.0,0.0,0.0,pivot of Tiedown_Ring
+Container_Small_Lift_FL,Root,111.0,-887.0,200.0,0.0,0.0,0.0,111.0,-887.0,200.0,0.0,0.0,0.0,top corner casting: foot of one sling leg
+Pallet_463L_Half_Ring_FL,Root,336.0,-509.0,6.0,0.0,0.0,-90.0,336.0,-509.0,6.0,0.0,0.0,-90.0,tie-down ring near the corner
+Sling_Set_4Leg_FL,Root,34.0,-1146.0,12.0,0.0,0.0,0.0,34.0,-1146.0,12.0,0.0,0.0,0.0,end of one hanging leg
+Container_Small_Lift_FR,Root,111.0,-713.0,200.0,0.0,0.0,0.0,111.0,-713.0,200.0,0.0,0.0,0.0,top corner casting: foot of one sling leg
+Pallet_463L_Half_Ring_FR,Root,336.0,-371.0,6.0,0.0,0.0,90.0,336.0,-371.0,6.0,0.0,0.0,90.0,tie-down ring near the corner
+Sling_Set_4Leg_FR,Root,34.0,-1094.0,12.0,0.0,0.0,0.0,34.0,-1094.0,12.0,0.0,0.0,0.0,end of one hanging leg
+Container_Small_Lift_AL,Root,-111.0,-887.0,200.0,0.0,0.0,0.0,-111.0,-887.0,200.0,0.0,0.0,0.0,top corner casting: foot of one sling leg
+Pallet_463L_Half_Ring_AL,Root,144.0,-509.0,6.0,0.0,0.0,-90.0,144.0,-509.0,6.0,0.0,0.0,-90.0,tie-down ring near the corner
+Sling_Set_4Leg_AL,Root,-34.0,-1146.0,12.0,0.0,0.0,0.0,-34.0,-1146.0,12.0,0.0,0.0,0.0,end of one hanging leg
+Container_Small_Lift_AR,Root,-111.0,-713.0,200.0,0.0,0.0,0.0,-111.0,-713.0,200.0,0.0,0.0,0.0,top corner casting: foot of one sling leg
+Pallet_463L_Half_Ring_AR,Root,144.0,-371.0,6.0,0.0,0.0,90.0,144.0,-371.0,6.0,0.0,0.0,90.0,tie-down ring near the corner
+Sling_Set_4Leg_AR,Root,-34.0,-1094.0,12.0,0.0,0.0,0.0,-34.0,-1094.0,12.0,0.0,0.0,0.0,end of one hanging leg
+Container_Small_Apex,Root,0.0,-800.0,360.0,0.0,0.0,0.0,0.0,-800.0,360.0,0.0,0.0,0.0,where the apex link of a sling set sits above the container
+Pallet_Wood_Load,Root,0.0,-440.0,14.4,0.0,0.0,0.0,0.0,-440.0,14.4,0.0,0.0,0.0,deck: put a load here
+Pallet_463L_Half_Load,Root,240.0,-440.0,5.7,0.0,0.0,0.0,240.0,-440.0,5.7,0.0,0.0,0.0,deck: put a load here
+Sling_Hook_Eye,Root,160.0,-1120.0,28.75,0.0,0.0,0.0,160.0,-1120.0,28.75,0.0,0.0,0.0,inside top of the eye
+Net_Sling_Apex,Root,900.0,-440.0,300.0,0.0,0.0,0.0,900.0,-440.0,300.0,0.0,0.0,0.0,where the apex link of a sling set sits above the net
+Strap_Ratchet_End_F,Root,540.0,-1120.0,3.0,0.0,0.0,0.0,540.0,-1120.0,3.0,0.0,0.0,0.0,hook end
+Strap_Ratchet_End_A,Root,240.0,-1120.0,3.0,0.0,0.0,180.0,240.0,-1120.0,3.0,0.0,0.0,180.0,hook end
+Chain_Binder_End_F,Root,785.0,-1120.0,3.0,0.0,0.0,0.0,785.0,-1120.0,3.0,0.0,0.0,0.0,hook end
+Chain_Binder_End_A,Root,595.0,-1120.0,3.0,0.0,0.0,180.0,595.0,-1120.0,3.0,0.0,0.0,180.0,hook end
+Cargo_ConstructionMaterials_33_Base,Root,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,-0.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_ConstructionMaterials_33_Lift,Root,0.0,-0.0,44.2,0.0,0.0,0.0,0.0,-0.0,44.2,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_ConstructionMaterials_33_Tie_FL,Root,60.0,-50.0,7.0,0.0,0.0,-45.0,60.0,-50.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_33_Tie_FR,Root,60.0,50.0,7.0,0.0,0.0,45.0,60.0,50.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_33_Tie_AL,Root,-60.0,-50.0,7.0,0.0,0.0,-135.0,-60.0,-50.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_33_Tie_AR,Root,-60.0,50.0,7.0,0.0,0.0,135.0,-60.0,50.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_66_Base,Root,260.0,-0.0,0.0,0.0,0.0,0.0,260.0,-0.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_ConstructionMaterials_66_Lift,Root,260.0,-0.0,82.6,0.0,0.0,0.0,260.0,-0.0,82.6,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_ConstructionMaterials_66_Tie_FL,Root,320.0,-50.0,7.0,0.0,0.0,-45.0,320.0,-50.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_66_Tie_FR,Root,320.0,50.0,7.0,0.0,0.0,45.0,320.0,50.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_66_Tie_AL,Root,200.0,-50.0,7.0,0.0,0.0,-135.0,200.0,-50.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_66_Tie_AR,Root,200.0,50.0,7.0,0.0,0.0,135.0,200.0,50.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_100_Base,Root,560.0,-0.0,0.0,0.0,0.0,0.0,560.0,-0.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_ConstructionMaterials_100_Lift,Root,560.0,-0.0,97.9,0.0,0.0,0.0,560.0,-0.0,97.9,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_ConstructionMaterials_100_Tie_FL,Root,660.0,-60.0,7.0,0.0,0.0,-45.0,660.0,-60.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_100_Tie_FR,Root,660.0,60.0,7.0,0.0,0.0,45.0,660.0,60.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_100_Tie_AL,Root,460.0,-60.0,7.0,0.0,0.0,-135.0,460.0,-60.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_100_Tie_AR,Root,460.0,60.0,7.0,0.0,0.0,135.0,460.0,60.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_ConstructionMaterials_Sling_Lift,Root,920.0,-0.0,325.0,0.0,0.0,0.0,920.0,-0.0,325.0,0.0,0.0,0.0,"apex ring, same place as the pivot"
+Cargo_ConstructionMaterials_Sling_Base,Root,920.0,-0.0,55.0,0.0,0.0,0.0,920.0,-0.0,55.0,0.0,0.0,0.0,underside of the load: touchdown height
+Cargo_Steel_33_Base,Root,0.0,340.0,0.0,0.0,0.0,0.0,0.0,340.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Steel_33_Lift,Root,0.0,340.0,40.9,0.0,0.0,0.0,0.0,340.0,40.9,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Steel_33_Tie_FL,Root,60.0,290.0,7.0,0.0,0.0,-45.0,60.0,290.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_33_Tie_FR,Root,60.0,390.0,7.0,0.0,0.0,45.0,60.0,390.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_33_Tie_AL,Root,-60.0,290.0,7.0,0.0,0.0,-135.0,-60.0,290.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_33_Tie_AR,Root,-60.0,390.0,7.0,0.0,0.0,135.0,-60.0,390.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_66_Base,Root,260.0,340.0,0.0,0.0,0.0,0.0,260.0,340.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Steel_66_Lift,Root,260.0,340.0,61.4,0.0,0.0,0.0,260.0,340.0,61.4,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Steel_66_Tie_FL,Root,320.0,290.0,7.0,0.0,0.0,-45.0,320.0,290.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_66_Tie_FR,Root,320.0,390.0,7.0,0.0,0.0,45.0,320.0,390.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_66_Tie_AL,Root,200.0,290.0,7.0,0.0,0.0,-135.0,200.0,290.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_66_Tie_AR,Root,200.0,390.0,7.0,0.0,0.0,135.0,200.0,390.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_100_Base,Root,560.0,340.0,0.0,0.0,0.0,0.0,560.0,340.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Steel_100_Lift,Root,560.0,340.0,61.1,0.0,0.0,0.0,560.0,340.0,61.1,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Steel_100_Tie_FL,Root,645.0,267.0,7.0,0.0,0.0,-45.0,645.0,267.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_100_Tie_FR,Root,645.0,413.0,7.0,0.0,0.0,45.0,645.0,413.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_100_Tie_AL,Root,475.0,267.0,7.0,0.0,0.0,-135.0,475.0,267.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_100_Tie_AR,Root,475.0,413.0,7.0,0.0,0.0,135.0,475.0,413.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Steel_Sling_Lift,Root,920.0,340.0,286.0,0.0,0.0,0.0,920.0,340.0,286.0,0.0,0.0,0.0,"apex ring, same place as the pivot"
+Cargo_Steel_Sling_Base,Root,920.0,340.0,55.0,0.0,0.0,0.0,920.0,340.0,55.0,0.0,0.0,0.0,underside of the load: touchdown height
+Cargo_Aluminum_33_Base,Root,0.0,680.0,0.0,0.0,0.0,0.0,0.0,680.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Aluminum_33_Lift,Root,0.0,680.0,49.4,0.0,0.0,0.0,0.0,680.0,49.4,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Aluminum_33_Tie_FL,Root,60.0,630.0,7.0,0.0,0.0,-45.0,60.0,630.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_33_Tie_FR,Root,60.0,730.0,7.0,0.0,0.0,45.0,60.0,730.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_33_Tie_AL,Root,-60.0,630.0,7.0,0.0,0.0,-135.0,-60.0,630.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_33_Tie_AR,Root,-60.0,730.0,7.0,0.0,0.0,135.0,-60.0,730.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_66_Base,Root,260.0,680.0,0.0,0.0,0.0,0.0,260.0,680.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Aluminum_66_Lift,Root,260.0,680.0,80.3,0.0,0.0,0.0,260.0,680.0,80.3,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Aluminum_66_Tie_FL,Root,320.0,630.0,7.0,0.0,0.0,-45.0,320.0,630.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_66_Tie_FR,Root,320.0,730.0,7.0,0.0,0.0,45.0,320.0,730.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_66_Tie_AL,Root,200.0,630.0,7.0,0.0,0.0,-135.0,200.0,630.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_66_Tie_AR,Root,200.0,730.0,7.0,0.0,0.0,135.0,200.0,730.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_100_Base,Root,560.0,680.0,0.0,0.0,0.0,0.0,560.0,680.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Aluminum_100_Lift,Root,560.0,680.0,90.2,0.0,0.0,0.0,560.0,680.0,90.2,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Aluminum_100_Tie_FL,Root,660.0,620.0,7.0,0.0,0.0,-45.0,660.0,620.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_100_Tie_FR,Root,660.0,740.0,7.0,0.0,0.0,45.0,660.0,740.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_100_Tie_AL,Root,460.0,620.0,7.0,0.0,0.0,-135.0,460.0,620.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_100_Tie_AR,Root,460.0,740.0,7.0,0.0,0.0,135.0,460.0,740.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Aluminum_Sling_Lift,Root,920.0,680.0,310.0,0.0,0.0,0.0,920.0,680.0,310.0,0.0,0.0,0.0,"apex ring, same place as the pivot"
+Cargo_Aluminum_Sling_Base,Root,920.0,680.0,55.0,0.0,0.0,0.0,920.0,680.0,55.0,0.0,0.0,0.0,underside of the load: touchdown height
+Cargo_Food_33_Base,Root,0.0,1020.0,0.0,0.0,0.0,0.0,0.0,1020.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Food_33_Lift,Root,0.0,1020.0,85.4,0.0,0.0,0.0,0.0,1020.0,85.4,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Food_33_Tie_FL,Root,60.0,970.0,7.0,0.0,0.0,-45.0,60.0,970.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_33_Tie_FR,Root,60.0,1070.0,7.0,0.0,0.0,45.0,60.0,1070.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_33_Tie_AL,Root,-60.0,970.0,7.0,0.0,0.0,-135.0,-60.0,970.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_33_Tie_AR,Root,-60.0,1070.0,7.0,0.0,0.0,135.0,-60.0,1070.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_66_Base,Root,260.0,1020.0,0.0,0.0,0.0,0.0,260.0,1020.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Food_66_Lift,Root,260.0,1020.0,110.3,0.0,0.0,0.0,260.0,1020.0,110.3,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Food_66_Tie_FL,Root,320.0,970.0,7.0,0.0,0.0,-45.0,320.0,970.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_66_Tie_FR,Root,320.0,1070.0,7.0,0.0,0.0,45.0,320.0,1070.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_66_Tie_AL,Root,200.0,970.0,7.0,0.0,0.0,-135.0,200.0,970.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_66_Tie_AR,Root,200.0,1070.0,7.0,0.0,0.0,135.0,200.0,1070.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_100_Base,Root,560.0,1020.0,0.0,0.0,0.0,0.0,560.0,1020.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Food_100_Lift,Root,560.0,1020.0,140.8,0.0,0.0,0.0,560.0,1020.0,140.8,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Food_100_Tie_FL,Root,660.0,960.0,7.0,0.0,0.0,-45.0,660.0,960.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_100_Tie_FR,Root,660.0,1080.0,7.0,0.0,0.0,45.0,660.0,1080.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_100_Tie_AL,Root,460.0,960.0,7.0,0.0,0.0,-135.0,460.0,960.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_100_Tie_AR,Root,460.0,1080.0,7.0,0.0,0.0,135.0,460.0,1080.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Food_Sling_Lift,Root,920.0,1020.0,347.0,0.0,0.0,0.0,920.0,1020.0,347.0,0.0,0.0,0.0,"apex ring, same place as the pivot"
+Cargo_Food_Sling_Base,Root,920.0,1020.0,55.0,0.0,0.0,0.0,920.0,1020.0,55.0,0.0,0.0,0.0,underside of the load: touchdown height
+Cargo_Oil_33_Base,Root,0.0,1360.0,0.0,0.0,0.0,0.0,0.0,1360.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Oil_33_Lift,Root,0.0,1360.0,102.8,0.0,0.0,0.0,0.0,1360.0,102.8,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Oil_33_Tie_FL,Root,60.0,1310.0,7.0,0.0,0.0,-45.0,60.0,1310.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_33_Tie_FR,Root,60.0,1410.0,7.0,0.0,0.0,45.0,60.0,1410.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_33_Tie_AL,Root,-60.0,1310.0,7.0,0.0,0.0,-135.0,-60.0,1310.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_33_Tie_AR,Root,-60.0,1410.0,7.0,0.0,0.0,135.0,-60.0,1410.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_66_Base,Root,260.0,1360.0,0.0,0.0,0.0,0.0,260.0,1360.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Oil_66_Lift,Root,260.0,1360.0,102.8,0.0,0.0,0.0,260.0,1360.0,102.8,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Oil_66_Tie_FL,Root,320.0,1310.0,7.0,0.0,0.0,-45.0,320.0,1310.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_66_Tie_FR,Root,320.0,1410.0,7.0,0.0,0.0,45.0,320.0,1410.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_66_Tie_AL,Root,200.0,1310.0,7.0,0.0,0.0,-135.0,200.0,1310.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_66_Tie_AR,Root,200.0,1410.0,7.0,0.0,0.0,135.0,200.0,1410.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_100_Base,Root,560.0,1360.0,0.0,0.0,0.0,0.0,560.0,1360.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Oil_100_Lift,Root,560.0,1360.0,141.3,0.0,0.0,0.0,560.0,1360.0,141.3,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Oil_100_Tie_FL,Root,660.0,1300.0,7.0,0.0,0.0,-45.0,660.0,1300.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_100_Tie_FR,Root,660.0,1420.0,7.0,0.0,0.0,45.0,660.0,1420.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_100_Tie_AL,Root,460.0,1300.0,7.0,0.0,0.0,-135.0,460.0,1300.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_100_Tie_AR,Root,460.0,1420.0,7.0,0.0,0.0,135.0,460.0,1420.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Oil_Sling_Lift,Root,920.0,1360.0,372.0,0.0,0.0,0.0,920.0,1360.0,372.0,0.0,0.0,0.0,"apex ring, same place as the pivot"
+Cargo_Oil_Sling_Base,Root,920.0,1360.0,55.0,0.0,0.0,0.0,920.0,1360.0,55.0,0.0,0.0,0.0,underside of the load: touchdown height
+Cargo_Fuel_33_Base,Root,0.0,1700.0,0.0,0.0,0.0,0.0,0.0,1700.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Fuel_33_Lift,Root,0.0,1700.0,72.4,0.0,0.0,0.0,0.0,1700.0,72.4,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Fuel_33_Tie_FL,Root,60.0,1650.0,7.0,0.0,0.0,-45.0,60.0,1650.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_33_Tie_FR,Root,60.0,1750.0,7.0,0.0,0.0,45.0,60.0,1750.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_33_Tie_AL,Root,-60.0,1650.0,7.0,0.0,0.0,-135.0,-60.0,1650.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_33_Tie_AR,Root,-60.0,1750.0,7.0,0.0,0.0,135.0,-60.0,1750.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_66_Base,Root,260.0,1700.0,0.0,0.0,0.0,0.0,260.0,1700.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Fuel_66_Lift,Root,260.0,1700.0,128.5,0.0,0.0,0.0,260.0,1700.0,128.5,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Fuel_66_Tie_FL,Root,320.0,1650.0,7.0,0.0,0.0,-45.0,320.0,1650.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_66_Tie_FR,Root,320.0,1750.0,7.0,0.0,0.0,45.0,320.0,1750.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_66_Tie_AL,Root,200.0,1650.0,7.0,0.0,0.0,-135.0,200.0,1650.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_66_Tie_AR,Root,200.0,1750.0,7.0,0.0,0.0,135.0,200.0,1750.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_100_Base,Root,560.0,1700.0,0.0,0.0,0.0,0.0,560.0,1700.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Fuel_100_Lift,Root,560.0,1700.0,138.3,0.0,0.0,0.0,560.0,1700.0,138.3,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Fuel_100_Tie_FL,Root,655.0,1612.0,7.0,0.0,0.0,-45.0,655.0,1612.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_100_Tie_FR,Root,655.0,1788.0,7.0,0.0,0.0,45.0,655.0,1788.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_100_Tie_AL,Root,465.0,1612.0,7.0,0.0,0.0,-135.0,465.0,1612.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_100_Tie_AR,Root,465.0,1788.0,7.0,0.0,0.0,135.0,465.0,1788.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Fuel_Sling_Lift,Root,920.0,1700.0,364.0,0.0,0.0,0.0,920.0,1700.0,364.0,0.0,0.0,0.0,"apex ring, same place as the pivot"
+Cargo_Fuel_Sling_Base,Root,920.0,1700.0,55.0,0.0,0.0,0.0,920.0,1700.0,55.0,0.0,0.0,0.0,underside of the load: touchdown height
+Cargo_Electronics_33_Base,Root,0.0,2040.0,0.0,0.0,0.0,0.0,0.0,2040.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Electronics_33_Lift,Root,0.0,2040.0,69.0,0.0,0.0,0.0,0.0,2040.0,69.0,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Electronics_33_Tie_FL,Root,60.0,1990.0,7.0,0.0,0.0,-45.0,60.0,1990.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_33_Tie_FR,Root,60.0,2090.0,7.0,0.0,0.0,45.0,60.0,2090.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_33_Tie_AL,Root,-60.0,1990.0,7.0,0.0,0.0,-135.0,-60.0,1990.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_33_Tie_AR,Root,-60.0,2090.0,7.0,0.0,0.0,135.0,-60.0,2090.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_66_Base,Root,260.0,2040.0,0.0,0.0,0.0,0.0,260.0,2040.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Electronics_66_Lift,Root,260.0,2040.0,118.1,0.0,0.0,0.0,260.0,2040.0,118.1,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Electronics_66_Tie_FL,Root,320.0,1990.0,7.0,0.0,0.0,-45.0,320.0,1990.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_66_Tie_FR,Root,320.0,2090.0,7.0,0.0,0.0,45.0,320.0,2090.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_66_Tie_AL,Root,200.0,1990.0,7.0,0.0,0.0,-135.0,200.0,1990.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_66_Tie_AR,Root,200.0,2090.0,7.0,0.0,0.0,135.0,200.0,2090.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_100_Base,Root,560.0,2040.0,0.0,0.0,0.0,0.0,560.0,2040.0,0.0,0.0,0.0,0.0,"floor contact, centre of the footprint"
+Cargo_Electronics_100_Lift,Root,560.0,2040.0,126.3,0.0,0.0,0.0,560.0,2040.0,126.3,0.0,0.0,0.0,"centre of the top: sling hook-up, forklift effects, resource marker"
+Cargo_Electronics_100_Tie_FL,Root,660.0,1980.0,7.0,0.0,0.0,-45.0,660.0,1980.0,7.0,0.0,0.0,-45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_100_Tie_FR,Root,660.0,2100.0,7.0,0.0,0.0,45.0,660.0,2100.0,7.0,0.0,0.0,45.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_100_Tie_AL,Root,460.0,1980.0,7.0,0.0,0.0,-135.0,460.0,1980.0,7.0,0.0,0.0,-135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_100_Tie_AR,Root,460.0,2100.0,7.0,0.0,0.0,135.0,460.0,2100.0,7.0,0.0,0.0,135.0,corner of the pallet: hook a floor tie-down strap or chain here
+Cargo_Electronics_Sling_Lift,Root,920.0,2040.0,353.0,0.0,0.0,0.0,920.0,2040.0,353.0,0.0,0.0,0.0,"apex ring, same place as the pivot"
+Cargo_Electronics_Sling_Base,Root,920.0,2040.0,55.0,0.0,0.0,0.0,920.0,2040.0,55.0,0.0,0.0,0.0,underside of the load: touchdown height

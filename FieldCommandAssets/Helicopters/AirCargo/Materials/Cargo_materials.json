@@ -1,0 +1,62 @@
+{
+ "M_Cargo_cargo_a": {
+  "use": "construction materials and food: timber, plywood, sacks, cartons, crates, water cans",
+  "folder": "AirCargo/Textures",
+  "files": [
+   "T_Cargo_cargo_a_BaseColor.png",
+   "T_Cargo_cargo_a_Normal.png",
+   "T_Cargo_cargo_a_ORM.png"
+  ],
+  "layout": "60a42959d1bd",
+  "density_px_per_m": 416,
+  "size": 4096,
+  "covered": 0.633,
+  "painted": false,
+  "emissive": false
+ },
+ "M_Cargo_cargo_b": {
+  "use": "steel, aluminium and oil",
+  "folder": "AirCargo/Textures",
+  "files": [
+   "T_Cargo_cargo_b_BaseColor.png",
+   "T_Cargo_cargo_b_Normal.png",
+   "T_Cargo_cargo_b_ORM.png"
+  ],
+  "layout": "ae1e296b69d9",
+  "density_px_per_m": 321,
+  "size": 4096,
+  "covered": 0.579,
+  "painted": false,
+  "emissive": false
+ },
+ "M_Cargo_cargo_c": {
+  "use": "fuel, electronics, crates and the container",
+  "folder": "AirCargo/Textures",
+  "files": [
+   "T_Cargo_cargo_c_BaseColor.png",
+   "T_Cargo_cargo_c_Normal.png",
+   "T_Cargo_cargo_c_ORM.png"
+  ],
+  "layout": "7996bbedc5b8",
+  "density_px_per_m": 352,
+  "size": 4096,
+  "covered": 0.677,
+  "painted": false,
+  "emissive": false
+ },
+ "M_Cargo_cargo_equip": {
+  "use": "pallets, dunnage, nets, slings, straps, chains, tie-down hardware",
+  "folder": "AirCargo/Textures",
+  "files": [
+   "T_Cargo_cargo_equip_BaseColor.png",
+   "T_Cargo_cargo_equip_Normal.png",
+   "T_Cargo_cargo_equip_ORM.png"
+  ],
+  "layout": "cb299ed9055d",
+  "density_px_per_m": 680,
+  "size": 4096,
+  "covered": 0.715,
+  "painted": false,
+  "emissive": false
+ }
+}

@@ -1,0 +1,6650 @@
+{
+ "asset": "Cargo",
+ "title": "Air cargo set",
+ "units": "Unreal: centimetres, X forward, Y right, Z up; rotations are roll, pitch, yaw in degrees",
+ "ground_stance_nose_up_deg": 0.0,
+ "dimensions_m": {},
+ "bones": [
+  {
+   "name": "Root",
+   "parent": null,
+   "head_cm": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "channels": {},
+ "attach_points": [
+  {
+   "name": "Cargo_ConstructionMaterials_33",
+   "bone": "Root",
+   "use": "pivot of Cargo_ConstructionMaterials_33",
+   "location_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_66",
+   "bone": "Root",
+   "use": "pivot of Cargo_ConstructionMaterials_66",
+   "location_cm": [
+    260.0,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_100",
+   "bone": "Root",
+   "use": "pivot of Cargo_ConstructionMaterials_100",
+   "location_cm": [
+    560.0,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_Sling",
+   "bone": "Root",
+   "use": "pivot of Cargo_ConstructionMaterials_Sling: apex ring, hang it on the aircraft's cargo hook",
+   "location_cm": [
+    920.0,
+    -0.0,
+    325.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    -0.0,
+    325.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_33",
+   "bone": "Root",
+   "use": "pivot of Cargo_Steel_33",
+   "location_cm": [
+    0.0,
+    340.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    340.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_66",
+   "bone": "Root",
+   "use": "pivot of Cargo_Steel_66",
+   "location_cm": [
+    260.0,
+    340.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    340.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_100",
+   "bone": "Root",
+   "use": "pivot of Cargo_Steel_100",
+   "location_cm": [
+    560.0,
+    340.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    340.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_Sling",
+   "bone": "Root",
+   "use": "pivot of Cargo_Steel_Sling: apex ring, hang it on the aircraft's cargo hook",
+   "location_cm": [
+    920.0,
+    340.0,
+    286.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    340.0,
+    286.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_33",
+   "bone": "Root",
+   "use": "pivot of Cargo_Aluminum_33",
+   "location_cm": [
+    0.0,
+    680.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    680.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_66",
+   "bone": "Root",
+   "use": "pivot of Cargo_Aluminum_66",
+   "location_cm": [
+    260.0,
+    680.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    680.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_100",
+   "bone": "Root",
+   "use": "pivot of Cargo_Aluminum_100",
+   "location_cm": [
+    560.0,
+    680.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    680.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_Sling",
+   "bone": "Root",
+   "use": "pivot of Cargo_Aluminum_Sling: apex ring, hang it on the aircraft's cargo hook",
+   "location_cm": [
+    920.0,
+    680.0,
+    310.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    680.0,
+    310.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_33",
+   "bone": "Root",
+   "use": "pivot of Cargo_Food_33",
+   "location_cm": [
+    0.0,
+    1020.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    1020.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_66",
+   "bone": "Root",
+   "use": "pivot of Cargo_Food_66",
+   "location_cm": [
+    260.0,
+    1020.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    1020.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_100",
+   "bone": "Root",
+   "use": "pivot of Cargo_Food_100",
+   "location_cm": [
+    560.0,
+    1020.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    1020.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_Sling",
+   "bone": "Root",
+   "use": "pivot of Cargo_Food_Sling: apex ring, hang it on the aircraft's cargo hook",
+   "location_cm": [
+    920.0,
+    1020.0,
+    347.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    1020.0,
+    347.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_33",
+   "bone": "Root",
+   "use": "pivot of Cargo_Oil_33",
+   "location_cm": [
+    0.0,
+    1360.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    1360.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_66",
+   "bone": "Root",
+   "use": "pivot of Cargo_Oil_66",
+   "location_cm": [
+    260.0,
+    1360.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    1360.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_100",
+   "bone": "Root",
+   "use": "pivot of Cargo_Oil_100",
+   "location_cm": [
+    560.0,
+    1360.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    1360.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_Sling",
+   "bone": "Root",
+   "use": "pivot of Cargo_Oil_Sling: apex ring, hang it on the aircraft's cargo hook",
+   "location_cm": [
+    920.0,
+    1360.0,
+    372.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    1360.0,
+    372.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_33",
+   "bone": "Root",
+   "use": "pivot of Cargo_Fuel_33",
+   "location_cm": [
+    0.0,
+    1700.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    1700.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_66",
+   "bone": "Root",
+   "use": "pivot of Cargo_Fuel_66",
+   "location_cm": [
+    260.0,
+    1700.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    1700.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_100",
+   "bone": "Root",
+   "use": "pivot of Cargo_Fuel_100",
+   "location_cm": [
+    560.0,
+    1700.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    1700.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_Sling",
+   "bone": "Root",
+   "use": "pivot of Cargo_Fuel_Sling: apex ring, hang it on the aircraft's cargo hook",
+   "location_cm": [
+    920.0,
+    1700.0,
+    364.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    1700.0,
+    364.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_33",
+   "bone": "Root",
+   "use": "pivot of Cargo_Electronics_33",
+   "location_cm": [
+    0.0,
+    2040.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    2040.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_66",
+   "bone": "Root",
+   "use": "pivot of Cargo_Electronics_66",
+   "location_cm": [
+    260.0,
+    2040.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    2040.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_100",
+   "bone": "Root",
+   "use": "pivot of Cargo_Electronics_100",
+   "location_cm": [
+    560.0,
+    2040.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    2040.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_Sling",
+   "bone": "Root",
+   "use": "pivot of Cargo_Electronics_Sling: apex ring, hang it on the aircraft's cargo hook",
+   "location_cm": [
+    920.0,
+    2040.0,
+    353.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    2040.0,
+    353.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pallet_Wood",
+   "bone": "Root",
+   "use": "pivot of Pallet_Wood",
+   "location_cm": [
+    0.0,
+    -440.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -440.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pallet_463L_Half",
+   "bone": "Root",
+   "use": "pivot of Pallet_463L_Half",
+   "location_cm": [
+    240.0,
+    -440.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    240.0,
+    -440.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Net_Internal",
+   "bone": "Root",
+   "use": "pivot of Net_Internal",
+   "location_cm": [
+    560.0,
+    -440.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    -440.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Net_Sling",
+   "bone": "Root",
+   "use": "pivot of Net_Sling",
+   "location_cm": [
+    900.0,
+    -440.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    900.0,
+    -440.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Container_Small",
+   "bone": "Root",
+   "use": "pivot of Container_Small",
+   "location_cm": [
+    0.0,
+    -800.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -800.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Fuel_Bladder",
+   "bone": "Root",
+   "use": "pivot of Fuel_Bladder",
+   "location_cm": [
+    310.0,
+    -800.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    310.0,
+    -800.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Crate_Large",
+   "bone": "Root",
+   "use": "pivot of Crate_Large",
+   "location_cm": [
+    540.0,
+    -800.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    540.0,
+    -800.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Crate_Small",
+   "bone": "Root",
+   "use": "pivot of Crate_Small",
+   "location_cm": [
+    720.0,
+    -800.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    720.0,
+    -800.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Drum_208L",
+   "bone": "Root",
+   "use": "pivot of Drum_208L",
+   "location_cm": [
+    850.0,
+    -800.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    850.0,
+    -800.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Jerrycan_20L",
+   "bone": "Root",
+   "use": "pivot of Jerrycan_20L",
+   "location_cm": [
+    950.0,
+    -800.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    950.0,
+    -800.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sling_Set_4Leg",
+   "bone": "Root",
+   "use": "pivot of Sling_Set_4Leg: apex ring",
+   "location_cm": [
+    0.0,
+    -1120.0,
+    235.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -1120.0,
+    235.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sling_Hook",
+   "bone": "Root",
+   "use": "pivot of Sling_Hook",
+   "location_cm": [
+    160.0,
+    -1120.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    160.0,
+    -1120.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Strap_Ratchet",
+   "bone": "Root",
+   "use": "pivot of Strap_Ratchet",
+   "location_cm": [
+    390.0,
+    -1120.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    390.0,
+    -1120.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Chain_Binder",
+   "bone": "Root",
+   "use": "pivot of Chain_Binder",
+   "location_cm": [
+    690.0,
+    -1120.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    690.0,
+    -1120.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Tiedown_Ring",
+   "bone": "Root",
+   "use": "pivot of Tiedown_Ring",
+   "location_cm": [
+    860.0,
+    -1120.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    860.0,
+    -1120.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Container_Small_Lift_FL",
+   "bone": "Root",
+   "use": "top corner casting: foot of one sling leg",
+   "location_cm": [
+    111.0,
+    -887.0,
+    200.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    111.0,
+    -887.0,
+    200.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pallet_463L_Half_Ring_FL",
+   "bone": "Root",
+   "use": "tie-down ring near the corner",
+   "location_cm": [
+    336.0,
+    -509.0,
+    6.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    336.0,
+    -509.0,
+    6.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Sling_Set_4Leg_FL",
+   "bone": "Root",
+   "use": "end of one hanging leg",
+   "location_cm": [
+    34.0,
+    -1146.0,
+    12.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    34.0,
+    -1146.0,
+    12.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Container_Small_Lift_FR",
+   "bone": "Root",
+   "use": "top corner casting: foot of one sling leg",
+   "location_cm": [
+    111.0,
+    -713.0,
+    200.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    111.0,
+    -713.0,
+    200.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pallet_463L_Half_Ring_FR",
+   "bone": "Root",
+   "use": "tie-down ring near the corner",
+   "location_cm": [
+    336.0,
+    -371.0,
+    6.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    336.0,
+    -371.0,
+    6.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Sling_Set_4Leg_FR",
+   "bone": "Root",
+   "use": "end of one hanging leg",
+   "location_cm": [
+    34.0,
+    -1094.0,
+    12.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    34.0,
+    -1094.0,
+    12.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Container_Small_Lift_AL",
+   "bone": "Root",
+   "use": "top corner casting: foot of one sling leg",
+   "location_cm": [
+    -111.0,
+    -887.0,
+    200.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -111.0,
+    -887.0,
+    200.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pallet_463L_Half_Ring_AL",
+   "bone": "Root",
+   "use": "tie-down ring near the corner",
+   "location_cm": [
+    144.0,
+    -509.0,
+    6.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    144.0,
+    -509.0,
+    6.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Sling_Set_4Leg_AL",
+   "bone": "Root",
+   "use": "end of one hanging leg",
+   "location_cm": [
+    -34.0,
+    -1146.0,
+    12.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -34.0,
+    -1146.0,
+    12.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Container_Small_Lift_AR",
+   "bone": "Root",
+   "use": "top corner casting: foot of one sling leg",
+   "location_cm": [
+    -111.0,
+    -713.0,
+    200.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -111.0,
+    -713.0,
+    200.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pallet_463L_Half_Ring_AR",
+   "bone": "Root",
+   "use": "tie-down ring near the corner",
+   "location_cm": [
+    144.0,
+    -371.0,
+    6.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    144.0,
+    -371.0,
+    6.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Sling_Set_4Leg_AR",
+   "bone": "Root",
+   "use": "end of one hanging leg",
+   "location_cm": [
+    -34.0,
+    -1094.0,
+    12.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -34.0,
+    -1094.0,
+    12.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Container_Small_Apex",
+   "bone": "Root",
+   "use": "where the apex link of a sling set sits above the container",
+   "location_cm": [
+    0.0,
+    -800.0,
+    360.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -800.0,
+    360.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pallet_Wood_Load",
+   "bone": "Root",
+   "use": "deck: put a load here",
+   "location_cm": [
+    0.0,
+    -440.0,
+    14.4
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -440.0,
+    14.4
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pallet_463L_Half_Load",
+   "bone": "Root",
+   "use": "deck: put a load here",
+   "location_cm": [
+    240.0,
+    -440.0,
+    5.7
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    240.0,
+    -440.0,
+    5.7
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sling_Hook_Eye",
+   "bone": "Root",
+   "use": "inside top of the eye",
+   "location_cm": [
+    160.0,
+    -1120.0,
+    28.75
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    160.0,
+    -1120.0,
+    28.75
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Net_Sling_Apex",
+   "bone": "Root",
+   "use": "where the apex link of a sling set sits above the net",
+   "location_cm": [
+    900.0,
+    -440.0,
+    300.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    900.0,
+    -440.0,
+    300.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Strap_Ratchet_End_F",
+   "bone": "Root",
+   "use": "hook end",
+   "location_cm": [
+    540.0,
+    -1120.0,
+    3.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    540.0,
+    -1120.0,
+    3.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Strap_Ratchet_End_A",
+   "bone": "Root",
+   "use": "hook end",
+   "location_cm": [
+    240.0,
+    -1120.0,
+    3.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    240.0,
+    -1120.0,
+    3.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Chain_Binder_End_F",
+   "bone": "Root",
+   "use": "hook end",
+   "location_cm": [
+    785.0,
+    -1120.0,
+    3.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    785.0,
+    -1120.0,
+    3.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Chain_Binder_End_A",
+   "bone": "Root",
+   "use": "hook end",
+   "location_cm": [
+    595.0,
+    -1120.0,
+    3.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    595.0,
+    -1120.0,
+    3.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_33_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_33_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    0.0,
+    -0.0,
+    44.2
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    44.2
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_33_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    -50.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    -50.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_33_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    50.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    50.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_33_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    -50.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    -50.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_33_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    50.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    50.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_66_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    260.0,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_66_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    260.0,
+    -0.0,
+    82.6
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    -0.0,
+    82.6
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_66_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    -50.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    -50.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_66_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    50.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    50.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_66_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    -50.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    -50.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_66_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    50.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    50.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_100_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    560.0,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    -0.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_100_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    560.0,
+    -0.0,
+    97.9
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    -0.0,
+    97.9
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_100_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    -60.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    -60.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_100_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    60.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    60.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_100_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    -60.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    -60.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_100_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    60.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    60.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_Sling_Lift",
+   "bone": "Root",
+   "use": "apex ring, same place as the pivot",
+   "location_cm": [
+    920.0,
+    -0.0,
+    325.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    -0.0,
+    325.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_ConstructionMaterials_Sling_Base",
+   "bone": "Root",
+   "use": "underside of the load: touchdown height",
+   "location_cm": [
+    920.0,
+    -0.0,
+    55.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    -0.0,
+    55.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_33_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    0.0,
+    340.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    340.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_33_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    0.0,
+    340.0,
+    40.9
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    340.0,
+    40.9
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_33_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    290.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    290.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_33_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    390.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    390.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_33_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    290.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    290.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_33_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    390.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    390.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_66_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    260.0,
+    340.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    340.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_66_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    260.0,
+    340.0,
+    61.4
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    340.0,
+    61.4
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_66_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    290.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    290.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_66_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    390.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    390.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_66_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    290.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    290.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_66_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    390.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    390.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_100_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    560.0,
+    340.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    340.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_100_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    560.0,
+    340.0,
+    61.1
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    340.0,
+    61.1
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_100_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    645.0,
+    267.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    645.0,
+    267.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_100_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    645.0,
+    413.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    645.0,
+    413.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_100_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    475.0,
+    267.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    475.0,
+    267.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_100_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    475.0,
+    413.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    475.0,
+    413.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_Sling_Lift",
+   "bone": "Root",
+   "use": "apex ring, same place as the pivot",
+   "location_cm": [
+    920.0,
+    340.0,
+    286.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    340.0,
+    286.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Steel_Sling_Base",
+   "bone": "Root",
+   "use": "underside of the load: touchdown height",
+   "location_cm": [
+    920.0,
+    340.0,
+    55.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    340.0,
+    55.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_33_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    0.0,
+    680.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    680.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_33_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    0.0,
+    680.0,
+    49.4
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    680.0,
+    49.4
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_33_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    630.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    630.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_33_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    730.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    730.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_33_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    630.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    630.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_33_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    730.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    730.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_66_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    260.0,
+    680.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    680.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_66_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    260.0,
+    680.0,
+    80.3
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    680.0,
+    80.3
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_66_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    630.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    630.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_66_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    730.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    730.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_66_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    630.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    630.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_66_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    730.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    730.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_100_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    560.0,
+    680.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    680.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_100_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    560.0,
+    680.0,
+    90.2
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    680.0,
+    90.2
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_100_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    620.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    620.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_100_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    740.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    740.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_100_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    620.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    620.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_100_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    740.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    740.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_Sling_Lift",
+   "bone": "Root",
+   "use": "apex ring, same place as the pivot",
+   "location_cm": [
+    920.0,
+    680.0,
+    310.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    680.0,
+    310.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Aluminum_Sling_Base",
+   "bone": "Root",
+   "use": "underside of the load: touchdown height",
+   "location_cm": [
+    920.0,
+    680.0,
+    55.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    680.0,
+    55.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_33_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    0.0,
+    1020.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    1020.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_33_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    0.0,
+    1020.0,
+    85.4
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    1020.0,
+    85.4
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_33_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    970.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    970.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_33_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    1070.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    1070.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_33_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    970.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    970.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_33_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    1070.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    1070.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_66_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    260.0,
+    1020.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    1020.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_66_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    260.0,
+    1020.0,
+    110.3
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    1020.0,
+    110.3
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_66_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    970.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    970.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_66_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    1070.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    1070.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_66_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    970.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    970.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_66_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    1070.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    1070.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_100_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    560.0,
+    1020.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    1020.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_100_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    560.0,
+    1020.0,
+    140.8
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    1020.0,
+    140.8
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_100_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    960.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    960.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_100_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    1080.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    1080.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_100_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    960.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    960.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_100_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    1080.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    1080.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_Sling_Lift",
+   "bone": "Root",
+   "use": "apex ring, same place as the pivot",
+   "location_cm": [
+    920.0,
+    1020.0,
+    347.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    1020.0,
+    347.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Food_Sling_Base",
+   "bone": "Root",
+   "use": "underside of the load: touchdown height",
+   "location_cm": [
+    920.0,
+    1020.0,
+    55.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    1020.0,
+    55.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_33_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    0.0,
+    1360.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    1360.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_33_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    0.0,
+    1360.0,
+    102.8
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    1360.0,
+    102.8
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_33_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    1310.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    1310.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_33_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    1410.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    1410.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_33_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    1310.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    1310.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_33_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    1410.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    1410.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_66_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    260.0,
+    1360.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    1360.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_66_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    260.0,
+    1360.0,
+    102.8
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    1360.0,
+    102.8
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_66_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    1310.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    1310.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_66_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    1410.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    1410.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_66_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    1310.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    1310.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_66_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    1410.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    1410.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_100_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    560.0,
+    1360.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    1360.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_100_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    560.0,
+    1360.0,
+    141.3
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    1360.0,
+    141.3
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_100_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    1300.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    1300.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_100_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    1420.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    1420.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_100_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    1300.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    1300.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_100_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    1420.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    1420.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_Sling_Lift",
+   "bone": "Root",
+   "use": "apex ring, same place as the pivot",
+   "location_cm": [
+    920.0,
+    1360.0,
+    372.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    1360.0,
+    372.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Oil_Sling_Base",
+   "bone": "Root",
+   "use": "underside of the load: touchdown height",
+   "location_cm": [
+    920.0,
+    1360.0,
+    55.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    1360.0,
+    55.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_33_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    0.0,
+    1700.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    1700.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_33_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    0.0,
+    1700.0,
+    72.4
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    1700.0,
+    72.4
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_33_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    1650.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    1650.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_33_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    1750.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    1750.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_33_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    1650.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    1650.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_33_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    1750.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    1750.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_66_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    260.0,
+    1700.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    1700.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_66_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    260.0,
+    1700.0,
+    128.5
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    1700.0,
+    128.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_66_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    1650.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    1650.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_66_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    1750.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    1750.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_66_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    1650.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    1650.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_66_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    1750.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    1750.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_100_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    560.0,
+    1700.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    1700.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_100_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    560.0,
+    1700.0,
+    138.3
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    1700.0,
+    138.3
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_100_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    655.0,
+    1612.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    655.0,
+    1612.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_100_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    655.0,
+    1788.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    655.0,
+    1788.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_100_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    465.0,
+    1612.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    465.0,
+    1612.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_100_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    465.0,
+    1788.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    465.0,
+    1788.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_Sling_Lift",
+   "bone": "Root",
+   "use": "apex ring, same place as the pivot",
+   "location_cm": [
+    920.0,
+    1700.0,
+    364.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    1700.0,
+    364.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Fuel_Sling_Base",
+   "bone": "Root",
+   "use": "underside of the load: touchdown height",
+   "location_cm": [
+    920.0,
+    1700.0,
+    55.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    1700.0,
+    55.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_33_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    0.0,
+    2040.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    2040.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_33_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    0.0,
+    2040.0,
+    69.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    2040.0,
+    69.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_33_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    1990.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    1990.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_33_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    60.0,
+    2090.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    60.0,
+    2090.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_33_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    1990.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    1990.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_33_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    -60.0,
+    2090.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    -60.0,
+    2090.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_66_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    260.0,
+    2040.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    2040.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_66_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    260.0,
+    2040.0,
+    118.1
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    260.0,
+    2040.0,
+    118.1
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_66_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    1990.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    1990.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_66_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    320.0,
+    2090.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    320.0,
+    2090.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_66_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    1990.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    1990.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_66_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    200.0,
+    2090.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    200.0,
+    2090.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_100_Base",
+   "bone": "Root",
+   "use": "floor contact, centre of the footprint",
+   "location_cm": [
+    560.0,
+    2040.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    2040.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_100_Lift",
+   "bone": "Root",
+   "use": "centre of the top: sling hook-up, forklift effects, resource marker",
+   "location_cm": [
+    560.0,
+    2040.0,
+    126.3
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    560.0,
+    2040.0,
+    126.3
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_100_Tie_FL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    1980.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    1980.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_100_Tie_FR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    660.0,
+    2100.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "bone_relative_location_cm": [
+    660.0,
+    2100.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_100_Tie_AL",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    1980.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    1980.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -135.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_100_Tie_AR",
+   "bone": "Root",
+   "use": "corner of the pallet: hook a floor tie-down strap or chain here",
+   "location_cm": [
+    460.0,
+    2100.0,
+    7.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ],
+   "bone_relative_location_cm": [
+    460.0,
+    2100.0,
+    7.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    135.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_Sling_Lift",
+   "bone": "Root",
+   "use": "apex ring, same place as the pivot",
+   "location_cm": [
+    920.0,
+    2040.0,
+    353.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    2040.0,
+    353.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cargo_Electronics_Sling_Base",
+   "bone": "Root",
+   "use": "underside of the load: touchdown height",
+   "location_cm": [
+    920.0,
+    2040.0,
+    55.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    920.0,
+    2040.0,
+    55.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "modules": {
+  "Cargo_ConstructionMaterials_33": {
+   "socket": "Cargo_ConstructionMaterials_33",
+   "use": "timber, plywood, cement, rebar and conduit; 33 % load, about 290 kg",
+   "kind": "static"
+  },
+  "Cargo_ConstructionMaterials_66": {
+   "socket": "Cargo_ConstructionMaterials_66",
+   "use": "timber, plywood, cement, rebar and conduit; 66 % load, about 650 kg",
+   "kind": "static"
+  },
+  "Cargo_ConstructionMaterials_100": {
+   "socket": "Cargo_ConstructionMaterials_100",
+   "use": "timber, plywood, cement, rebar and conduit; 100 % load, about 1340 kg",
+   "kind": "static"
+  },
+  "Cargo_ConstructionMaterials_Sling": {
+   "socket": "Cargo_ConstructionMaterials_Sling",
+   "use": "the full load in a cargo net on a four-leg sling, about 1400 kg",
+   "kind": "static"
+  },
+  "Cargo_Steel_33": {
+   "socket": "Cargo_Steel_33",
+   "use": "I-beams, plate, strip coil and reinforcing bar; 33 % load, about 780 kg",
+   "kind": "static"
+  },
+  "Cargo_Steel_66": {
+   "socket": "Cargo_Steel_66",
+   "use": "I-beams, plate, strip coil and reinforcing bar; 66 % load, about 1435 kg",
+   "kind": "static"
+  },
+  "Cargo_Steel_100": {
+   "socket": "Cargo_Steel_100",
+   "use": "I-beams, plate, strip coil and reinforcing bar; 100 % load, about 2425 kg",
+   "kind": "static"
+  },
+  "Cargo_Steel_Sling": {
+   "socket": "Cargo_Steel_Sling",
+   "use": "the full load in a cargo net on a four-leg sling, about 2485 kg",
+   "kind": "static"
+  },
+  "Cargo_Aluminum_33": {
+   "socket": "Cargo_Aluminum_33",
+   "use": "ingots and extrusions; 33 % load, about 340 kg",
+   "kind": "static"
+  },
+  "Cargo_Aluminum_66": {
+   "socket": "Cargo_Aluminum_66",
+   "use": "ingots and extrusions; 66 % load, about 660 kg",
+   "kind": "static"
+  },
+  "Cargo_Aluminum_100": {
+   "socket": "Cargo_Aluminum_100",
+   "use": "ingots and extrusions; 100 % load, about 1390 kg",
+   "kind": "static"
+  },
+  "Cargo_Aluminum_Sling": {
+   "socket": "Cargo_Aluminum_Sling",
+   "use": "the full load in a cargo net on a four-leg sling, about 1450 kg",
+   "kind": "static"
+  },
+  "Cargo_Food_33": {
+   "socket": "Cargo_Food_33",
+   "use": "ration cartons, crates and drinking water; 33 % load, about 190 kg",
+   "kind": "static"
+  },
+  "Cargo_Food_66": {
+   "socket": "Cargo_Food_66",
+   "use": "ration cartons, crates and drinking water; 66 % load, about 360 kg",
+   "kind": "static"
+  },
+  "Cargo_Food_100": {
+   "socket": "Cargo_Food_100",
+   "use": "ration cartons, crates and drinking water; 100 % load, about 930 kg",
+   "kind": "static"
+  },
+  "Cargo_Food_Sling": {
+   "socket": "Cargo_Food_Sling",
+   "use": "the full load in a cargo net on a four-leg sling, about 990 kg",
+   "kind": "static"
+  },
+  "Cargo_Oil_33": {
+   "socket": "Cargo_Oil_33",
+   "use": "208 L drums and 20 L pails of lubricant; 33 % load, about 330 kg",
+   "kind": "static"
+  },
+  "Cargo_Oil_66": {
+   "socket": "Cargo_Oil_66",
+   "use": "208 L drums and 20 L pails of lubricant; 66 % load, about 560 kg",
+   "kind": "static"
+  },
+  "Cargo_Oil_100": {
+   "socket": "Cargo_Oil_100",
+   "use": "208 L drums and 20 L pails of lubricant; 100 % load, about 1370 kg",
+   "kind": "static"
+  },
+  "Cargo_Oil_Sling": {
+   "socket": "Cargo_Oil_Sling",
+   "use": "the full load in a cargo net on a four-leg sling, about 1430 kg",
+   "kind": "static"
+  },
+  "Cargo_Fuel_33": {
+   "socket": "Cargo_Fuel_33",
+   "use": "jerrycans, 500 gal collapsible drum and transfer pump; 33 % load, about 260 kg",
+   "kind": "static"
+  },
+  "Cargo_Fuel_66": {
+   "socket": "Cargo_Fuel_66",
+   "use": "jerrycans, 500 gal collapsible drum and transfer pump; 66 % load, about 465 kg",
+   "kind": "static"
+  },
+  "Cargo_Fuel_100": {
+   "socket": "Cargo_Fuel_100",
+   "use": "jerrycans, 500 gal collapsible drum and transfer pump; 100 % load, about 1955 kg",
+   "kind": "static"
+  },
+  "Cargo_Fuel_Sling": {
+   "socket": "Cargo_Fuel_Sling",
+   "use": "the full load in a cargo net on a four-leg sling, about 2015 kg",
+   "kind": "static"
+  },
+  "Cargo_Electronics_33": {
+   "socket": "Cargo_Electronics_33",
+   "use": "server racks, transit cases and antistatic cartons; 33 % load, about 150 kg",
+   "kind": "static"
+  },
+  "Cargo_Electronics_66": {
+   "socket": "Cargo_Electronics_66",
+   "use": "server racks, transit cases and antistatic cartons; 66 % load, about 310 kg",
+   "kind": "static"
+  },
+  "Cargo_Electronics_100": {
+   "socket": "Cargo_Electronics_100",
+   "use": "server racks, transit cases and antistatic cartons; 100 % load, about 750 kg",
+   "kind": "static"
+  },
+  "Cargo_Electronics_Sling": {
+   "socket": "Cargo_Electronics_Sling",
+   "use": "the full load in a cargo net on a four-leg sling, about 810 kg",
+   "kind": "static"
+  },
+  "Pallet_Wood": {
+   "socket": "Pallet_Wood",
+   "use": "four-way timber pallet; about 24 kg",
+   "kind": "static"
+  },
+  "Pallet_463L_Half": {
+   "socket": "Pallet_463L_Half",
+   "use": "aluminium half pallet with fourteen tie-down rings; rated 2270 kg here; about 85 kg",
+   "kind": "static"
+  },
+  "Net_Internal": {
+   "socket": "Net_Internal",
+   "use": "cargo net draped over a full 2.0 x 1.2 m load; same pivot as the load; about 14 kg",
+   "kind": "static"
+  },
+  "Net_Sling": {
+   "socket": "Net_Sling",
+   "use": "sling net closed round a full 2.0 x 1.2 m load; same pivot as the load; about 22 kg",
+   "kind": "static"
+  },
+  "Container_Small": {
+   "socket": "Container_Small",
+   "use": "steel container; too tall for the cabin, underslung only; about 1180 kg",
+   "kind": "static"
+  },
+  "Fuel_Bladder": {
+   "socket": "Fuel_Bladder",
+   "use": "500 US gal collapsible drum, full; about 1680 kg",
+   "kind": "static"
+  },
+  "Crate_Large": {
+   "socket": "Crate_Large",
+   "use": "timber-framed plywood crate; about 420 kg",
+   "kind": "static"
+  },
+  "Crate_Small": {
+   "socket": "Crate_Small",
+   "use": "timber-framed plywood crate with rope handles; about 120 kg",
+   "kind": "static"
+  },
+  "Drum_208L": {
+   "socket": "Drum_208L",
+   "use": "steel drum, full of oil; about 195 kg",
+   "kind": "static"
+  },
+  "Jerrycan_20L": {
+   "socket": "Jerrycan_20L",
+   "use": "steel can, full; about 21 kg",
+   "kind": "static"
+  },
+  "Sling_Set_4Leg": {
+   "socket": "Sling_Set_4Leg",
+   "use": "four-leg sling hanging free from its apex link; about 26 kg",
+   "kind": "static"
+  },
+  "Sling_Hook": {
+   "socket": "Sling_Hook",
+   "use": "swivel load hook with latch, standing on its point; about 3.2 kg",
+   "kind": "static"
+  },
+  "Strap_Ratchet": {
+   "socket": "Strap_Ratchet",
+   "use": "50 mm ratchet strap, 3 m between the hooks, tensioned along X; about 2.1 kg",
+   "kind": "static"
+  },
+  "Chain_Binder": {
+   "socket": "Chain_Binder",
+   "use": "10 mm chain with a lever binder, tensioned along X; about 7.5 kg",
+   "kind": "static"
+  },
+  "Tiedown_Ring": {
+   "socket": "Tiedown_Ring",
+   "use": "floor fitting with a hinged D-ring; about 0.9 kg",
+   "kind": "static"
+  }
+ },
+ "configurations": {
+  "All": {
+   "modules": [
+    "Cargo_ConstructionMaterials_33",
+    "Cargo_ConstructionMaterials_66",
+    "Cargo_ConstructionMaterials_100",
+    "Cargo_ConstructionMaterials_Sling",
+    "Cargo_Steel_33",
+    "Cargo_Steel_66",
+    "Cargo_Steel_100",
+    "Cargo_Steel_Sling",
+    "Cargo_Aluminum_33",
+    "Cargo_Aluminum_66",
+    "Cargo_Aluminum_100",
+    "Cargo_Aluminum_Sling",
+    "Cargo_Food_33",
+    "Cargo_Food_66",
+    "Cargo_Food_100",
+    "Cargo_Food_Sling",
+    "Cargo_Oil_33",
+    "Cargo_Oil_66",
+    "Cargo_Oil_100",
+    "Cargo_Oil_Sling",
+    "Cargo_Fuel_33",
+    "Cargo_Fuel_66",
+    "Cargo_Fuel_100",
+    "Cargo_Fuel_Sling",
+    "Cargo_Electronics_33",
+    "Cargo_Electronics_66",
+    "Cargo_Electronics_100",
+    "Cargo_Electronics_Sling",
+    "Pallet_Wood",
+    "Pallet_463L_Half",
+    "Net_Internal",
+    "Net_Sling",
+    "Container_Small",
+    "Fuel_Bladder",
+    "Crate_Large",
+    "Crate_Small",
+    "Drum_208L",
+    "Jerrycan_20L",
+    "Sling_Set_4Leg",
+    "Sling_Hook",
+    "Strap_Ratchet",
+    "Chain_Binder",
+    "Tiedown_Ring"
+   ],
+   "use": "everything, for the overview"
+  },
+  "ConstructionMaterials": {
+   "modules": [
+    "Cargo_ConstructionMaterials_33",
+    "Cargo_ConstructionMaterials_66",
+    "Cargo_ConstructionMaterials_100",
+    "Cargo_ConstructionMaterials_Sling"
+   ],
+   "use": "timber, plywood, cement, rebar and conduit"
+  },
+  "Steel": {
+   "modules": [
+    "Cargo_Steel_33",
+    "Cargo_Steel_66",
+    "Cargo_Steel_100",
+    "Cargo_Steel_Sling"
+   ],
+   "use": "I-beams, plate, strip coil and reinforcing bar"
+  },
+  "Aluminum": {
+   "modules": [
+    "Cargo_Aluminum_33",
+    "Cargo_Aluminum_66",
+    "Cargo_Aluminum_100",
+    "Cargo_Aluminum_Sling"
+   ],
+   "use": "ingots and extrusions"
+  },
+  "Food": {
+   "modules": [
+    "Cargo_Food_33",
+    "Cargo_Food_66",
+    "Cargo_Food_100",
+    "Cargo_Food_Sling"
+   ],
+   "use": "ration cartons, crates and drinking water"
+  },
+  "Oil": {
+   "modules": [
+    "Cargo_Oil_33",
+    "Cargo_Oil_66",
+    "Cargo_Oil_100",
+    "Cargo_Oil_Sling"
+   ],
+   "use": "208 L drums and 20 L pails of lubricant"
+  },
+  "Fuel": {
+   "modules": [
+    "Cargo_Fuel_33",
+    "Cargo_Fuel_66",
+    "Cargo_Fuel_100",
+    "Cargo_Fuel_Sling"
+   ],
+   "use": "jerrycans, 500 gal collapsible drum and transfer pump"
+  },
+  "Electronics": {
+   "modules": [
+    "Cargo_Electronics_33",
+    "Cargo_Electronics_66",
+    "Cargo_Electronics_100",
+    "Cargo_Electronics_Sling"
+   ],
+   "use": "server racks, transit cases and antistatic cartons"
+  },
+  "Equipment": {
+   "modules": [
+    "Pallet_Wood",
+    "Pallet_463L_Half",
+    "Net_Internal",
+    "Net_Sling",
+    "Container_Small",
+    "Fuel_Bladder",
+    "Crate_Large",
+    "Crate_Small",
+    "Drum_208L",
+    "Jerrycan_20L",
+    "Sling_Set_4Leg",
+    "Sling_Hook",
+    "Strap_Ratchet",
+    "Chain_Binder",
+    "Tiedown_Ring"
+   ],
+   "use": "cargo handling equipment"
+  }
+ },
+ "materials": {
+  "M_Cargo_cargo_a": {
+   "use": "construction materials and food: timber, plywood, sacks, cartons, crates, water cans",
+   "folder": "AirCargo/Textures",
+   "files": [
+    "T_Cargo_cargo_a_BaseColor.png",
+    "T_Cargo_cargo_a_Normal.png",
+    "T_Cargo_cargo_a_ORM.png"
+   ],
+   "layout": "60a42959d1bd",
+   "density_px_per_m": 416,
+   "size": 4096,
+   "covered": 0.633,
+   "painted": false,
+   "emissive": false
+  },
+  "M_Cargo_cargo_b": {
+   "use": "steel, aluminium and oil",
+   "folder": "AirCargo/Textures",
+   "files": [
+    "T_Cargo_cargo_b_BaseColor.png",
+    "T_Cargo_cargo_b_Normal.png",
+    "T_Cargo_cargo_b_ORM.png"
+   ],
+   "layout": "ae1e296b69d9",
+   "density_px_per_m": 321,
+   "size": 4096,
+   "covered": 0.579,
+   "painted": false,
+   "emissive": false
+  },
+  "M_Cargo_cargo_c": {
+   "use": "fuel, electronics, crates and the container",
+   "folder": "AirCargo/Textures",
+   "files": [
+    "T_Cargo_cargo_c_BaseColor.png",
+    "T_Cargo_cargo_c_Normal.png",
+    "T_Cargo_cargo_c_ORM.png"
+   ],
+   "layout": "7996bbedc5b8",
+   "density_px_per_m": 352,
+   "size": 4096,
+   "covered": 0.677,
+   "painted": false,
+   "emissive": false
+  },
+  "M_Cargo_cargo_equip": {
+   "use": "pallets, dunnage, nets, slings, straps, chains, tie-down hardware",
+   "folder": "AirCargo/Textures",
+   "files": [
+    "T_Cargo_cargo_equip_BaseColor.png",
+    "T_Cargo_cargo_equip_Normal.png",
+    "T_Cargo_cargo_equip_ORM.png"
+   ],
+   "layout": "cb299ed9055d",
+   "density_px_per_m": 680,
+   "size": 4096,
+   "covered": 0.715,
+   "painted": false,
+   "emissive": false
+  }
+ },
+ "clips": {},
+ "export": {
+  "glb": {
+   "file": "cargo.glb",
+   "mb": 24.8
+  },
+  "modules": {
+   "SM_Cargo_Cargo_ConstructionMaterials_33": {
+    "module": "Cargo_ConstructionMaterials_33",
+    "folder": "ConstructionMaterials",
+    "bone": "Root",
+    "socket": "Cargo_ConstructionMaterials_33",
+    "pivot_ue_cm": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "size_cm": [
+     120.7,
+     107.9,
+     44.2
+    ],
+    "tris": [
+     3510,
+     1576,
+     466
+    ],
+    "materials": [
+     "M_Cargo_cargo_a",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_ConstructionMaterials_66": {
+    "module": "Cargo_ConstructionMaterials_66",
+    "folder": "ConstructionMaterials",
+    "bone": "Root",
+    "socket": "Cargo_ConstructionMaterials_66",
+    "pivot_ue_cm": [
+     260.0,
+     -0.0,
+     0.0
+    ],
+    "size_cm": [
+     120.8,
+     108.1,
+     82.6
+    ],
+    "tris": [
+     5522,
+     2477,
+     744
+    ],
+    "materials": [
+     "M_Cargo_cargo_a",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_ConstructionMaterials_100": {
+    "module": "Cargo_ConstructionMaterials_100",
+    "folder": "ConstructionMaterials",
+    "bone": "Root",
+    "socket": "Cargo_ConstructionMaterials_100",
+    "pivot_ue_cm": [
+     560.0,
+     -0.0,
+     0.0
+    ],
+    "size_cm": [
+     200.5,
+     128.4,
+     97.9
+    ],
+    "tris": [
+     13304,
+     5981,
+     1805
+    ],
+    "materials": [
+     "M_Cargo_cargo_a",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_ConstructionMaterials_Sling": {
+    "module": "Cargo_ConstructionMaterials_Sling",
+    "folder": "ConstructionMaterials",
+    "bone": "Root",
+    "socket": "Cargo_ConstructionMaterials_Sling",
+    "pivot_ue_cm": [
+     920.0,
+     -0.0,
+     325.0
+    ],
+    "size_cm": [
+     204.6,
+     132.2,
+     274.6
+    ],
+    "tris": [
+     22083,
+     9932,
+     3111
+    ],
+    "materials": [
+     "M_Cargo_cargo_a",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Steel_33": {
+    "module": "Cargo_Steel_33",
+    "folder": "Steel",
+    "bone": "Root",
+    "socket": "Cargo_Steel_33",
+    "pivot_ue_cm": [
+     0.0,
+     340.0,
+     0.0
+    ],
+    "size_cm": [
+     120.5,
+     100.5,
+     40.9
+    ],
+    "tris": [
+     3304,
+     1481,
+     438
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Steel_66": {
+    "module": "Cargo_Steel_66",
+    "folder": "Steel",
+    "bone": "Root",
+    "socket": "Cargo_Steel_66",
+    "pivot_ue_cm": [
+     260.0,
+     340.0,
+     0.0
+    ],
+    "size_cm": [
+     122.2,
+     100.5,
+     61.4
+    ],
+    "tris": [
+     4968,
+     2231,
+     672
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Steel_100": {
+    "module": "Cargo_Steel_100",
+    "folder": "Steel",
+    "bone": "Root",
+    "socket": "Cargo_Steel_100",
+    "pivot_ue_cm": [
+     560.0,
+     340.0,
+     0.0
+    ],
+    "size_cm": [
+     198.8,
+     150.6,
+     61.1
+    ],
+    "tris": [
+     11237,
+     5052,
+     1542
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Steel_Sling": {
+    "module": "Cargo_Steel_Sling",
+    "folder": "Steel",
+    "bone": "Root",
+    "socket": "Cargo_Steel_Sling",
+    "pivot_ue_cm": [
+     920.0,
+     340.0,
+     286.0
+    ],
+    "size_cm": [
+     202.8,
+     154.3,
+     235.5
+    ],
+    "tris": [
+     19706,
+     8864,
+     3111
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Aluminum_33": {
+    "module": "Cargo_Aluminum_33",
+    "folder": "Aluminum",
+    "bone": "Root",
+    "socket": "Cargo_Aluminum_33",
+    "pivot_ue_cm": [
+     0.0,
+     680.0,
+     0.0
+    ],
+    "size_cm": [
+     120.7,
+     100.8,
+     49.4
+    ],
+    "tris": [
+     4853,
+     2180,
+     649
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Aluminum_66": {
+    "module": "Cargo_Aluminum_66",
+    "folder": "Aluminum",
+    "bone": "Root",
+    "socket": "Cargo_Aluminum_66",
+    "pivot_ue_cm": [
+     260.0,
+     680.0,
+     0.0
+    ],
+    "size_cm": [
+     120.7,
+     100.7,
+     80.3
+    ],
+    "tris": [
+     10310,
+     4634,
+     1409
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Aluminum_100": {
+    "module": "Cargo_Aluminum_100",
+    "folder": "Aluminum",
+    "bone": "Root",
+    "socket": "Cargo_Aluminum_100",
+    "pivot_ue_cm": [
+     560.0,
+     680.0,
+     0.0
+    ],
+    "size_cm": [
+     199.3,
+     125.0,
+     90.2
+    ],
+    "tris": [
+     15578,
+     7006,
+     2141
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Aluminum_Sling": {
+    "module": "Cargo_Aluminum_Sling",
+    "folder": "Aluminum",
+    "bone": "Root",
+    "socket": "Cargo_Aluminum_Sling",
+    "pivot_ue_cm": [
+     920.0,
+     680.0,
+     310.0
+    ],
+    "size_cm": [
+     204.1,
+     128.7,
+     259.7
+    ],
+    "tris": [
+     24252,
+     10910,
+     3465
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Food_33": {
+    "module": "Cargo_Food_33",
+    "folder": "Food",
+    "bone": "Root",
+    "socket": "Cargo_Food_33",
+    "pivot_ue_cm": [
+     0.0,
+     1020.0,
+     0.0
+    ],
+    "size_cm": [
+     120.5,
+     103.4,
+     85.4
+    ],
+    "tris": [
+     4196,
+     1882,
+     554
+    ],
+    "materials": [
+     "M_Cargo_cargo_a",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Food_66": {
+    "module": "Cargo_Food_66",
+    "folder": "Food",
+    "bone": "Root",
+    "socket": "Cargo_Food_66",
+    "pivot_ue_cm": [
+     260.0,
+     1020.0,
+     0.0
+    ],
+    "size_cm": [
+     120.7,
+     108.1,
+     110.3
+    ],
+    "tris": [
+     5998,
+     2694,
+     802
+    ],
+    "materials": [
+     "M_Cargo_cargo_a",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Food_100": {
+    "module": "Cargo_Food_100",
+    "folder": "Food",
+    "bone": "Root",
+    "socket": "Cargo_Food_100",
+    "pivot_ue_cm": [
+     560.0,
+     1020.0,
+     0.0
+    ],
+    "size_cm": [
+     200.7,
+     128.3,
+     140.8
+    ],
+    "tris": [
+     13177,
+     5925,
+     1790
+    ],
+    "materials": [
+     "M_Cargo_cargo_a",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Food_Sling": {
+    "module": "Cargo_Food_Sling",
+    "folder": "Food",
+    "bone": "Root",
+    "socket": "Cargo_Food_Sling",
+    "pivot_ue_cm": [
+     920.0,
+     1020.0,
+     347.0
+    ],
+    "size_cm": [
+     205.2,
+     132.1,
+     296.5
+    ],
+    "tris": [
+     23616,
+     10622,
+     3493
+    ],
+    "materials": [
+     "M_Cargo_cargo_a",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Oil_33": {
+    "module": "Cargo_Oil_33",
+    "folder": "Oil",
+    "bone": "Root",
+    "socket": "Cargo_Oil_33",
+    "pivot_ue_cm": [
+     0.0,
+     1360.0,
+     0.0
+    ],
+    "size_cm": [
+     124.6,
+     108.1,
+     102.8
+    ],
+    "tris": [
+     7375,
+     3315,
+     1002
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Oil_66": {
+    "module": "Cargo_Oil_66",
+    "folder": "Oil",
+    "bone": "Root",
+    "socket": "Cargo_Oil_66",
+    "pivot_ue_cm": [
+     260.0,
+     1360.0,
+     0.0
+    ],
+    "size_cm": [
+     121.7,
+     107.6,
+     102.8
+    ],
+    "tris": [
+     9635,
+     4332,
+     1314
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Oil_100": {
+    "module": "Cargo_Oil_100",
+    "folder": "Oil",
+    "bone": "Root",
+    "socket": "Cargo_Oil_100",
+    "pivot_ue_cm": [
+     560.0,
+     1360.0,
+     0.0
+    ],
+    "size_cm": [
+     199.0,
+     126.4,
+     141.3
+    ],
+    "tris": [
+     15133,
+     6805,
+     2054
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Oil_Sling": {
+    "module": "Cargo_Oil_Sling",
+    "folder": "Oil",
+    "bone": "Root",
+    "socket": "Cargo_Oil_Sling",
+    "pivot_ue_cm": [
+     920.0,
+     1360.0,
+     372.0
+    ],
+    "size_cm": [
+     202.8,
+     129.7,
+     321.5
+    ],
+    "tris": [
+     25844,
+     11622,
+     3886
+    ],
+    "materials": [
+     "M_Cargo_cargo_b",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Fuel_33": {
+    "module": "Cargo_Fuel_33",
+    "folder": "Fuel",
+    "bone": "Root",
+    "socket": "Cargo_Fuel_33",
+    "pivot_ue_cm": [
+     0.0,
+     1700.0,
+     0.0
+    ],
+    "size_cm": [
+     122.3,
+     101.2,
+     72.4
+    ],
+    "tris": [
+     10562,
+     4749,
+     1416
+    ],
+    "materials": [
+     "M_Cargo_cargo_c",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Fuel_66": {
+    "module": "Cargo_Fuel_66",
+    "folder": "Fuel",
+    "bone": "Root",
+    "socket": "Cargo_Fuel_66",
+    "pivot_ue_cm": [
+     260.0,
+     1700.0,
+     0.0
+    ],
+    "size_cm": [
+     122.3,
+     101.1,
+     128.5
+    ],
+    "tris": [
+     15197,
+     6833,
+     2063
+    ],
+    "materials": [
+     "M_Cargo_cargo_c",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Fuel_100": {
+    "module": "Cargo_Fuel_100",
+    "folder": "Fuel",
+    "bone": "Root",
+    "socket": "Cargo_Fuel_100",
+    "pivot_ue_cm": [
+     560.0,
+     1700.0,
+     0.0
+    ],
+    "size_cm": [
+     198.6,
+     180.7,
+     138.3
+    ],
+    "tris": [
+     13922,
+     6260,
+     1811
+    ],
+    "materials": [
+     "M_Cargo_cargo_c",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Fuel_Sling": {
+    "module": "Cargo_Fuel_Sling",
+    "folder": "Fuel",
+    "bone": "Root",
+    "socket": "Cargo_Fuel_Sling",
+    "pivot_ue_cm": [
+     920.0,
+     1700.0,
+     364.0
+    ],
+    "size_cm": [
+     202.4,
+     184.5,
+     313.5
+    ],
+    "tris": [
+     25141,
+     11311,
+     4021
+    ],
+    "materials": [
+     "M_Cargo_cargo_c",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Electronics_33": {
+    "module": "Cargo_Electronics_33",
+    "folder": "Electronics",
+    "bone": "Root",
+    "socket": "Cargo_Electronics_33",
+    "pivot_ue_cm": [
+     0.0,
+     2040.0,
+     0.0
+    ],
+    "size_cm": [
+     120.7,
+     105.8,
+     69.0
+    ],
+    "tris": [
+     4645,
+     2082,
+     619
+    ],
+    "materials": [
+     "M_Cargo_cargo_c",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Electronics_66": {
+    "module": "Cargo_Electronics_66",
+    "folder": "Electronics",
+    "bone": "Root",
+    "socket": "Cargo_Electronics_66",
+    "pivot_ue_cm": [
+     260.0,
+     2040.0,
+     0.0
+    ],
+    "size_cm": [
+     123.0,
+     104.3,
+     118.1
+    ],
+    "tris": [
+     6954,
+     3124,
+     913
+    ],
+    "materials": [
+     "M_Cargo_cargo_c",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Cargo_Electronics_100": {
+    "module": "Cargo_Electronics_100",
+    "folder": "Electronics",
+    "bone": "Root",
+    "socket": "Cargo_Electronics_100",
+    "pivot_ue_cm": [
+     560.0,
+     2040.0,
+     0.0
+    ],
+    "size_cm": [
+     199.7,
+     130.6,
+     126.3
+    ],
+    "tris": [
+     15262,
+     6859,
+     2023
+    ],
+    "materials": [
+     "M_Cargo_cargo_c",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Cargo_Electronics_Sling": {
+    "module": "Cargo_Electronics_Sling",
+    "folder": "Electronics",
+    "bone": "Root",
+    "socket": "Cargo_Electronics_Sling",
+    "pivot_ue_cm": [
+     920.0,
+     2040.0,
+     353.0
+    ],
+    "size_cm": [
+     203.9,
+     134.5,
+     302.6
+    ],
+    "tris": [
+     26085,
+     11727,
+     3848
+    ],
+    "materials": [
+     "M_Cargo_cargo_c",
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 2
+   },
+   "SM_Cargo_Pallet_Wood": {
+    "module": "Pallet_Wood",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Pallet_Wood",
+    "pivot_ue_cm": [
+     0.0,
+     -440.0,
+     0.0
+    ],
+    "size_cm": [
+     120.7,
+     100.6,
+     14.4
+    ],
+    "tris": [
+     616,
+     276,
+     81
+    ],
+    "materials": [
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Pallet_463L_Half": {
+    "module": "Pallet_463L_Half",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Pallet_463L_Half",
+    "pivot_ue_cm": [
+     240.0,
+     -440.0,
+     0.0
+    ],
+    "size_cm": [
+     223.5,
+     137.2,
+     11.6
+    ],
+    "tris": [
+     3932,
+     1768,
+     539
+    ],
+    "materials": [
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Net_Internal": {
+    "module": "Net_Internal",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Net_Internal",
+    "pivot_ue_cm": [
+     560.0,
+     -440.0,
+     0.0
+    ],
+    "size_cm": [
+     205.9,
+     135.6,
+     144.2
+    ],
+    "tris": [
+     14624,
+     6579,
+     2273
+    ],
+    "materials": [
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_Cargo_Net_Sling": {
+    "module": "Net_Sling",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Net_Sling",
+    "pivot_ue_cm": [
+     900.0,
+     -440.0,
+     0.0
+    ],
+    "size_cm": [
+     205.2,
+     132.1,
+     159.2
+    ],
+    "tris": [
+     6868,
+     3090,
+     955
+    ],
+    "materials": [
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_Cargo_Container_Small": {
+    "module": "Container_Small",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Container_Small",
+    "pivot_ue_cm": [
+     0.0,
+     -800.0,
+     0.0
+    ],
+    "size_cm": [
+     243.7,
+     190.0,
+     200.0
+    ],
+    "tris": [
+     6697,
+     3012,
+     936
+    ],
+    "materials": [
+     "M_Cargo_cargo_c"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Fuel_Bladder": {
+    "module": "Fuel_Bladder",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Fuel_Bladder",
+    "pivot_ue_cm": [
+     310.0,
+     -800.0,
+     0.0
+    ],
+    "size_cm": [
+     160.6,
+     132.3,
+     126.1
+    ],
+    "tris": [
+     3486,
+     1567,
+     403
+    ],
+    "materials": [
+     "M_Cargo_cargo_c"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Crate_Large": {
+    "module": "Crate_Large",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Crate_Large",
+    "pivot_ue_cm": [
+     540.0,
+     -800.0,
+     0.0
+    ],
+    "size_cm": [
+     127.3,
+     100.0,
+     100.1
+    ],
+    "tris": [
+     916,
+     412,
+     128
+    ],
+    "materials": [
+     "M_Cargo_cargo_c"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Crate_Small": {
+    "module": "Crate_Small",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Crate_Small",
+    "pivot_ue_cm": [
+     720.0,
+     -800.0,
+     0.0
+    ],
+    "size_cm": [
+     87.2,
+     60.0,
+     55.1
+    ],
+    "tris": [
+     836,
+     376,
+     117
+    ],
+    "materials": [
+     "M_Cargo_cargo_c"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Drum_208L": {
+    "module": "Drum_208L",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Drum_208L",
+    "pivot_ue_cm": [
+     850.0,
+     -800.0,
+     0.0
+    ],
+    "size_cm": [
+     59.4,
+     59.4,
+     88.3
+    ],
+    "tris": [
+     1346,
+     605,
+     185
+    ],
+    "materials": [
+     "M_Cargo_cargo_b"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Jerrycan_20L": {
+    "module": "Jerrycan_20L",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Jerrycan_20L",
+    "pivot_ue_cm": [
+     950.0,
+     -800.0,
+     0.0
+    ],
+    "size_cm": [
+     37.5,
+     16.6,
+     46.0
+    ],
+    "tris": [
+     720,
+     324,
+     96
+    ],
+    "materials": [
+     "M_Cargo_cargo_c"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Sling_Set_4Leg": {
+    "module": "Sling_Set_4Leg",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Sling_Set_4Leg",
+    "pivot_ue_cm": [
+     0.0,
+     -1120.0,
+     235.0
+    ],
+    "size_cm": [
+     71.2,
+     59.7,
+     232.1
+    ],
+    "tris": [
+     8592,
+     3866,
+     1304
+    ],
+    "materials": [
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_Cargo_Sling_Hook": {
+    "module": "Sling_Hook",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Sling_Hook",
+    "pivot_ue_cm": [
+     160.0,
+     -1120.0,
+     0.0
+    ],
+    "size_cm": [
+     11.4,
+     5.0,
+     29.2
+    ],
+    "tris": [
+     1472,
+     662,
+     194
+    ],
+    "materials": [
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_Cargo_Strap_Ratchet": {
+    "module": "Strap_Ratchet",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Strap_Ratchet",
+    "pivot_ue_cm": [
+     390.0,
+     -1120.0,
+     0.0
+    ],
+    "size_cm": [
+     301.1,
+     7.8,
+     6.1
+    ],
+    "tris": [
+     1404,
+     630,
+     194
+    ],
+    "materials": [
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_Cargo_Chain_Binder": {
+    "module": "Chain_Binder",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Chain_Binder",
+    "pivot_ue_cm": [
+     690.0,
+     -1120.0,
+     0.0
+    ],
+    "size_cm": [
+     187.1,
+     5.1,
+     7.0
+    ],
+    "tris": [
+     5120,
+     2304,
+     714
+    ],
+    "materials": [
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_Cargo_Tiedown_Ring": {
+    "module": "Tiedown_Ring",
+    "folder": "CargoEquipment",
+    "bone": "Root",
+    "socket": "Tiedown_Ring",
+    "pivot_ue_cm": [
+     860.0,
+     -1120.0,
+     0.0
+    ],
+    "size_cm": [
+     14.0,
+     14.0,
+     7.8
+    ],
+    "tris": [
+     1240,
+     558,
+     134
+    ],
+    "materials": [
+     "M_Cargo_cargo_equip"
+    ],
+    "collision_pieces": 1
+   }
+  }
+ }
+}

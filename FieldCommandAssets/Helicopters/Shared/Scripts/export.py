@@ -229,12 +229,21 @@ def pieces(m, bone=None, module=None):
 
 
 def hull(name, pts):
-    bm = bmesh.new()
-    for p in pts:
-        bm.verts.new(p)
-    r = bmesh.ops.convex_hull(bm, input=bm.verts)
-    bmesh.ops.delete(bm, geom=list({g for g in r["geom_interior"] + r["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    """Convex collision piece. Points a few millimetres apart can leave a dented sliver; then the near ones are merged and the hull is made again."""
+    size = max(max(p[i] for p in pts) - min(p[i] for p in pts) for i in range(3))
+    for merge in (0, .002, .004, .008):
+        bm = bmesh.new()
+        for p in pts:
+            bm.verts.new(p)
+        if merge:
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=size * merge)
+        r = bmesh.ops.convex_hull(bm, input=bm.verts)
+        bmesh.ops.delete(bm, geom=list({g for g in r["geom_interior"] + r["geom_unused"] if isinstance(g, bmesh.types.BMVert)}), context="VERTS")
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.normal_update()
+        if all(e.is_convex or e.calc_face_angle(0) < .008 for e in bm.edges):
+            break
+        print(f"  {name}: dented with merge {merge}, trying again")
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
