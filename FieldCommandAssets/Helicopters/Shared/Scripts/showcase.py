@@ -198,14 +198,17 @@ def turntable(key, s, out, pre, o):
     tmp = paths.CACHE / f"turn_{key}"
     tmp.mkdir(exist_ok=True)
     sc, c = bpy.context.scene, Vector(s["at"])
+    sc.render.use_persistent_data = True            # only the camera moves: keep the scene loaded between frames
     a, b = map(int, o.get("part", f"0:{n}").split(":"))
     for f in range(a, b):
         t = math.tau * f / n + math.radians(40)
         render.camera(c + Vector((math.cos(t) * s["r"], math.sin(t) * s["r"], s["h"])), c, s.get("mm", 50), None)
         sc.render.image_settings.file_format, sc.render.image_settings.quality = "JPEG", 95
         sc.render.filepath = str(tmp / f"{f:04d}.jpg")
+        k = time.time()
         with paths.slot("render", 2):
             bpy.ops.render.render(write_still=True)
+        print(f"frame {key} {f}: {time.time() - k:.1f} s", flush=True)
     if len(list(tmp.glob("*.jpg"))) >= n:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(o.get("fps", 15)), "-i", str(tmp / "%04d.jpg"), "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out / f"{pre}Turntable.mp4")], check=True)
         print("turntable", key, flush=True)
