@@ -68,6 +68,7 @@ Names vary a little between Unreal versions and between the old and the new impo
 
 - Its textures must wrap (Unreal's default). Repeated items sit one tile over in U and share the same pixels. This is the same for every cargo texture set.
 - The 33 and 66 % loads stand on a 1.2 x 1.0 m pallet, and goods overhang it by up to 8 cm. The full loads are about 2.0 m long.
+- Slung loads: put the load's own pivot (its apex ring) on `CargoHook_Front`, `_Centre` or `_Rear`. They hang 2.4 to 3.2 m below the hook, and the hooks are only 0.4 to 0.6 m above the ground when parked, so attach them in a hover. All seven loads were checked on all three hooks: the goods stay at least 1.2 m clear of the aircraft. Keep the load level in the game instead of copying the aircraft's tilt.
 - Loads have one or two simple convex collision pieces. Nets, slings, straps and chains have none.
 - In the Chinook with the roller conveyor fitted, use the `..._OnRollers` cargo points. The rollers stand 5.5 cm above the floor. Full loads go on the three `CargoLarge` points, smaller ones on the four `Cargo` points. Do not mix the two: they overlap.
 - The 463L half pallet is equipment on its own. No load is built on it.

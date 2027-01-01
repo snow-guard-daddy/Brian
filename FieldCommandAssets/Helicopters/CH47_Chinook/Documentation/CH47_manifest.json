@@ -2797,7 +2797,7 @@
   {
    "name": "CargoHook_Front",
    "bone": "Fuselage",
-   "use": "sling load hangs here",
+   "use": "sling load hangs here, its apex ring on this point",
    "location_cm": [
     205.577,
     -0.0,
@@ -2805,7 +2805,7 @@
    ],
    "rotation_rpy_deg": [
     0.0,
-    -87.5,
+    2.5,
     0.0
    ],
    "bone_relative_location_cm": [
@@ -2815,14 +2815,14 @@
    ],
    "bone_relative_rotation_rpy_deg": [
     0.0,
-    -90.0,
+    0.0,
     -90.0
    ]
   },
   {
    "name": "CargoHook_Centre",
    "bone": "Fuselage",
-   "use": "sling load hangs here",
+   "use": "sling load hangs here, its apex ring on this point",
    "location_cm": [
     -2.05,
     -0.0,
@@ -2830,7 +2830,7 @@
    ],
    "rotation_rpy_deg": [
     0.0,
-    -87.5,
+    2.5,
     0.0
    ],
    "bone_relative_location_cm": [
@@ -2840,14 +2840,14 @@
    ],
    "bone_relative_rotation_rpy_deg": [
     0.0,
-    -90.0,
+    0.0,
     -90.0
    ]
   },
   {
    "name": "CargoHook_Rear",
    "bone": "Fuselage",
-   "use": "sling load hangs here",
+   "use": "sling load hangs here, its apex ring on this point",
    "location_cm": [
     -200.036,
     -0.0,
@@ -2855,7 +2855,7 @@
    ],
    "rotation_rpy_deg": [
     0.0,
-    -87.5,
+    2.5,
     0.0
    ],
    "bone_relative_location_cm": [
@@ -2865,7 +2865,7 @@
    ],
    "bone_relative_rotation_rpy_deg": [
     0.0,
-    -90.0,
+    0.0,
     -90.0
    ]
   },

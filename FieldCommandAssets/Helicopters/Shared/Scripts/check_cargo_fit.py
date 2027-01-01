@@ -34,6 +34,16 @@ def main():
     cargo = [o for o in dst.objects if o and o.type == "MESH"]
     down = lambda p: next((q for q in [hull.ray_cast(p, Vector((0, 0, -1)))] if q[0]), None)
     bad = 0
+    for hook in [k for k in m.sockets if k.startswith("CargoHook_")]:            # slung loads: upright, apex on the hook, nothing of the load against the belly
+        H = m.socket_matrix(hook)
+        for n in [k for k in cm.modules if k.startswith("Cargo_") and k.endswith("_Sling")]:
+            inv = cm.socket_matrix(cm.modules[n]["socket"]).inverted()
+            p = np.array([H @ inv @ o.matrix_world @ v.co for o in cargo if o["module"] == n for v in o.data.vertices]) - np.array(H.translation)
+            body = p[p[:, 2] < p[:, 2].min() + 1.0]                                # the pallet and its goods
+            gap = min((h[3] for h in (hull.find_nearest(Vector(q) + H.translation) for q in body[::7]) if h[0]), default=9)
+            ok = p[:, 2].max() < .25 and p[:, 2].min() < -2.0 and abs(body[:, 0].mean()) < .35 and gap > .5
+            bad += not ok
+            print(f"{hook} {n}: hangs {-p[:, 2].min():.2f} m, goods {gap:.2f} m clear of the aircraft {'ok' if ok else 'WRONG'}")
     for n in cm.modules:
         if not n.endswith(("_33", "_66", "_100")):
             continue

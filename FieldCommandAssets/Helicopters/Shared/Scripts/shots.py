@@ -53,25 +53,25 @@ CH47 = {
     "15_Human_Scale": dict(cam=(15.5, 13.5, 2.0), at=(1.6, 1.2, 2.3), mm=42, figures=[((7.4, 3.6, 0, 200), "stand"), ((2.0, 3.7, 0, -60), "stand"), ((.9, 3.9, 0, 100), "stand"), *CREW47], **B),
     "16_Operational": dict(cam=(18, -14.5, 1.9), at=(.2, 0, 2.7), mm=44, sun=120, figures=CREW47, **B),
     "17_Wireframe": dict(cam=(19.5, 12.5, 3.2), at=(.4, 0, 2.7), mm=46, wire=True, **B),
-    "18_Exploded": dict(cam=(19, 16, 11.5), at=(-.3, 0, 3.0), mm=38, config="B_Personnel", explode={"Blade_Front*": (.0, 0, 2.2), "Hub_Front*": (0, 0, 2.2), "Rotor_Front*": (0, 0, 2.2), "Blade_Rear*": (0, 0, 2.0), "Hub_Rear*": (0, 0, 2.0), "Rotor_Rear*": (0, 0, 2.0), "Engine_L*": (0, 1.8, .4), "Engine_R*": (0, -1.8, .4),
+    "18_Exploded": dict(cam=(20, 20, 8.5), at=(-.2, 0, 3.6), mm=33, pose={"rotor": 40}, config="B_Personnel", explode={"Blade_Front*": (.0, 0, 2.2), "Hub_Front*": (0, 0, 2.2), "Rotor_Front*": (0, 0, 2.2), "Blade_Rear*": (0, 0, 2.0), "Hub_Rear*": (0, 0, 2.0), "Rotor_Rear*": (0, 0, 2.0), "Engine_L*": (0, 1.8, .4), "Engine_R*": (0, -1.8, .4),
                         "Ramp*": (-2.6, 0, 0), "Seat_L*": (0, 3.4, -.6), "Seat_R*": (0, -3.4, -.6), "Door_Left_Cockpit*": (.3, 1.3, 0), "Door_Right_Cockpit*": (.3, -1.3, 0), "Door_Right*": (0, -1.6, 0), "Wheel*": (0, 0, -.0), "Stowage*": (0, 3.6, 0)}),
-    "19_Ramp_Closed": dict(cam=(-13.5, 5.2, 2.2), at=(-6.0, 0, 1.7), mm=48, sun=330, pose=CLOSED, **B),
-    "20_Ramp_Partial": dict(cam=(-13.5, 5.2, 2.2), at=(-6.0, 0, 1.7), mm=48, sun=330, pose={"ramp": 16, "ramp_door": 23.85, "ramp_toe": 0}, **B),
-    "21_Ramp_Deployed": dict(cam=(-13.5, 5.2, 2.2), at=(-6.0, 0, 1.7), mm=48, sun=330, pose=OPEN, **B),
+    "19_Ramp_Closed": dict(cam=(-13.5, 5.2, 2.2), at=(-6.0, 0, 1.7), mm=44, sun=270, exposure=.8, lamps=WORK, pose=CLOSED, **B),
+    "20_Ramp_Partial": dict(cam=(-13.5, 5.2, 2.2), at=(-6.0, 0, 1.7), mm=44, sun=270, exposure=.8, lamps=WORK, pose={"ramp": 16, "ramp_door": 23.85, "ramp_toe": 0}, **B),
+    "21_Ramp_Deployed": dict(cam=(-13.5, 5.2, 2.2), at=(-6.0, 0, 1.7), mm=44, sun=270, exposure=.8, lamps=WORK, pose=OPEN, **B),
     "22_Cargo_Interior": dict(cam=(-3.75, .25, 2.45), at=(2.5, -.1, 1.75), mm=20, exposure=1.0, lamps=WORK, pose=OPEN, **A),
     "23_Troop_Interior": dict(cam=(4.75, 0, 2.55), at=(-1.5, 0, 1.75), mm=20, exposure=1.0, lamps=WORK, pose=OPEN, figures=SEATED[:10] + SEATED[12:22], **B),
     "24_Fully_Occupied": dict(cam=(-3.6, 0, 2.5), at=(3.0, 0, 1.75), mm=20, exposure=1.0, lamps=WORK, pose=OPEN, figures=SEATED, **B),
-    "25_Internal_Cargo": dict(cam=(-7.9, 1.0, 2.0), at=(-1.0, 0, 1.55), mm=28, exposure=.9, lamps=WORK, pose=OPEN, cargo=[("Cargo_Food_100", "CargoLarge_01_OnRollers"), ("Cargo_Electronics_100", "CargoLarge_02_OnRollers"), ("Cargo_Oil_100", "CargoLarge_03_OnRollers")], **A),
+    "25_Internal_Cargo": dict(cam=(-10.4, .25, 1.75), at=(-1.0, 0, 1.6), mm=40, sun=20, exposure=1.1, lamps=[*WORK, (-9.6, .9, 2.6, 260, 1.0, "fwd")], pose=OPEN, cargo=[("Cargo_Food_100", "CargoLarge_01_OnRollers"), ("Cargo_Electronics_100", "CargoLarge_02_OnRollers"), ("Cargo_Oil_100", "CargoLarge_03_OnRollers")], **A),
     "26_Mixed_Load": dict(cam=(-3.7, -.3, 2.5), at=(2.6, .1, 1.6), mm=20, exposure=1.0, lamps=WORK, pose=OPEN, cargo=[("Cargo_Fuel_66", "Cargo_02")], figures=SEATED[:6] + SEATED[12:18], **X),
-    "27_External_Cargo": dict(cam=(17, 13, .8), at=(0, 0, -1.2), mm=40, ground=False, clip=("Rotor_Operating", 0), pose={"susp_front": -.10, "susp_rear": -.10}, cargo=[("Cargo_Steel_Sling", "CargoHook_Centre")], figures=CREW47, **B),
+    "27_External_Cargo": dict(cam=(19, 14, .6), at=(.2, 0, 1.0), mm=36, ground=False, clip=("Rotor_Operating", 0), pose={"susp_front": -.10, "susp_rear": -.10}, cargo=[("Cargo_Steel_Sling", "CargoHook_Centre")], figures=CREW47, **B),
     "28_Rotor_Rear": dict(cam=(-1.9, 3.6, 7.4), at=(-6.2, 0, 5.75), mm=52, **B),
-    "29_Both_Rotors": dict(cam=(14, 14, 10.5), at=(0, 0, 4.2), mm=40, **B),
+    "29_Both_Rotors": dict(cam=(16, 17, 12), at=(0, 0, 3.9), mm=36, pose={"rotor": 40}, **B),
 }
 CARGO = {}
 for _i, _r in enumerate(("ConstructionMaterials", "Steel", "Aluminum", "Food", "Oil", "Fuel", "Electronics")):
     _y = -3.4 * _i
     CARGO[f"{_i + 1:02d}_{_r}"] = dict(cam=(8.3, _y + 6.2, 2.4), at=(3.75, _y, .50), mm=39, config=_r)
-    CARGO[f"{_i + 8:02d}_{_r}_Sling"] = dict(cam=(9.2 + 5.2, _y + 4.0, 1.9), at=(9.2, _y, 1.95), mm=42, config=_r)
+    CARGO[f"{_i + 8:02d}_{_r}_Sling"] = dict(cam=(9.2 + 5.2, _y + 4.0, 1.9), at=(9.2, _y, 1.95), mm=35, config=_r)
 CARGO["15_Equipment"] = dict(cam=(12.6, -2.6, 4.6), at=(4.7, 6.9, .45), mm=36, config="Equipment")
 CARGO["17_Ratchet_Strap"] = dict(cam=(5.3, 12.9, 1.1), at=(3.95, 11.2, .03), mm=34, config="Equipment")
 CARGO["18_Chain_Binder"] = dict(cam=(8.3, 12.7, 1.0), at=(7.5, 11.2, .03), mm=32, config="Equipment")

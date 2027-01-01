@@ -26,9 +26,9 @@ RotorWash_Front,Root,572.807,-0.0,0.0,0.0,2.5,0.0,0.0,-572.807,0.0,0.0,2.5,-90.0
 Audio_Rotor_Front,Fuselage,572.807,-0.0,475.438,0.0,2.5,0.0,-0.0,-593.0,240.0,0.0,0.0,-90.0,front rotor sound
 RotorWash_Rear,Root,-618.738,-0.0,0.0,0.0,2.5,0.0,0.0,618.738,0.0,0.0,2.5,-90.0,dust and downwash on the ground under the rear rotor
 Audio_Rotor_Rear,Fuselage,-618.738,-0.0,576.56,0.0,2.5,0.0,-0.0,593.0,393.0,0.0,0.0,-90.0,rear rotor sound
-CargoHook_Front,Fuselage,205.577,-0.0,60.024,0.0,-87.5,0.0,0.0,-208.0,-159.0,0.0,-90.0,-90.0,sling load hangs here
-CargoHook_Centre,Fuselage,-2.05,-0.0,46.955,0.0,-87.5,0.0,0.0,-0.0,-163.0,0.0,-90.0,-90.0,sling load hangs here
-CargoHook_Rear,Fuselage,-200.036,-0.0,42.315,0.0,-87.5,0.0,0.0,198.0,-159.0,0.0,-90.0,-90.0,sling load hangs here
+CargoHook_Front,Fuselage,205.577,-0.0,60.024,0.0,2.5,0.0,0.0,-208.0,-159.0,0.0,0.0,-90.0,"sling load hangs here, its apex ring on this point"
+CargoHook_Centre,Fuselage,-2.05,-0.0,46.955,0.0,2.5,0.0,0.0,-0.0,-163.0,0.0,0.0,-90.0,"sling load hangs here, its apex ring on this point"
+CargoHook_Rear,Fuselage,-200.036,-0.0,42.315,0.0,2.5,0.0,0.0,198.0,-159.0,0.0,0.0,-90.0,"sling load hangs here, its apex ring on this point"
 Audio_Transmission,Fuselage,473.831,-0.0,381.031,0.0,2.5,0.0,-0.0,-490.0,150.0,0.0,0.0,-90.0,gearbox whine
 ThirdPersonCamera,Root,-2430.43,-0.0,644.6,0.0,-7.5,0.0,0.0,2430.43,644.6,0.0,-7.5,-90.0,chase camera
 Maintenance_PylonFront,Fuselage,523.129,-0.0,398.198,0.0,2.5,0.0,-0.0,-540.0,165.0,0.0,0.0,-90.0,forward gearbox and swashplate

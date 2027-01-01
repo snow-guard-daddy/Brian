@@ -1533,7 +1533,7 @@ def sockets(m):
         g = m.stance_matrix() @ h
         m.socket("RotorWash_" + w, m.level((g.x, 0, 0)), (0, 0, 0), "Root", f"dust and downwash on the ground under the {w.lower()} rotor"), m.socket("Audio_Rotor_" + w, h, (0, 0, 0), F, f"{w.lower()} rotor sound")
     for n, x in HOOKS.items():
-        m.socket("CargoHook_" + n, (x, 0, .80 - (.33 if n == "Centre" else .29)), (0, 90, 0), F, "sling load hangs here")
+        m.socket("CargoHook_" + n, (x, 0, .80 - (.33 if n == "Centre" else .29)), (0, 0, 0), F, "sling load hangs here, its apex ring on this point")
     m.socket("Audio_Transmission", (4.9, 0, 3.6), (0, 0, 0), F, "gearbox whine"), m.socket("ThirdPersonCamera", (-24.0, 0, 7.5), (0, 10, 0), "Root", "chase camera")
     m.socket("Maintenance_PylonFront", (5.4, 0, 3.75), (0, 0, 0), F, "forward gearbox and swashplate"), m.socket("Maintenance_APU", (-7.4, -1.2, 2.7), (0, 0, 90), F, "auxiliary power unit exhaust and access")
     m.socket("Maintenance_FuelCaps", (.8, 2.35, 1.2), (0, 0, -90), F, "refuelling point on the left pod"), m.socket("Maintenance_HydraulicPanel", (3.36, -2.35, 1.0), (0, 0, 90), F, "hydraulic service panel in the front of the right pod")
