@@ -76,8 +76,8 @@ CARGO["15_Equipment"] = dict(cam=(12.6, -2.6, 4.6), at=(4.7, 6.9, .45), mm=36, c
 CARGO["17_Ratchet_Strap"] = dict(cam=(5.3, 12.9, 1.1), at=(3.95, 11.2, .03), mm=34, config="Equipment")
 CARGO["18_Chain_Binder"] = dict(cam=(8.3, 12.7, 1.0), at=(7.5, 11.2, .03), mm=32, config="Equipment")
 CARGO["16_All"] = dict(cam=(20, 6, 8), at=(5.6, -8.0, .2), mm=32, config="All")
-_L = [("mh6", "Transport", (9.5, 13.0, 0, 0)), ("ah6", "Mixed", (9.5, -13.0, 0, 0))]
-COMPARE = {"All_Three_Same_Scale": dict(asset="ch47", cam=(33, 0, 6.0), at=(0, 0, 2.2), mm=34, extra=_L, figures=[((11.5, 9.6, 0, 0), "stand"), ((11.5, -9.6, 0, 0), "stand"), ((11.5, 3.0, 0, 0), "stand")], aspect=.46, **B),
+_L = [("mh6", "Transport", (5.0, 14.2, 0, 0)), ("ah6", "Mixed", (5.0, -14.2, 0, 0))]
+COMPARE = {"All_Three_Same_Scale": dict(asset="ch47", cam=(47, 7, 7.0), at=(2, 0, 2.3), mm=37, extra=_L, figures=[((9.0, 10.4, 0, 0), "stand"), ((9.0, -10.4, 0, 0), "stand"), ((10.5, 3.0, 0, 0), "stand")], aspect=.38, **B),
            "All_Three_Side": dict(asset="ch47", cam=(0, 90, 2.9), at=(-1.0, 0, 2.9), ortho=54, sun=290, extra=[("mh6", "Transport", (18.5, 0, 0, 0)), ("ah6", "Mixed", (-20.5, 0, 0, 0))], aspect=.27, **B)}
 SHOTS = {"mh6": MH6, "ah6": AH6, "ch47": CH47, "cargo": CARGO, "compare": COMPARE}
-TURN = {"mh6": dict(at=(-1.1, 0, 1.25), r=10.2, h=1.5, mm=42, config="Transport"), "ah6": dict(at=(-1.1, 0, 1.25), r=10.2, h=1.5, mm=42, config="Mixed"), "ch47": dict(at=(0, 0, 2.4), r=29, h=4.0, mm=44, config="B_Personnel")}
+TURN = {"mh6": dict(at=(-1.8, 0, 1.3), r=11.2, h=1.6, mm=41, config="Transport"), "ah6": dict(at=(-1.8, 0, 1.3), r=11.2, h=1.6, mm=41, config="Mixed"), "ch47": dict(at=(0, 0, 2.4), r=29, h=4.0, mm=44, config="B_Personnel")}
