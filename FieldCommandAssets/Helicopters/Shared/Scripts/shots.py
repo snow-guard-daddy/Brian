@@ -8,7 +8,7 @@ EYE = (.47, -.33, 1.80)
 def little_bird(cfg):
     o = dict(config=cfg)
     return {
-        "01_Front": dict(cam=(30, 0, 1.5), at=(0, 0, 1.5), ortho=9.0, exposure=.5, **o), "02_Rear": dict(cam=(-32, 0, 1.5), at=(0, 0, 1.5), ortho=9.0, sun=20, exposure=.5, **o),
+        "01_Front": dict(cam=(30, 0, 1.5), at=(0, 0, 1.5), ortho=9.0, exposure=1.1, **o), "02_Rear": dict(cam=(-32, 0, 1.5), at=(0, 0, 1.5), ortho=9.0, sun=20, exposure=1.1, **o),
         "03_Left": dict(cam=(-.75, 30, 1.4), at=(-.75, 0, 1.4), ortho=10.7, sun=290, **o), "04_Right": dict(cam=(-.75, -30, 1.4), at=(-.75, 0, 1.4), ortho=10.7, sun=110, **o),
         "05_Top": dict(cam=(-1.2, 0, 30), at=(-1.2, 0, 0), ortho=16.5, **o), "06_Bottom": dict(cam=(-1.2, 0, -30), at=(-1.2, 0, 0), ortho=16.5, ground=False, exposure=1.0, **o),
         "07_Front_ThreeQuarter": dict(cam=(6.4, 5.0, 1.9), at=(-.7, 0, 1.35), mm=46, **o), "08_Rear_ThreeQuarter": dict(cam=(-8.6, 5.2, 2.7), at=(-1.6, 0, 1.4), mm=48, sun=330, **o),
