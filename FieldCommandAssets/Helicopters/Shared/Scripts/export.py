@@ -508,6 +508,7 @@ def stage_glb(J):
         if o.type == "EMPTY":
             bpy.data.objects.remove(o)
     glb = out / f"{J.key}.glb"
+    bpy.context.scene.render.fps = 30                    # key times are written in seconds of this rate
     bpy.ops.export_scene.gltf(filepath=str(glb), export_yup=True, export_skins=True, export_apply=False, export_extras=True, export_tangents=False, export_image_format="AUTO", export_vertex_color="NONE",
                               export_animations=bool(clips), export_animation_mode="NLA_TRACKS", export_optimize_animation_size=True, export_force_sampling=True, export_frame_step=1, export_bake_animation=False)
     return {"glb": {"file": glb.name, "mb": round(glb.stat().st_size / 1e6, 1)}}

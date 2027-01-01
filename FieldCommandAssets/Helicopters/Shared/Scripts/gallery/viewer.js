@@ -146,7 +146,7 @@ if (r) {
   new ResizeObserver(size).observe(box);
   size();
   r.setAnimationLoop(() => { clock.update(); const dt = Math.min(clock.getDelta(), .1); if (mixer) mixer.update(dt); $("#seat").hidden = !(cur && D[cur].seat); ctl.update(); r.render(sc, cam); });
-  window.FC = { open, config, play, ready: () => note.textContent === "" && cur, info: () => r.info.render };
+  window.FC = { open, config, play, step: (s) => mixer.update(s), time: () => action && action.time, ready: () => note.textContent === "" && cur, info: () => r.info.render };
   open(location.hash.slice(1) in D ? location.hash.slice(1) : Object.keys(D)[0]);
 }
 
