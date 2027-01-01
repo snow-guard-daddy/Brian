@@ -17,7 +17,7 @@ import numpy as np                                       # noqa: E402
 from mathutils import Matrix, Vector                     # noqa: E402
 
 import export                                            # noqa: E402
-from fc import kit, model, rig                           # noqa: E402
+from fc import kit, model, paths, rig                           # noqa: E402
 
 bad, done = [], 0
 

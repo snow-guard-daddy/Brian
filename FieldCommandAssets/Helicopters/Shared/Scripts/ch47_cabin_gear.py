@@ -459,7 +459,7 @@ def cargo_gear(m):
             n.y, n.z = e * min(max(abs(n.y), .40), .95), FZ + .010
             path.append(n)
         o += [chain(K.spline(path, 48), r.random()), chain([a, c - d * .11], .3)]
-        h = path[-1]
+        h = Vector((path[-1].x, path[-1].y, FZ + .0065))
         o.append(K.pipe(K.spline([h, h + Vector((.03, .01, 0)), h + Vector((.05, -.01, 0)), h + Vector((.04, -.035, 0)), h + Vector((.015, -.035, 0))], 8), .0075, 6, BARE))
     m.part("Cargo_ChainsReady", o, "Fuselage", "steel", "cabin_gear", module="Cargo_Chains")
     o, cx = [], LARGE[0][0]                                                  # tight on a load at CargoLarge_01: hook points .5 m up on its end faces

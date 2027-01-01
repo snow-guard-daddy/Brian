@@ -13,7 +13,7 @@ from fc.canvas import DUST, fbm, lin, smooth
 CELL = .16
 OWN = ("wood", "cloth")                                            # wear for these is done here, in item space
 SHARED = {"strap", "band", "cord", "knot", "sleeve", "chain", "seal"}
-NOAUTO = {"plastic", "blue", "white", "webbing"}
+NOAUTO = {"rubber", "plastic", "blue", "white", "webbing"}
 
 
 class Reg:
