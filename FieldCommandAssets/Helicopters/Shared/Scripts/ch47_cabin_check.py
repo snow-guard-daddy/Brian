@@ -77,7 +77,7 @@ def main():
         V, F, own = tris([o for o in parts.values() if not o["fx"] and o["set"] != "glass" and (not o["module"] or o["module"] in on)], arm)
         tree = BVHTree.FromPolygons(V, F)
         s = m.stance_matrix()
-        path = [s @ Vector(p) for p in ((-7.6, 0, 2.2), (-6.4, 0, 2.2), (-4.1, 0, 2.2), (0, 0, 2.2), (4.7, 0, 2.2), (5.66, 0, 2.2))]
+        path = [s @ Vector(p) for p in ((-7.6, 0, 2.2), (-6.4, 0, 2.2), (-4.1, 0, 2.2), (0, 0, 2.2), (4.7, 0, 2.2), (5.66, 0, 2.2), (6.10, 0, 2.2))]
         res = {}
         for a, b in zip(path[:-1], path[1:]):
             for t in np.arange(0, 1, .08 / (b - a).length):
@@ -95,7 +95,7 @@ def main():
                     if q and q[3] < best:
                         best, who = q[3], own[q[2]]
                 x = p.x
-                zone = "ramp" if x < -4.1 else "hold" if x < 4.36 else "door" if x < 5.1 else "companionway"
+                zone = "ramp" if x < -4.1 else "hold" if x < 4.36 else "door" if x < 5.1 else "companionway" if x < 5.68 else "cockpit"
                 if best < res.get(zone, (9,))[0]:
                     res[zone] = (best, who, round(x, 2))
         # headroom straight up from the floor

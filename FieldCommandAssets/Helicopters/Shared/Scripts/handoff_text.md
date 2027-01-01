@@ -64,6 +64,13 @@ Names vary a little between Unreal versions and between the old and the new impo
 
 @@cargo@@
 
+**Good to know about the cargo**
+
+- Its textures must wrap (Unreal's default). Repeated items sit one tile over in U and share the same pixels. This is the same for every cargo texture set.
+- The 33 and 66 % loads stand on a 1.2 x 1.0 m pallet, and goods overhang it by up to 8 cm. The full loads are about 2.0 m long.
+- Loads have one or two simple convex collision pieces. Nets, slings, straps and chains have none.
+- The 463L half pallet is equipment on its own. No load is built on it.
+
 ## 6. Using it in the game
 
 - **Rotors.** `Rotor_Startup` ends at the speed at which `Rotor_Operating` runs. Above idle, fade the blades out and the blur discs in. If you spin the rotor bones by code instead, the two Chinook rotors must turn at the same speed in opposite directions, in the relation the clips show. Otherwise the blades meet, because the discs overlap.
@@ -104,6 +111,9 @@ Other checks that were run on the models:
 - The Little Bird cockpit is tight. A person of 1.80 m with a helmet touches the roof. The seats are posed for a 1.73 m pilot.
 - Shapes come from public photographs and small three-view drawings, not from factory drawings. The *Confidence* column in each dimensions table says which numbers are estimates.
 - Serials, unit codes, screen pages and labels are invented.
+- Cargo textures have about 320 to 415 pixels per metre. Small print on boxes softens when seen from half a metre.
+- Net cords dip into a load by up to 14 mm in places.
+- Fuel is not proportional by volume: the three loads hold about 160, 320 and 2,050 litres.
 - LOD1 to LOD3 are made by automatic reduction. Look at LOD2 and LOD3 in the engine and set the switch distances there.
 
 **Things to decide in the game**

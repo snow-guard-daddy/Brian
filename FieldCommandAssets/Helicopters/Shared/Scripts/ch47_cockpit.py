@@ -424,6 +424,8 @@ def spec(m):
     m.channel("jump_seat_back", rot("Seat_Jump_Back", None, 1), lo=0, hi=90)    # raise the back only once the pan is down
     m.socket("PanelLight", (6.93, 0, 2.385), (0, 60, 0), "Fuselage", "Soft light under the glare shield, shining down the instrument panel")
     m.socket("CockpitDomeLight", (6.02, 0, 3.02), (0, 90, 0), "Fuselage", "Cockpit dome light, shining down")
+    m.socket("JumpSeat_Mount", JS, (0, 0, 0), "Fuselage", "pivot of the jump seat module")
+    m.module("Jump_Seat", "JumpSeat_Mount", "folding troop commander's seat in the walk-through. In no standard configuration: even folded it leaves too little room for a player to walk into the cockpit")
     m.socket("JumpSeat", (5.90, .10, 1.62), (0, 0, 0), "Fuselage", "Hip point on the unfolded jump seat, facing forward")
     m.socket("Cockpit_Interact_Console", (6.20, 0, 1.90), (0, 0, 0), "Fuselage", "Centre console and radios")
     m.socket("Cockpit_Interact_Overhead", (6.45, 0, 2.86), (0, 0, 0), "Fuselage", "Overhead panel: start, fuel, electrics")
@@ -782,12 +784,12 @@ def jump_seat(m):
     f = [K.pipe([(x - JSX / 2, y, z + .004), (x - JSX / 2, y, z + h), (x + JSX / 2, y, z + h), (x + JSX / 2, y, z + .004)], .0115, 10, 0), K.cyl((x - JSX / 2 - .02, y, z), (x + JSX / 2 + .02, y, z), .0125, seg=12, mat=0, bev=.002)]
     f += [K.cyl((x + k * .09, y, z + .01), (x + k * .09, y, z + h - .006), .0085, seg=10, mat=0, bev=.001) for k in (-1, 0, 1)]
     c = I.cushion(JSX - .012, h - .020, .040, lambda u, v, t: (x - u, y + .010 + t, z + h / 2 + .006 + v), (.5,), (), .006, .018, .005, .05, CUSHION)
-    m.part("Ck_JumpSeat", [*f, *c], "Seat_Jump", "metal_dark", "cockpit")
+    m.part("Ck_JumpSeat", [*f, *c], "Seat_Jump", "metal_dark", "cockpit", module="Jump_Seat")
     xb, yb = x - JSX / 2 + .004, y + .062
     b = [K.pipe([(xb, yb, z + .030), (xb + .365, yb, z + .030), (xb + .365, yb, z + h - .020), (xb, yb, z + h - .020)], .0095, 10, 0), K.cyl((xb, yb, z + .012), (xb, yb, z + h - .004), .0105, seg=10, mat=0, bev=.002)]
     # the back's sitting side faces the pan while it is folded
     b += I.cushion(.330, h - .080, .026, lambda u, v, t: (xb + .185 - u, yb + .012 - t, z + h / 2 + .004 - v), (.33, .66), (), .003, .016, .004, .05, CUSHION, 0)
-    m.part("Ck_JumpSeatBack", b, "Seat_Jump_Back", "metal_dark", "cockpit")
+    m.part("Ck_JumpSeatBack", b, "Seat_Jump_Back", "metal_dark", "cockpit", module="Jump_Seat")
     # fixed post brackets on the riser and platform edge
     g = []
     for k in (-1, 1):
@@ -795,7 +797,7 @@ def jump_seat(m):
         g += [I.box((px, (y + .300) / 2 + .004, (z + PZ) / 2 + .002), (.010, .034, .200), .003, 0, Matrix.Rotation(math.radians(-32), 3, "X"))]
         g += [K.cyl((px - .012, y, z), (px + .012, y, z), .021, seg=14, mat=DARK, bev=.003), I.box((px, .291, PZ - .045), (.040, .010, .100), .003, 0), *I.bolts([(px, .286, PZ - .045 + q * .032) for q in (1, -1)], (0, -1, 0), .006, .004)]
     g.append(K.cyl((x - JSX / 2 - .014, y + .052, z - .072), (x + JSX / 2 + .014, y + .052, z - .072), .009, seg=10, mat=0, bev=.002))
-    m.part("Ck_JumpSeatMount", g, "Fuselage", "metal_dark", "cockpit")
+    m.part("Ck_JumpSeatMount", g, "Fuselage", "metal_dark", "cockpit", module="Jump_Seat")
 
 
 # ---------------------------------------------------------------- controls
