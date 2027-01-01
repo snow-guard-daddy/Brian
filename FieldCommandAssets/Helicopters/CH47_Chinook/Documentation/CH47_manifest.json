@@ -1,0 +1,9314 @@
+{
+ "asset": "CH47",
+ "title": "CH-47F Chinook",
+ "units": "Unreal: centimetres, X forward, Y right, Z up; rotations are roll, pitch, yaw in degrees",
+ "ground_stance_nose_up_deg": 2.5,
+ "dimensions_m": {
+  "rotor_diameter": {
+   "value": 18.29,
+   "source": "Boeing CH-47F published figures and the Vertipedia three-view",
+   "conf": "published"
+  },
+  "fuselage_length": {
+   "value": 15.879999999999999,
+   "source": "Boeing CH-47F published figures and the Vertipedia three-view",
+   "conf": "published"
+  },
+  "width_over_pods": {
+   "value": 3.78,
+   "source": "Boeing CH-47F published figures and the Vertipedia three-view",
+   "conf": "published"
+  },
+  "wheel_radius": {
+   "value": 0.33,
+   "source": "measured from the three-view",
+   "conf": "derived"
+  },
+  "shell_thickness": {
+   "value": 0.04,
+   "source": "skin, stringer and inner sheet",
+   "conf": "estimate"
+  },
+  "Pilot eye point above the cabin floor": {
+   "value": 1.5299999999999998,
+   "source": "set for a view over the nose; heel platforms 0.30 m above the aisle",
+   "conf": "estimate"
+  }
+ },
+ "bones": [
+  {
+   "name": "Root",
+   "parent": null,
+   "head_cm": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Fuselage",
+   "parent": "Root",
+   "head_cm": [
+    -9.16,
+    -0.0,
+    209.8
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Rotor_Front",
+   "parent": "Fuselage",
+   "head_cm": [
+    572.807,
+    -0.0,
+    475.438
+   ],
+   "axis": [
+    0.1132,
+    0.0,
+    0.9936
+   ]
+  },
+  {
+   "name": "Swashplate_Front_Fixed",
+   "parent": "Fuselage",
+   "head_cm": [
+    566.581,
+    -0.0,
+    420.792
+   ],
+   "axis": [
+    0.1132,
+    0.0,
+    0.9936
+   ]
+  },
+  {
+   "name": "Swashplate_Front_Rotating",
+   "parent": "Rotor_Front",
+   "head_cm": [
+    567.713,
+    -0.0,
+    430.727
+   ],
+   "axis": [
+    0.1132,
+    0.0,
+    0.9936
+   ]
+  },
+  {
+   "name": "Blade_Front_1",
+   "parent": "Rotor_Front",
+   "head_cm": [
+    572.807,
+    -0.0,
+    475.438
+   ],
+   "axis": [
+    0.4968,
+    -0.866,
+    -0.0566
+   ]
+  },
+  {
+   "name": "Blade_Front_2",
+   "parent": "Rotor_Front",
+   "head_cm": [
+    572.807,
+    -0.0,
+    475.438
+   ],
+   "axis": [
+    -0.9936,
+    0.0,
+    0.1132
+   ]
+  },
+  {
+   "name": "Blade_Front_3",
+   "parent": "Rotor_Front",
+   "head_cm": [
+    572.807,
+    -0.0,
+    475.438
+   ],
+   "axis": [
+    0.4968,
+    0.866,
+    -0.0566
+   ]
+  },
+  {
+   "name": "Rotor_Rear",
+   "parent": "Fuselage",
+   "head_cm": [
+    -618.738,
+    -0.0,
+    576.56
+   ],
+   "axis": [
+    0.0262,
+    0.0,
+    0.9997
+   ]
+  },
+  {
+   "name": "Swashplate_Rear_Fixed",
+   "parent": "Fuselage",
+   "head_cm": [
+    -620.178,
+    -0.0,
+    521.579
+   ],
+   "axis": [
+    0.0262,
+    0.0,
+    0.9997
+   ]
+  },
+  {
+   "name": "Swashplate_Rear_Rotating",
+   "parent": "Rotor_Rear",
+   "head_cm": [
+    -619.916,
+    -0.0,
+    531.575
+   ],
+   "axis": [
+    0.0262,
+    0.0,
+    0.9997
+   ]
+  },
+  {
+   "name": "Blade_Rear_1",
+   "parent": "Rotor_Rear",
+   "head_cm": [
+    -618.738,
+    -0.0,
+    576.56
+   ],
+   "axis": [
+    0.4998,
+    -0.866,
+    -0.0131
+   ]
+  },
+  {
+   "name": "Blade_Rear_2",
+   "parent": "Rotor_Rear",
+   "head_cm": [
+    -618.738,
+    -0.0,
+    576.56
+   ],
+   "axis": [
+    -0.9997,
+    0.0,
+    0.0262
+   ]
+  },
+  {
+   "name": "Blade_Rear_3",
+   "parent": "Rotor_Rear",
+   "head_cm": [
+    -618.738,
+    -0.0,
+    576.56
+   ],
+   "axis": [
+    0.4998,
+    0.866,
+    -0.0131
+   ]
+  },
+  {
+   "name": "Door_Right",
+   "parent": "Fuselage",
+   "head_cm": [
+    466.396,
+    111.5,
+    299.129
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Door_Right_Lower",
+   "parent": "Fuselage",
+   "head_cm": [
+    473.986,
+    121.5,
+    125.294
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Door_Left_Cockpit",
+   "parent": "Fuselage",
+   "head_cm": [
+    698.187,
+    -115.5,
+    196.642
+   ],
+   "axis": [
+    -0.4498,
+    0.0,
+    0.8932
+   ]
+  },
+  {
+   "name": "Door_Right_Cockpit",
+   "parent": "Fuselage",
+   "head_cm": [
+    698.187,
+    115.5,
+    196.642
+   ],
+   "axis": [
+    -0.4498,
+    0.0,
+    0.8932
+   ]
+  },
+  {
+   "name": "LandingGear_FL",
+   "parent": "Fuselage",
+   "head_cm": [
+    210.534,
+    -160.0,
+    38.194
+   ],
+   "axis": [
+    -0.0436,
+    0.0,
+    0.999
+   ]
+  },
+  {
+   "name": "Wheel_FL",
+   "parent": "LandingGear_FL",
+   "head_cm": [
+    210.796,
+    -160.0,
+    32.2
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "TorqueLink_Upper_FL",
+   "parent": "Fuselage",
+   "head_cm": [
+    201.299,
+    -160.0,
+    66.318
+   ],
+   "axis": [
+    -0.7217,
+    0.0,
+    -0.6923
+   ]
+  },
+  {
+   "name": "TorqueLink_Lower_FL",
+   "parent": "LandingGear_FL",
+   "head_cm": [
+    202.564,
+    -160.0,
+    37.346
+   ],
+   "axis": [
+    -0.7792,
+    0.0,
+    0.6267
+   ]
+  },
+  {
+   "name": "Swivel_RL",
+   "parent": "Fuselage",
+   "head_cm": [
+    -476.838,
+    -152.0,
+    77.593
+   ],
+   "axis": [
+    -0.0436,
+    0.0,
+    0.999
+   ]
+  },
+  {
+   "name": "LandingGear_RL",
+   "parent": "Swivel_RL",
+   "head_cm": [
+    -475.137,
+    -152.0,
+    38.63
+   ],
+   "axis": [
+    -0.0436,
+    0.0,
+    0.999
+   ]
+  },
+  {
+   "name": "Wheel_RL",
+   "parent": "LandingGear_RL",
+   "head_cm": [
+    -484.866,
+    -170.0,
+    32.2
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "TorqueLink_Upper_RL",
+   "parent": "Swivel_RL",
+   "head_cm": [
+    -469.187,
+    -152.0,
+    67.417
+   ],
+   "axis": [
+    0.8117,
+    0.0,
+    -0.584
+   ]
+  },
+  {
+   "name": "TorqueLink_Lower_RL",
+   "parent": "LandingGear_RL",
+   "head_cm": [
+    -468.053,
+    -152.0,
+    41.442
+   ],
+   "axis": [
+    0.7577,
+    0.0,
+    0.6525
+   ]
+  },
+  {
+   "name": "LandingGear_FR",
+   "parent": "Fuselage",
+   "head_cm": [
+    210.534,
+    160.0,
+    38.194
+   ],
+   "axis": [
+    -0.0436,
+    0.0,
+    0.999
+   ]
+  },
+  {
+   "name": "Wheel_FR",
+   "parent": "LandingGear_FR",
+   "head_cm": [
+    210.796,
+    160.0,
+    32.2
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "TorqueLink_Upper_FR",
+   "parent": "Fuselage",
+   "head_cm": [
+    201.299,
+    160.0,
+    66.318
+   ],
+   "axis": [
+    -0.7217,
+    0.0,
+    -0.6923
+   ]
+  },
+  {
+   "name": "TorqueLink_Lower_FR",
+   "parent": "LandingGear_FR",
+   "head_cm": [
+    202.564,
+    160.0,
+    37.346
+   ],
+   "axis": [
+    -0.7792,
+    0.0,
+    0.6267
+   ]
+  },
+  {
+   "name": "Swivel_RR",
+   "parent": "Fuselage",
+   "head_cm": [
+    -476.838,
+    152.0,
+    77.593
+   ],
+   "axis": [
+    -0.0436,
+    0.0,
+    0.999
+   ]
+  },
+  {
+   "name": "LandingGear_RR",
+   "parent": "Swivel_RR",
+   "head_cm": [
+    -475.137,
+    152.0,
+    38.63
+   ],
+   "axis": [
+    -0.0436,
+    0.0,
+    0.999
+   ]
+  },
+  {
+   "name": "Wheel_RR",
+   "parent": "LandingGear_RR",
+   "head_cm": [
+    -484.866,
+    170.0,
+    32.2
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "TorqueLink_Upper_RR",
+   "parent": "Swivel_RR",
+   "head_cm": [
+    -469.187,
+    152.0,
+    67.417
+   ],
+   "axis": [
+    0.8117,
+    0.0,
+    -0.584
+   ]
+  },
+  {
+   "name": "TorqueLink_Lower_RR",
+   "parent": "LandingGear_RR",
+   "head_cm": [
+    -468.053,
+    152.0,
+    41.442
+   ],
+   "axis": [
+    0.7577,
+    0.0,
+    0.6525
+   ]
+  },
+  {
+   "name": "Ramp_Rear",
+   "parent": "Fuselage",
+   "head_cm": [
+    -416.057,
+    -0.0,
+    83.932
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Ramp_Door",
+   "parent": "Ramp_Rear",
+   "head_cm": [
+    -476.611,
+    -0.0,
+    524.009
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Ramp_Toe",
+   "parent": "Ramp_Rear",
+   "head_cm": [
+    -644.564,
+    -0.0,
+    138.791
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Ramp_Ram_L",
+   "parent": "Fuselage",
+   "head_cm": [
+    -486.714,
+    -103.0,
+    234.994
+   ],
+   "axis": [
+    -0.1607,
+    0.0,
+    -0.987
+   ]
+  },
+  {
+   "name": "Ramp_Rod_L",
+   "parent": "Ramp_Rear",
+   "head_cm": [
+    -506.144,
+    -103.0,
+    115.638
+   ],
+   "axis": [
+    0.1607,
+    0.0,
+    0.987
+   ]
+  },
+  {
+   "name": "Ramp_Ram_R",
+   "parent": "Fuselage",
+   "head_cm": [
+    -486.714,
+    103.0,
+    234.994
+   ],
+   "axis": [
+    -0.1607,
+    0.0,
+    -0.987
+   ]
+  },
+  {
+   "name": "Ramp_Rod_R",
+   "parent": "Ramp_Rear",
+   "head_cm": [
+    -506.144,
+    103.0,
+    115.638
+   ],
+   "axis": [
+    0.1607,
+    0.0,
+    0.987
+   ]
+  },
+  {
+   "name": "Seat_L01_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    459.254,
+    -107.0,
+    164.689
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L01_Leg",
+   "parent": "Seat_L01_Fold",
+   "head_cm": [
+    459.175,
+    -64.0,
+    166.487
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L02_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    409.301,
+    -107.0,
+    162.508
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L02_Leg",
+   "parent": "Seat_L02_Fold",
+   "head_cm": [
+    409.223,
+    -64.0,
+    164.306
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L03_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    359.349,
+    -107.0,
+    160.327
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L03_Leg",
+   "parent": "Seat_L03_Fold",
+   "head_cm": [
+    359.27,
+    -64.0,
+    162.125
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L04_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    303.901,
+    -107.0,
+    157.906
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L04_Leg",
+   "parent": "Seat_L04_Fold",
+   "head_cm": [
+    303.823,
+    -64.0,
+    159.705
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L05_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    253.949,
+    -107.0,
+    155.725
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L05_Leg",
+   "parent": "Seat_L05_Fold",
+   "head_cm": [
+    253.871,
+    -64.0,
+    157.524
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L06_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    203.997,
+    -107.0,
+    153.544
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L06_Leg",
+   "parent": "Seat_L06_Fold",
+   "head_cm": [
+    203.918,
+    -64.0,
+    155.343
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L07_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    148.549,
+    -107.0,
+    151.123
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L07_Leg",
+   "parent": "Seat_L07_Fold",
+   "head_cm": [
+    148.471,
+    -64.0,
+    152.922
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L08_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    98.597,
+    -107.0,
+    148.943
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L08_Leg",
+   "parent": "Seat_L08_Fold",
+   "head_cm": [
+    98.519,
+    -64.0,
+    150.741
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L09_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    48.645,
+    -107.0,
+    146.762
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L09_Leg",
+   "parent": "Seat_L09_Fold",
+   "head_cm": [
+    48.566,
+    -64.0,
+    148.56
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L10_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    -6.803,
+    -107.0,
+    144.341
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L10_Leg",
+   "parent": "Seat_L10_Fold",
+   "head_cm": [
+    -6.881,
+    -64.0,
+    146.139
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L11_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    -56.755,
+    -107.0,
+    142.16
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L11_Leg",
+   "parent": "Seat_L11_Fold",
+   "head_cm": [
+    -56.833,
+    -64.0,
+    143.958
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_L12_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    -106.707,
+    -107.0,
+    139.979
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_L12_Leg",
+   "parent": "Seat_L12_Fold",
+   "head_cm": [
+    -106.786,
+    -64.0,
+    141.777
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R01_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    363.345,
+    107.0,
+    160.502
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R01_Leg",
+   "parent": "Seat_R01_Fold",
+   "head_cm": [
+    363.266,
+    64.0,
+    162.3
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R02_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    313.392,
+    107.0,
+    158.321
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R02_Leg",
+   "parent": "Seat_R02_Fold",
+   "head_cm": [
+    313.314,
+    64.0,
+    160.119
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R03_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    263.44,
+    107.0,
+    156.14
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R03_Leg",
+   "parent": "Seat_R03_Fold",
+   "head_cm": [
+    263.362,
+    64.0,
+    157.938
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R04_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    207.993,
+    107.0,
+    153.719
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R04_Leg",
+   "parent": "Seat_R04_Fold",
+   "head_cm": [
+    207.914,
+    64.0,
+    155.517
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R05_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    158.04,
+    107.0,
+    151.538
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R05_Leg",
+   "parent": "Seat_R05_Fold",
+   "head_cm": [
+    157.962,
+    64.0,
+    153.336
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R06_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    108.088,
+    107.0,
+    149.357
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R06_Leg",
+   "parent": "Seat_R06_Fold",
+   "head_cm": [
+    108.01,
+    64.0,
+    151.155
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R07_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    52.641,
+    107.0,
+    146.936
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R07_Leg",
+   "parent": "Seat_R07_Fold",
+   "head_cm": [
+    52.562,
+    64.0,
+    148.734
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R08_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    2.688,
+    107.0,
+    144.755
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R08_Leg",
+   "parent": "Seat_R08_Fold",
+   "head_cm": [
+    2.61,
+    64.0,
+    146.553
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R09_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    -47.264,
+    107.0,
+    142.574
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R09_Leg",
+   "parent": "Seat_R09_Fold",
+   "head_cm": [
+    -47.342,
+    64.0,
+    144.372
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R10_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    -102.711,
+    107.0,
+    140.153
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R10_Leg",
+   "parent": "Seat_R10_Fold",
+   "head_cm": [
+    -102.79,
+    64.0,
+    141.951
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R11_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    -152.664,
+    107.0,
+    137.972
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R11_Leg",
+   "parent": "Seat_R11_Fold",
+   "head_cm": [
+    -152.742,
+    64.0,
+    139.771
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Seat_R12_Fold",
+   "parent": "Fuselage",
+   "head_cm": [
+    -202.616,
+    107.0,
+    135.791
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_R12_Leg",
+   "parent": "Seat_R12_Fold",
+   "head_cm": [
+    -202.694,
+    64.0,
+    137.59
+   ],
+   "axis": [
+    -0.999,
+    0.0,
+    -0.0436
+   ]
+  },
+  {
+   "name": "Control_Cyclic",
+   "parent": "Fuselage",
+   "head_cm": [
+    657.414,
+    53.0,
+    165.333
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Control_Collective",
+   "parent": "Fuselage",
+   "head_cm": [
+    622.596,
+    23.8,
+    183.332
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pedal_Left",
+   "parent": "Fuselage",
+   "head_cm": [
+    686.356,
+    43.8,
+    167.298
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pedal_Right",
+   "parent": "Fuselage",
+   "head_cm": [
+    686.356,
+    62.2,
+    167.298
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Control_Cyclic_Copilot",
+   "parent": "Fuselage",
+   "head_cm": [
+    657.414,
+    -53.0,
+    165.333
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Control_Collective_Copilot",
+   "parent": "Fuselage",
+   "head_cm": [
+    622.596,
+    -82.6,
+    183.332
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pedal_Left_Copilot",
+   "parent": "Fuselage",
+   "head_cm": [
+    686.356,
+    -62.2,
+    167.298
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pedal_Right_Copilot",
+   "parent": "Fuselage",
+   "head_cm": [
+    686.356,
+    -43.8,
+    167.298
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Lever_EngineCondition_1",
+   "parent": "Fuselage",
+   "head_cm": [
+    657.41,
+    -2.25,
+    208.39
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Lever_EngineCondition_2",
+   "parent": "Fuselage",
+   "head_cm": [
+    657.41,
+    2.25,
+    208.39
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Seat_Jump",
+   "parent": "Fuselage",
+   "head_cm": [
+    586.501,
+    -20.5,
+    173.248
+   ],
+   "axis": [
+    0.999,
+    0.0,
+    0.0436
+   ]
+  },
+  {
+   "name": "Seat_Jump_Back",
+   "parent": "Seat_Jump",
+   "head_cm": [
+    568.831,
+    -26.7,
+    174.478
+   ],
+   "axis": [
+    -0.0436,
+    0.0,
+    0.999
+   ]
+  }
+ ],
+ "channels": {
+  "rotor": {
+   "drives": [
+    [
+     "Rotor_Front",
+     "rot",
+     1
+    ],
+    [
+     "Rotor_Rear",
+     "rot",
+     -1
+    ]
+   ],
+   "min": null,
+   "max": null
+  },
+  "blade_pitch": {
+   "drives": [
+    [
+     "Blade_Front_1",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Front_2",
+     "rot",
+     1
+    ],
+    [
+     "Blade_Front_3",
+     "rot",
+     1
+    ],
+    [
+     "Swashplate_Front_Fixed",
+     "loc",
+     0.0049741883681838385
+    ],
+    [
+     "Swashplate_Front_Rotating",
+     "loc",
+     0.0049741883681838385
+    ],
+    [
+     "Blade_Rear_1",
+     "rot",
+     -1
+    ],
+    [
+     "Blade_Rear_2",
+     "rot",
+     -1
+    ],
+    [
+     "Blade_Rear_3",
+     "rot",
+     -1
+    ],
+    [
+     "Swashplate_Rear_Fixed",
+     "loc",
+     0.0049741883681838385
+    ],
+    [
+     "Swashplate_Rear_Rotating",
+     "loc",
+     0.0049741883681838385
+    ]
+   ],
+   "min": -4,
+   "max": 12
+  },
+  "door_right": {
+   "drives": [
+    [
+     "Door_Right",
+     "rot",
+     0.97
+    ]
+   ],
+   "min": 0,
+   "max": 100
+  },
+  "door_right_lower": {
+   "drives": [
+    [
+     "Door_Right_Lower",
+     "rot",
+     1.28
+    ]
+   ],
+   "min": 0,
+   "max": 100
+  },
+  "door_left_cockpit": {
+   "drives": [
+    [
+     "Door_Left_Cockpit",
+     "rot",
+     -1
+    ]
+   ],
+   "min": 0,
+   "max": 75
+  },
+  "door_right_cockpit": {
+   "drives": [
+    [
+     "Door_Right_Cockpit",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 75
+  },
+  "susp_front": {
+   "drives": [
+    [
+     "LandingGear_FL",
+     "loc",
+     1
+    ],
+    [
+     "LandingGear_FR",
+     "loc",
+     1
+    ]
+   ],
+   "min": -0.1,
+   "max": 0.1
+  },
+  "susp_rear": {
+   "drives": [
+    [
+     "LandingGear_RL",
+     "loc",
+     1
+    ],
+    [
+     "LandingGear_RR",
+     "loc",
+     1
+    ]
+   ],
+   "min": -0.1,
+   "max": 0.08
+  },
+  "susp_fl": {
+   "drives": [
+    [
+     "LandingGear_FL",
+     "loc",
+     1
+    ]
+   ],
+   "min": -0.1,
+   "max": 0.08
+  },
+  "susp_fr": {
+   "drives": [
+    [
+     "LandingGear_FR",
+     "loc",
+     1
+    ]
+   ],
+   "min": -0.1,
+   "max": 0.08
+  },
+  "susp_rl": {
+   "drives": [
+    [
+     "LandingGear_RL",
+     "loc",
+     1
+    ]
+   ],
+   "min": -0.1,
+   "max": 0.08
+  },
+  "susp_rr": {
+   "drives": [
+    [
+     "LandingGear_RR",
+     "loc",
+     1
+    ]
+   ],
+   "min": -0.1,
+   "max": 0.08
+  },
+  "wheel": {
+   "drives": [
+    [
+     "Wheel_FL",
+     "rot",
+     1
+    ],
+    [
+     "Wheel_RL",
+     "rot",
+     1
+    ],
+    [
+     "Wheel_FR",
+     "rot",
+     1
+    ],
+    [
+     "Wheel_RR",
+     "rot",
+     1
+    ]
+   ],
+   "min": null,
+   "max": null
+  },
+  "swivel": {
+   "drives": [
+    [
+     "Swivel_RL",
+     "rot",
+     1
+    ],
+    [
+     "Swivel_RR",
+     "rot",
+     1
+    ]
+   ],
+   "min": null,
+   "max": null
+  },
+  "ramp": {
+   "drives": [
+    [
+     "Ramp_Rear",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 28.28
+  },
+  "ramp_door": {
+   "drives": [
+    [
+     "Ramp_Door",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 23.85
+  },
+  "ramp_toe": {
+   "drives": [
+    [
+     "Ramp_Toe",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 185.28
+  },
+  "seats_l": {
+   "drives": [
+    [
+     "Seat_L01_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L02_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L03_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L04_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L05_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L06_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L07_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L08_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L09_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L10_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L11_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L12_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_L01_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L02_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L03_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L04_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L05_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L06_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L07_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L08_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L09_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L10_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L11_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_L12_Leg",
+     "rot",
+     1.0
+    ]
+   ],
+   "min": 0,
+   "max": 87.0
+  },
+  "seats_r": {
+   "drives": [
+    [
+     "Seat_R01_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R02_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R03_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R04_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R05_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R06_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R07_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R08_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R09_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R10_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R11_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R12_Fold",
+     "rot",
+     1
+    ],
+    [
+     "Seat_R01_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R02_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R03_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R04_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R05_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R06_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R07_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R08_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R09_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R10_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R11_Leg",
+     "rot",
+     1.0
+    ],
+    [
+     "Seat_R12_Leg",
+     "rot",
+     1.0
+    ]
+   ],
+   "min": 0,
+   "max": 87.0
+  },
+  "cyclic_pitch": {
+   "drives": [
+    [
+     "Control_Cyclic",
+     "rot",
+     1
+    ],
+    [
+     "Control_Cyclic_Copilot",
+     "rot",
+     1
+    ]
+   ],
+   "min": -9,
+   "max": 9
+  },
+  "cyclic_roll": {
+   "drives": [
+    [
+     "Control_Cyclic",
+     "rot",
+     1
+    ],
+    [
+     "Control_Cyclic_Copilot",
+     "rot",
+     1
+    ]
+   ],
+   "min": -8,
+   "max": 8
+  },
+  "collective": {
+   "drives": [
+    [
+     "Control_Collective",
+     "rot",
+     0.2
+    ],
+    [
+     "Control_Collective_Copilot",
+     "rot",
+     0.2
+    ]
+   ],
+   "min": 0,
+   "max": 100
+  },
+  "pedals": {
+   "drives": [
+    [
+     "Pedal_Left",
+     "rot",
+     -13
+    ],
+    [
+     "Pedal_Right",
+     "rot",
+     13
+    ],
+    [
+     "Pedal_Left_Copilot",
+     "rot",
+     -13
+    ],
+    [
+     "Pedal_Right_Copilot",
+     "rot",
+     13
+    ]
+   ],
+   "min": -1,
+   "max": 1
+  },
+  "engine_condition_1": {
+   "drives": [
+    [
+     "Lever_EngineCondition_1",
+     "rot",
+     0.6
+    ]
+   ],
+   "min": 0,
+   "max": 100
+  },
+  "engine_condition_2": {
+   "drives": [
+    [
+     "Lever_EngineCondition_2",
+     "rot",
+     0.6
+    ]
+   ],
+   "min": 0,
+   "max": 100
+  },
+  "jump_seat": {
+   "drives": [
+    [
+     "Seat_Jump",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 90
+  },
+  "jump_seat_back": {
+   "drives": [
+    [
+     "Seat_Jump_Back",
+     "rot",
+     1
+    ]
+   ],
+   "min": 0,
+   "max": 90
+  }
+ },
+ "attach_points": [
+  {
+   "name": "NavLight_L",
+   "bone": "Fuselage",
+   "use": "red position light on the left fuel pod",
+   "location_cm": [
+    280.057,
+    -190.0,
+    142.351
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -190.0,
+    -286.0,
+    -80.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "NavLight_R",
+   "bone": "Fuselage",
+   "use": "green position light on the right fuel pod",
+   "location_cm": [
+    280.057,
+    190.0,
+    142.351
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    190.0,
+    -286.0,
+    -80.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "NavLight_Tail",
+   "bone": "Fuselage",
+   "use": "white position light on the aft pylon",
+   "location_cm": [
+    -806.731,
+    -0.0,
+    320.116
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    792.0,
+    145.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "AntiCollision_Top",
+   "bone": "Fuselage",
+   "use": "red flashing beacon on the aft pylon",
+   "location_cm": [
+    -736.36,
+    -0.0,
+    542.397
+   ],
+   "rotation_rpy_deg": [
+    -180.0,
+    87.5,
+    -180.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    712.0,
+    364.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    -180.0,
+    90.0,
+    90.0
+   ]
+  },
+  {
+   "name": "AntiCollision_Bottom",
+   "bone": "Fuselage",
+   "use": "red flashing beacon under the belly",
+   "location_cm": [
+    101.847,
+    -30.0,
+    74.513
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -30.0,
+    -105.0,
+    -140.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "LandingLight",
+   "bone": "Fuselage",
+   "use": "white spot light, aimed ahead and down",
+   "location_cm": [
+    666.911,
+    -36.0,
+    131.215
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -22.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -36.0,
+    -672.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -25.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "SearchLight",
+   "bone": "Fuselage",
+   "use": "steerable white spot light",
+   "location_cm": [
+    666.911,
+    36.0,
+    131.215
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -32.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    36.0,
+    -672.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -35.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "FormationLight_PodFrontLeft",
+   "bone": "Fuselage",
+   "use": "dim green strip for formation flying",
+   "location_cm": [
+    14.31,
+    -190.0,
+    130.749
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -190.0,
+    -20.0,
+    -80.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "FormationLight_PodFrontRight",
+   "bone": "Fuselage",
+   "use": "dim green strip for formation flying",
+   "location_cm": [
+    14.31,
+    190.0,
+    130.749
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    190.0,
+    -20.0,
+    -80.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "FormationLight_PodRearLeft",
+   "bone": "Fuselage",
+   "use": "dim green strip for formation flying",
+   "location_cm": [
+    -195.49,
+    -190.0,
+    121.589
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    -190.0,
+    190.0,
+    -80.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "FormationLight_PodRearRight",
+   "bone": "Fuselage",
+   "use": "dim green strip for formation flying",
+   "location_cm": [
+    -195.49,
+    190.0,
+    121.589
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    190.0,
+    190.0,
+    -80.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Engine_L_Exhaust",
+   "bone": "Fuselage",
+   "use": "exhaust gas and heat haze leave here",
+   "location_cm": [
+    -640.54,
+    -130.0,
+    319.364
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    -130.0,
+    626.0,
+    137.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Engine_L_Intake",
+   "bone": "Fuselage",
+   "use": "air intake",
+   "location_cm": [
+    -376.791,
+    -130.0,
+    330.88
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -130.0,
+    362.0,
+    137.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Audio_Engine_L",
+   "bone": "Fuselage",
+   "use": "turbine sound",
+   "location_cm": [
+    -504.67,
+    -130.0,
+    325.296
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -130.0,
+    490.0,
+    137.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Maintenance_Engine_L",
+   "bone": "Fuselage",
+   "use": "where a mechanic stands to work on the engine",
+   "location_cm": [
+    -492.805,
+    -220.0,
+    53.555
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -220.0,
+    490.0,
+    -135.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Maintenance_WheelWell_FL",
+   "bone": "Fuselage",
+   "use": "inspect the front wheels, brakes and oleo",
+   "location_cm": [
+    210.272,
+    -245.0,
+    44.214
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -245.0,
+    -212.0,
+    -175.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Maintenance_WheelWell_RL",
+   "bone": "Fuselage",
+   "use": "inspect the rear wheel and swivel",
+   "location_cm": [
+    -481.942,
+    -245.0,
+    34.01
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -245.0,
+    480.0,
+    -155.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Engine_R_Exhaust",
+   "bone": "Fuselage",
+   "use": "exhaust gas and heat haze leave here",
+   "location_cm": [
+    -640.54,
+    130.0,
+    319.364
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    130.0,
+    626.0,
+    137.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Engine_R_Intake",
+   "bone": "Fuselage",
+   "use": "air intake",
+   "location_cm": [
+    -376.791,
+    130.0,
+    330.88
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    130.0,
+    362.0,
+    137.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Audio_Engine_R",
+   "bone": "Fuselage",
+   "use": "turbine sound",
+   "location_cm": [
+    -504.67,
+    130.0,
+    325.296
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    130.0,
+    490.0,
+    137.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Maintenance_Engine_R",
+   "bone": "Fuselage",
+   "use": "where a mechanic stands to work on the engine",
+   "location_cm": [
+    -492.805,
+    220.0,
+    53.555
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    220.0,
+    490.0,
+    -135.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Maintenance_WheelWell_FR",
+   "bone": "Fuselage",
+   "use": "inspect the front wheels, brakes and oleo",
+   "location_cm": [
+    210.272,
+    245.0,
+    44.214
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    245.0,
+    -212.0,
+    -175.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Maintenance_WheelWell_RR",
+   "bone": "Fuselage",
+   "use": "inspect the rear wheel and swivel",
+   "location_cm": [
+    -481.942,
+    245.0,
+    34.01
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    245.0,
+    480.0,
+    -155.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "RotorWash_Front",
+   "bone": "Root",
+   "use": "dust and downwash on the ground under the front rotor",
+   "location_cm": [
+    572.807,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -572.807,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    2.5,
+    -90.0
+   ]
+  },
+  {
+   "name": "Audio_Rotor_Front",
+   "bone": "Fuselage",
+   "use": "front rotor sound",
+   "location_cm": [
+    572.807,
+    -0.0,
+    475.438
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -593.0,
+    240.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "RotorWash_Rear",
+   "bone": "Root",
+   "use": "dust and downwash on the ground under the rear rotor",
+   "location_cm": [
+    -618.738,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    618.738,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    2.5,
+    -90.0
+   ]
+  },
+  {
+   "name": "Audio_Rotor_Rear",
+   "bone": "Fuselage",
+   "use": "rear rotor sound",
+   "location_cm": [
+    -618.738,
+    -0.0,
+    576.56
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    593.0,
+    393.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CargoHook_Front",
+   "bone": "Fuselage",
+   "use": "sling load hangs here",
+   "location_cm": [
+    205.577,
+    -0.0,
+    60.024
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -208.0,
+    -159.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CargoHook_Centre",
+   "bone": "Fuselage",
+   "use": "sling load hangs here",
+   "location_cm": [
+    -2.05,
+    -0.0,
+    46.955
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    -163.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CargoHook_Rear",
+   "bone": "Fuselage",
+   "use": "sling load hangs here",
+   "location_cm": [
+    -200.036,
+    -0.0,
+    42.315
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    198.0,
+    -159.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Audio_Transmission",
+   "bone": "Fuselage",
+   "use": "gearbox whine",
+   "location_cm": [
+    473.831,
+    -0.0,
+    381.031
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -490.0,
+    150.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "ThirdPersonCamera",
+   "bone": "Root",
+   "use": "chase camera",
+   "location_cm": [
+    -2430.43,
+    -0.0,
+    644.6
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -7.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    2430.43,
+    644.6
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -7.5,
+    -90.0
+   ]
+  },
+  {
+   "name": "Maintenance_PylonFront",
+   "bone": "Fuselage",
+   "use": "forward gearbox and swashplate",
+   "location_cm": [
+    523.129,
+    -0.0,
+    398.198
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -540.0,
+    165.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Maintenance_APU",
+   "bone": "Fuselage",
+   "use": "auxiliary power unit exhaust and access",
+   "location_cm": [
+    -751.073,
+    120.0,
+    237.465
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    120.0,
+    740.0,
+    60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Maintenance_FuelCaps",
+   "bone": "Fuselage",
+   "use": "refuelling point on the left pod",
+   "location_cm": [
+    74.69,
+    -235.0,
+    123.375
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -235.0,
+    -80.0,
+    -90.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Maintenance_HydraulicPanel",
+   "bone": "Fuselage",
+   "use": "hydraulic service panel in the front of the right pod",
+   "location_cm": [
+    331.318,
+    235.0,
+    114.561
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    235.0,
+    -336.0,
+    -110.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_L01",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    461.107,
+    -114.5,
+    122.23
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    -466.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L02",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    411.155,
+    -114.5,
+    120.049
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    -416.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L03",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    361.202,
+    -114.5,
+    117.868
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    -366.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L04",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    305.755,
+    -114.5,
+    115.447
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    -310.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L05",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    255.803,
+    -114.5,
+    113.266
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    -260.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L06",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    205.85,
+    -114.5,
+    111.085
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    -210.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L07",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    150.403,
+    -114.5,
+    108.664
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    -155.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L08",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    100.451,
+    -114.5,
+    106.483
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    -105.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L09",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    50.498,
+    -114.5,
+    104.302
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    -55.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L10",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    -4.949,
+    -114.5,
+    101.881
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    0.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L11",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    -54.901,
+    -114.5,
+    99.7
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    50.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_L12",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    -104.854,
+    -114.5,
+    97.519
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    100.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SeatMount_R01",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    365.199,
+    114.5,
+    118.042
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    -370.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R02",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    315.246,
+    114.5,
+    115.861
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    -320.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R03",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    265.294,
+    114.5,
+    113.68
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    -270.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R04",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    209.847,
+    114.5,
+    111.259
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    -214.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R05",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    159.894,
+    114.5,
+    109.078
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    -164.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R06",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    109.942,
+    114.5,
+    106.897
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    -114.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R07",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    54.495,
+    114.5,
+    104.476
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    -59.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R08",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    4.542,
+    114.5,
+    102.295
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    -9.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R09",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    -45.41,
+    114.5,
+    100.115
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    41.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R10",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    -100.857,
+    114.5,
+    97.694
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    96.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R11",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    -150.81,
+    114.5,
+    95.513
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    146.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "SeatMount_R12",
+   "bone": "Fuselage",
+   "use": "pivot of the removable seat",
+   "location_cm": [
+    -200.762,
+    114.5,
+    93.332
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    114.5,
+    196.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_01",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L01, facing inwards",
+   "location_cm": [
+    459.014,
+    -92.5,
+    170.184
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    -466.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_02",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L02, facing inwards",
+   "location_cm": [
+    409.061,
+    -92.5,
+    168.003
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    -416.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_03",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L03, facing inwards",
+   "location_cm": [
+    359.109,
+    -92.5,
+    165.822
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    -366.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_04",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L04, facing inwards",
+   "location_cm": [
+    303.662,
+    -92.5,
+    163.401
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    -310.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_05",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L05, facing inwards",
+   "location_cm": [
+    253.709,
+    -92.5,
+    161.22
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    -260.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_06",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L06, facing inwards",
+   "location_cm": [
+    203.757,
+    -92.5,
+    159.039
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    -210.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_07",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L07, facing inwards",
+   "location_cm": [
+    148.31,
+    -92.5,
+    156.618
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    -155.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_08",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L08, facing inwards",
+   "location_cm": [
+    98.357,
+    -92.5,
+    154.437
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    -105.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_09",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L09, facing inwards",
+   "location_cm": [
+    48.405,
+    -92.5,
+    152.256
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    -55.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_10",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L10, facing inwards",
+   "location_cm": [
+    -7.042,
+    -92.5,
+    149.835
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    0.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_11",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L11, facing inwards",
+   "location_cm": [
+    -56.995,
+    -92.5,
+    147.654
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    50.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_12",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_L12, facing inwards",
+   "location_cm": [
+    -106.947,
+    -92.5,
+    145.473
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -92.5,
+    100.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Passenger_13",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R01, facing inwards",
+   "location_cm": [
+    363.105,
+    92.5,
+    165.996
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    -370.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_14",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R02, facing inwards",
+   "location_cm": [
+    313.153,
+    92.5,
+    163.815
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    -320.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_15",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R03, facing inwards",
+   "location_cm": [
+    263.2,
+    92.5,
+    161.634
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    -270.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_16",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R04, facing inwards",
+   "location_cm": [
+    207.753,
+    92.5,
+    159.214
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    -214.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_17",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R05, facing inwards",
+   "location_cm": [
+    157.801,
+    92.5,
+    157.033
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    -164.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_18",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R06, facing inwards",
+   "location_cm": [
+    107.848,
+    92.5,
+    154.852
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    -114.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_19",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R07, facing inwards",
+   "location_cm": [
+    52.401,
+    92.5,
+    152.431
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    -59.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_20",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R08, facing inwards",
+   "location_cm": [
+    2.449,
+    92.5,
+    150.25
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    -9.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_21",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R09, facing inwards",
+   "location_cm": [
+    -47.504,
+    92.5,
+    148.069
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    41.0,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_22",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R10, facing inwards",
+   "location_cm": [
+    -102.951,
+    92.5,
+    145.648
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    96.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_23",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R11, facing inwards",
+   "location_cm": [
+    -152.903,
+    92.5,
+    143.467
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    146.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "Passenger_24",
+   "bone": "Fuselage",
+   "use": "hip point of the passenger on Seat_R12, facing inwards",
+   "location_cm": [
+    -202.856,
+    92.5,
+    141.286
+   ],
+   "rotation_rpy_deg": [
+    -2.5,
+    0.0,
+    -90.0
+   ],
+   "bone_relative_location_cm": [
+    92.5,
+    196.5,
+    -60.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "CabinLight_01",
+   "bone": "Fuselage",
+   "use": "dome light, shines down",
+   "location_cm": [
+    420.913,
+    -0.0,
+    312.658
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -434.15,
+    84.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CabinLight_02",
+   "bone": "Fuselage",
+   "use": "dome light, shines down",
+   "location_cm": [
+    271.905,
+    -0.0,
+    306.152
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -285.0,
+    84.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CabinLight_03",
+   "bone": "Fuselage",
+   "use": "dome light, shines down",
+   "location_cm": [
+    167.504,
+    -0.0,
+    301.593
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -180.5,
+    84.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CabinLight_04",
+   "bone": "Fuselage",
+   "use": "dome light, shines down",
+   "location_cm": [
+    63.104,
+    -0.0,
+    297.035
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -76.0,
+    84.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CabinLight_05",
+   "bone": "Fuselage",
+   "use": "dome light, shines down",
+   "location_cm": [
+    -94.247,
+    -0.0,
+    290.165
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    81.5,
+    84.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CabinLight_06",
+   "bone": "Fuselage",
+   "use": "dome light, shines down",
+   "location_cm": [
+    -149.694,
+    -0.0,
+    287.744
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    137.0,
+    84.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CabinLight_07",
+   "bone": "Fuselage",
+   "use": "dome light, shines down",
+   "location_cm": [
+    -301.199,
+    -0.0,
+    281.129
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    288.65,
+    84.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Ramp_Entry",
+   "bone": "Root",
+   "use": "on the ground behind the lowered ramp, facing in",
+   "location_cm": [
+    -735.0,
+    -0.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    735.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    2.5,
+    -90.0
+   ]
+  },
+  {
+   "name": "Ramp_Top",
+   "bone": "Fuselage",
+   "use": "hold floor just ahead of the ramp hinge",
+   "location_cm": [
+    -379.092,
+    -0.0,
+    85.546
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    375.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Aisle_Front",
+   "bone": "Fuselage",
+   "use": "front end of the aisle, facing aft",
+   "location_cm": [
+    465.103,
+    -0.0,
+    122.404
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -470.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Cockpit_Entry",
+   "bone": "Fuselage",
+   "use": "in the companionway, facing the cockpit",
+   "location_cm": [
+    540.032,
+    -0.0,
+    125.675
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -545.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cabin_Center",
+   "bone": "Fuselage",
+   "use": "middle of the hold floor",
+   "location_cm": [
+    43.505,
+    -0.0,
+    103.997
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -48.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cargo_01",
+   "bone": "Fuselage",
+   "use": "floor position for a 1.2 x 1.0 m pallet (long side along the aircraft)",
+   "location_cm": [
+    -314.154,
+    -0.0,
+    88.381
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    310.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cargo_01_OnRollers",
+   "bone": "Fuselage",
+   "use": "the same place when the roller conveyor is fitted: its rollers stand 5.5 cm above the floor",
+   "location_cm": [
+    -314.394,
+    -0.0,
+    93.876
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    310.0,
+    -102.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cargo_02",
+   "bone": "Fuselage",
+   "use": "floor position for a 1.2 x 1.0 m pallet (long side along the aircraft)",
+   "location_cm": [
+    -179.283,
+    -0.0,
+    94.27
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    175.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cargo_02_OnRollers",
+   "bone": "Fuselage",
+   "use": "the same place when the roller conveyor is fitted: its rollers stand 5.5 cm above the floor",
+   "location_cm": [
+    -179.523,
+    -0.0,
+    99.764
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    175.0,
+    -102.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cargo_03",
+   "bone": "Fuselage",
+   "use": "floor position for a 1.2 x 1.0 m pallet (long side along the aircraft)",
+   "location_cm": [
+    -44.411,
+    -0.0,
+    100.158
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    40.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cargo_03_OnRollers",
+   "bone": "Fuselage",
+   "use": "the same place when the roller conveyor is fitted: its rollers stand 5.5 cm above the floor",
+   "location_cm": [
+    -44.651,
+    -0.0,
+    105.653
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    40.0,
+    -102.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cargo_04",
+   "bone": "Fuselage",
+   "use": "floor position for a 1.2 x 1.0 m pallet (long side along the aircraft)",
+   "location_cm": [
+    90.46,
+    -0.0,
+    106.047
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -95.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cargo_04_OnRollers",
+   "bone": "Fuselage",
+   "use": "the same place when the roller conveyor is fitted: its rollers stand 5.5 cm above the floor",
+   "location_cm": [
+    90.22,
+    -0.0,
+    111.542
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -95.0,
+    -102.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CargoLarge_01",
+   "bone": "Fuselage",
+   "use": "floor position for a load up to 2.0 x 1.9 m, seats folded or removed",
+   "location_cm": [
+    -259.206,
+    -0.0,
+    90.78
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    255.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CargoLarge_01_OnRollers",
+   "bone": "Fuselage",
+   "use": "the same place when the roller conveyor is fitted",
+   "location_cm": [
+    -259.446,
+    -0.0,
+    96.275
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    255.0,
+    -102.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CargoLarge_02",
+   "bone": "Fuselage",
+   "use": "floor position for a load up to 2.0 x 1.9 m, seats folded or removed",
+   "location_cm": [
+    0.546,
+    -0.0,
+    102.121
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -5.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CargoLarge_02_OnRollers",
+   "bone": "Fuselage",
+   "use": "the same place when the roller conveyor is fitted",
+   "location_cm": [
+    0.306,
+    -0.0,
+    107.616
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -5.0,
+    -102.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CargoLarge_03",
+   "bone": "Fuselage",
+   "use": "floor position for a load up to 2.0 x 1.9 m, seats folded or removed",
+   "location_cm": [
+    215.341,
+    -0.0,
+    111.499
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -220.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CargoLarge_03_OnRollers",
+   "bone": "Fuselage",
+   "use": "the same place when the roller conveyor is fitted",
+   "location_cm": [
+    215.102,
+    -0.0,
+    116.994
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -220.0,
+    -102.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "RampControl_Interact",
+   "bone": "Fuselage",
+   "use": "ramp control valve handle",
+   "location_cm": [
+    -399.463,
+    104.5,
+    196.763
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    104.5,
+    390.5,
+    4.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Audio_Ramp",
+   "bone": "Ramp_Rear",
+   "use": "ramp motor and hydraulics sound",
+   "location_cm": [
+    -513.294,
+    -0.0,
+    107.276
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    96.126,
+    0.0,
+    27.564
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Crew_Chief",
+   "bone": "Fuselage",
+   "use": "crew chief's standing place, facing the ramp",
+   "location_cm": [
+    -349.121,
+    45.0,
+    86.854
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    45.0,
+    345.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Crew_Gunner_Door",
+   "bone": "Fuselage",
+   "use": "at the right-hand cabin door, facing out",
+   "location_cm": [
+    474.095,
+    55.0,
+    122.797
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    55.0,
+    -479.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Winch_Mount",
+   "bone": "Fuselage",
+   "use": "pivot of the cargo winch",
+   "location_cm": [
+    411.654,
+    90.0,
+    120.07
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    90.0,
+    -416.5,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Winch_Hook",
+   "bone": "Fuselage",
+   "use": "parked cable hook; cable runs to the winch",
+   "location_cm": [
+    337.094,
+    25.4,
+    119.818
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    25.4,
+    -342.0,
+    -105.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "PassengerExit_01",
+   "bone": "Root",
+   "use": "where passengers go after leaving over the ramp",
+   "location_cm": [
+    -830.0,
+    -0.0,
+    -0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    830.0,
+    -0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    90.0
+   ]
+  },
+  {
+   "name": "PassengerExit_02",
+   "bone": "Root",
+   "use": "where passengers go after leaving over the ramp",
+   "location_cm": [
+    -920.0,
+    -90.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    -90.0,
+    920.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    90.0
+   ]
+  },
+  {
+   "name": "PassengerExit_03",
+   "bone": "Root",
+   "use": "where passengers go after leaving over the ramp",
+   "location_cm": [
+    -1010.0,
+    90.0,
+    0.0
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    90.0,
+    1010.0,
+    0.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    90.0
+   ]
+  },
+  {
+   "name": "Gear_Floor",
+   "bone": "Fuselage",
+   "use": "pivot of the floor-mounted cargo gear",
+   "location_cm": [
+    -4.449,
+    -0.0,
+    101.903
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -0.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Litter_Mount",
+   "bone": "Fuselage",
+   "use": "pivot of the litter rack",
+   "location_cm": [
+    -266.2,
+    -114.5,
+    90.475
+   ],
+   "rotation_rpy_deg": [
+    2.5,
+    0.0,
+    90.0
+   ],
+   "bone_relative_location_cm": [
+    -114.5,
+    262.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pilot",
+   "bone": "Fuselage",
+   "use": "Pilot hip point, facing forward",
+   "location_cm": [
+    623.507,
+    53.0,
+    212.9
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    53.0,
+    -632.2,
+    -24.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "PilotCamera",
+   "bone": "Fuselage",
+   "use": "Pilot first-person eye point",
+   "location_cm": [
+    630.266,
+    53.0,
+    282.761
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    53.0,
+    -642.0,
+    45.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Pilot_Entry",
+   "bone": "Fuselage",
+   "use": "Standing point in the aisle before climbing into the pilot seat",
+   "location_cm": [
+    580.993,
+    13.0,
+    127.464
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    13.0,
+    -586.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Pilot_Exit",
+   "bone": "Fuselage",
+   "use": "Where the pilot stands after leaving, facing aft",
+   "location_cm": [
+    540.032,
+    13.0,
+    125.675
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    13.0,
+    -545.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "PilotHand_Cyclic",
+   "bone": "Control_Cyclic",
+   "use": "Pilot right hand on the stick grip",
+   "location_cm": [
+    653.358,
+    53.0,
+    230.719
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -1.2,
+    -0.0,
+    65.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "PilotHand_Collective",
+   "bone": "Control_Collective",
+   "use": "Pilot left hand on the thrust lever grip",
+   "location_cm": [
+    645.393,
+    23.8,
+    222.864
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -24.5,
+    -0.0,
+    38.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "PilotFoot_L",
+   "bone": "Pedal_Left",
+   "use": "Pilot left foot on the pedal",
+   "location_cm": [
+    682.336,
+    43.8,
+    179.134
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    36.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -3.5,
+    0.0,
+    12.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ]
+  },
+  {
+   "name": "PilotFoot_R",
+   "bone": "Pedal_Right",
+   "use": "Pilot right foot on the pedal",
+   "location_cm": [
+    682.336,
+    62.2,
+    179.134
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    36.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -3.5,
+    -0.0,
+    12.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Copilot",
+   "bone": "Fuselage",
+   "use": "Copilot hip point, facing forward",
+   "location_cm": [
+    623.507,
+    -53.0,
+    212.9
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -53.0,
+    -632.2,
+    -24.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CopilotCamera",
+   "bone": "Fuselage",
+   "use": "Copilot first-person eye point",
+   "location_cm": [
+    630.266,
+    -53.0,
+    282.761
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -53.0,
+    -642.0,
+    45.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Copilot_Entry",
+   "bone": "Fuselage",
+   "use": "Standing point in the aisle before climbing into the copilot seat",
+   "location_cm": [
+    580.993,
+    -13.0,
+    127.464
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -13.0,
+    -586.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Copilot_Exit",
+   "bone": "Fuselage",
+   "use": "Where the copilot stands after leaving, facing aft",
+   "location_cm": [
+    540.032,
+    -13.0,
+    125.675
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    -13.0,
+    -545.0,
+    -108.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "CopilotHand_Cyclic",
+   "bone": "Control_Cyclic_Copilot",
+   "use": "Copilot right hand on the stick grip",
+   "location_cm": [
+    653.358,
+    -53.0,
+    230.719
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -1.2,
+    -0.0,
+    65.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CopilotHand_Collective",
+   "bone": "Control_Collective_Copilot",
+   "use": "Copilot left hand on the thrust lever grip",
+   "location_cm": [
+    645.393,
+    -82.6,
+    222.864
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -24.5,
+    0.0,
+    38.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    180.0
+   ]
+  },
+  {
+   "name": "CopilotFoot_L",
+   "bone": "Pedal_Left_Copilot",
+   "use": "Copilot left foot on the pedal",
+   "location_cm": [
+    682.336,
+    -62.2,
+    179.134
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    36.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -3.5,
+    -0.0,
+    12.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CopilotFoot_R",
+   "bone": "Pedal_Right_Copilot",
+   "use": "Copilot right foot on the pedal",
+   "location_cm": [
+    682.336,
+    -43.8,
+    179.134
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    36.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -3.5,
+    -0.0,
+    12.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    34.0,
+    0.0
+   ]
+  },
+  {
+   "name": "PanelLight",
+   "bone": "Fuselage",
+   "use": "Soft light under the glare shield, shining down the instrument panel",
+   "location_cm": [
+    681.937,
+    -0.0,
+    268.501
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -57.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -693.0,
+    28.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -60.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "CockpitDomeLight",
+   "bone": "Fuselage",
+   "use": "Cockpit dome light, shining down",
+   "location_cm": [
+    588.254,
+    -0.0,
+    327.971
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -87.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -602.0,
+    92.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    -90.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "JumpSeat_Mount",
+   "bone": "Fuselage",
+   "use": "pivot of the jump seat module",
+   "location_cm": [
+    586.501,
+    -20.5,
+    173.248
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -20.5,
+    -593.5,
+    -62.5
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "JumpSeat",
+   "bone": "Fuselage",
+   "use": "Hip point on the unfolded jump seat, facing forward",
+   "location_cm": [
+    582.372,
+    -10.0,
+    187.581
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -10.0,
+    -590.0,
+    -48.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cockpit_Interact_Console",
+   "bone": "Fuselage",
+   "use": "Centre console and radios",
+   "location_cm": [
+    611.122,
+    -0.0,
+    216.863
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    0.0,
+    -620.0,
+    -20.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cockpit_Interact_Overhead",
+   "bone": "Fuselage",
+   "use": "Overhead panel: start, fuel, electrics",
+   "location_cm": [
+    631.911,
+    -0.0,
+    313.862
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -0.0,
+    -645.0,
+    76.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Cockpit_Interact_Breakers_L",
+   "bone": "Fuselage",
+   "use": "Circuit breakers, left",
+   "location_cm": [
+    569.416,
+    -75.0,
+    255.08
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    -75.0,
+    -580.0,
+    20.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Cockpit_Interact_Breakers_R",
+   "bone": "Fuselage",
+   "use": "Circuit breakers, right",
+   "location_cm": [
+    569.416,
+    75.0,
+    255.08
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    -2.5,
+    180.0
+   ],
+   "bone_relative_location_cm": [
+    75.0,
+    -580.0,
+    20.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "Seat_Pilot_Mount",
+   "bone": "Fuselage",
+   "use": "Pilot seat rails on the heel platform",
+   "location_cm": [
+    619.646,
+    53.0,
+    159.18
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    53.0,
+    -626.0,
+    -78.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  },
+  {
+   "name": "Seat_Copilot_Mount",
+   "bone": "Fuselage",
+   "use": "Copilot seat rails on the heel platform",
+   "location_cm": [
+    619.646,
+    -53.0,
+    159.18
+   ],
+   "rotation_rpy_deg": [
+    0.0,
+    2.5,
+    0.0
+   ],
+   "bone_relative_location_cm": [
+    -53.0,
+    -626.0,
+    -78.0
+   ],
+   "bone_relative_rotation_rpy_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ]
+  }
+ ],
+ "modules": {
+  "Seat_L01": {
+   "socket": "SeatMount_L01",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L02": {
+   "socket": "SeatMount_L02",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L03": {
+   "socket": "SeatMount_L03",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L04": {
+   "socket": "SeatMount_L04",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L05": {
+   "socket": "SeatMount_L05",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L06": {
+   "socket": "SeatMount_L06",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L07": {
+   "socket": "SeatMount_L07",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L08": {
+   "socket": "SeatMount_L08",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L09": {
+   "socket": "SeatMount_L09",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L10": {
+   "socket": "SeatMount_L10",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L11": {
+   "socket": "SeatMount_L11",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_L12": {
+   "socket": "SeatMount_L12",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R01": {
+   "socket": "SeatMount_R01",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R02": {
+   "socket": "SeatMount_R02",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R03": {
+   "socket": "SeatMount_R03",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R04": {
+   "socket": "SeatMount_R04",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R05": {
+   "socket": "SeatMount_R05",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R06": {
+   "socket": "SeatMount_R06",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R07": {
+   "socket": "SeatMount_R07",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R08": {
+   "socket": "SeatMount_R08",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R09": {
+   "socket": "SeatMount_R09",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R10": {
+   "socket": "SeatMount_R10",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R11": {
+   "socket": "SeatMount_R11",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Seat_R12": {
+   "socket": "SeatMount_R12",
+   "use": "sling troop seat, one person",
+   "kind": "static"
+  },
+  "Winch": {
+   "socket": "Winch_Mount",
+   "use": "3,000 lb cargo winch with cable to its parked hook",
+   "kind": "static"
+  },
+  "Roller_Conveyor": {
+   "socket": "Gear_Floor",
+   "use": "four roller rails over the full hold floor",
+   "kind": "static"
+  },
+  "Cargo_Chains": {
+   "socket": "Gear_Floor",
+   "use": "tie-down chains and binders lying ready at their floor rings",
+   "kind": "static"
+  },
+  "Cargo_Chains_Tight": {
+   "socket": "Gear_Floor",
+   "use": "chains tightened onto a load standing at CargoLarge_01",
+   "kind": "static"
+  },
+  "Cargo_Straps": {
+   "socket": "Gear_Floor",
+   "use": "ratchet straps lying ready at their floor rings",
+   "kind": "static"
+  },
+  "Cargo_Straps_Tight": {
+   "socket": "Gear_Floor",
+   "use": "straps over a 1.2 x 1.0 x 1.1 m pallet load at Cargo_01 and Cargo_02",
+   "kind": "static"
+  },
+  "Litter_Rack": {
+   "socket": "Litter_Mount",
+   "use": "three-tier litter station, left side aft",
+   "kind": "static"
+  },
+  "Stowage_Aft": {
+   "socket": "Gear_Floor",
+   "use": "kit bag, tool case and water can strapped down aft of the left seats",
+   "kind": "static"
+  },
+  "Jump_Seat": {
+   "socket": "JumpSeat_Mount",
+   "use": "folding troop commander's seat in the walk-through. In no standard configuration: even folded it leaves too little room for a player to walk into the cockpit",
+   "kind": "static"
+  },
+  "Seat_Pilot": {
+   "socket": "Seat_Pilot_Mount",
+   "use": "Removable pilot seat",
+   "kind": "static"
+  },
+  "Seat_Copilot": {
+   "socket": "Seat_Copilot_Mount",
+   "use": "Removable copilot seat",
+   "kind": "static"
+  }
+ },
+ "configurations": {
+  "B_Personnel": {
+   "modules": [
+    "Seat_L01",
+    "Seat_L02",
+    "Seat_L03",
+    "Seat_L04",
+    "Seat_L05",
+    "Seat_L06",
+    "Seat_L07",
+    "Seat_L08",
+    "Seat_L09",
+    "Seat_L10",
+    "Seat_L11",
+    "Seat_L12",
+    "Seat_R01",
+    "Seat_R02",
+    "Seat_R03",
+    "Seat_R04",
+    "Seat_R05",
+    "Seat_R06",
+    "Seat_R07",
+    "Seat_R08",
+    "Seat_R09",
+    "Seat_R10",
+    "Seat_R11",
+    "Seat_R12",
+    "Winch",
+    "Stowage_Aft",
+    "Seat_Pilot",
+    "Seat_Copilot"
+   ],
+   "use": "all 24 seats deployed"
+  },
+  "A_HeavyCargo": {
+   "modules": [
+    "Winch",
+    "Roller_Conveyor",
+    "Cargo_Chains",
+    "Seat_Pilot",
+    "Seat_Copilot"
+   ],
+   "use": "seats out, roller rails and chains in"
+  },
+  "C_Mixed": {
+   "modules": [
+    "Seat_L01",
+    "Seat_L02",
+    "Seat_L03",
+    "Seat_L04",
+    "Seat_L05",
+    "Seat_L06",
+    "Seat_R01",
+    "Seat_R02",
+    "Seat_R03",
+    "Seat_R04",
+    "Seat_R05",
+    "Seat_R06",
+    "Winch",
+    "Cargo_Chains",
+    "Cargo_Straps",
+    "Seat_Pilot",
+    "Seat_Copilot"
+   ],
+   "use": "twelve seats forward, floor free for cargo aft"
+  },
+  "D_Medevac": {
+   "modules": [
+    "Seat_L01",
+    "Seat_L02",
+    "Seat_L03",
+    "Seat_L04",
+    "Seat_L05",
+    "Seat_L06",
+    "Seat_L07",
+    "Seat_L08",
+    "Seat_L09",
+    "Seat_R01",
+    "Seat_R02",
+    "Seat_R03",
+    "Seat_R04",
+    "Seat_R05",
+    "Seat_R06",
+    "Seat_R07",
+    "Seat_R08",
+    "Seat_R09",
+    "Seat_R10",
+    "Seat_R11",
+    "Seat_R12",
+    "Winch",
+    "Litter_Rack",
+    "Seat_Pilot",
+    "Seat_Copilot"
+   ],
+   "use": "litters aft on the left, seats elsewhere"
+  }
+ },
+ "materials": {
+  "M_CH47_hull_fwd": {
+   "use": "nose, forward shell, doors, forward pylon, front of the fuel pods",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_hull_fwd_BaseColor_Black.png",
+    "T_CH47_hull_fwd_BaseColor_DesertTan.png",
+    "T_CH47_hull_fwd_BaseColor_OliveDrab.png",
+    "T_CH47_hull_fwd_Emissive.png",
+    "T_CH47_hull_fwd_Mask.png",
+    "T_CH47_hull_fwd_Normal.png",
+    "T_CH47_hull_fwd_ORM.png",
+    "T_CH47_hull_fwd_Tint.png"
+   ],
+   "layout": "bb3bccf94347",
+   "density_px_per_m": 315,
+   "size": 4096,
+   "covered": 0.569,
+   "painted": true,
+   "emissive": true
+  },
+  "M_CH47_hull_mid": {
+   "use": "middle shell, drive-shaft tunnel, fuel pods, roof and belly antennas",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_hull_mid_BaseColor_Black.png",
+    "T_CH47_hull_mid_BaseColor_DesertTan.png",
+    "T_CH47_hull_mid_BaseColor_OliveDrab.png",
+    "T_CH47_hull_mid_Emissive.png",
+    "T_CH47_hull_mid_Mask.png",
+    "T_CH47_hull_mid_Normal.png",
+    "T_CH47_hull_mid_ORM.png",
+    "T_CH47_hull_mid_Tint.png"
+   ],
+   "layout": "0fee245e79de",
+   "density_px_per_m": 323,
+   "size": 4096,
+   "covered": 0.612,
+   "painted": true,
+   "emissive": true
+  },
+  "M_CH47_hull_aft": {
+   "use": "aft shell, aft pylon, engines",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_hull_aft_BaseColor_Black.png",
+    "T_CH47_hull_aft_BaseColor_DesertTan.png",
+    "T_CH47_hull_aft_BaseColor_OliveDrab.png",
+    "T_CH47_hull_aft_Emissive.png",
+    "T_CH47_hull_aft_Mask.png",
+    "T_CH47_hull_aft_Normal.png",
+    "T_CH47_hull_aft_ORM.png",
+    "T_CH47_hull_aft_Tint.png"
+   ],
+   "layout": "e884ea8fd217",
+   "density_px_per_m": 286,
+   "size": 4096,
+   "covered": 0.633,
+   "painted": true,
+   "emissive": true
+  },
+  "M_CH47_rotor": {
+   "use": "rotor hubs, controls and blades",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_rotor_BaseColor.png",
+    "T_CH47_rotor_Normal.png",
+    "T_CH47_rotor_ORM.png"
+   ],
+   "layout": "2b5c91ab7d8d",
+   "density_px_per_m": 320,
+   "size": 4096,
+   "covered": 0.644,
+   "painted": false,
+   "emissive": false
+  },
+  "M_CH47_gear": {
+   "use": "landing gear and cargo hooks",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_gear_BaseColor_Black.png",
+    "T_CH47_gear_BaseColor_DesertTan.png",
+    "T_CH47_gear_BaseColor_OliveDrab.png",
+    "T_CH47_gear_Mask.png",
+    "T_CH47_gear_Normal.png",
+    "T_CH47_gear_ORM.png",
+    "T_CH47_gear_Tint.png"
+   ],
+   "layout": "0f43297888de",
+   "density_px_per_m": 389,
+   "size": 2048,
+   "covered": 0.642,
+   "painted": true,
+   "emissive": false
+  },
+  "M_CH47_cabin": {
+   "use": "Hold floor, ceiling, service trough",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_cabin_BaseColor.png",
+    "T_CH47_cabin_Normal.png",
+    "T_CH47_cabin_ORM.png",
+    "T_CH47_cabin_gear_BaseColor.png",
+    "T_CH47_cabin_gear_Emissive.png",
+    "T_CH47_cabin_gear_Normal.png",
+    "T_CH47_cabin_gear_ORM.png"
+   ],
+   "layout": "1f526c6a1b00",
+   "density_px_per_m": 392,
+   "size": 4096,
+   "covered": 0.602,
+   "painted": false,
+   "emissive": false
+  },
+  "M_CH47_liner": {
+   "use": "Hold walls: frames, blankets, trim, door frame",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_liner_BaseColor.png",
+    "T_CH47_liner_Normal.png",
+    "T_CH47_liner_ORM.png"
+   ],
+   "layout": "6a2c86a48985",
+   "density_px_per_m": 387,
+   "size": 4096,
+   "covered": 0.634,
+   "painted": false,
+   "emissive": false
+  },
+  "M_CH47_cabin_gear": {
+   "use": "Seats, belts, boxes, pipes, wiring, companionway racks, cargo gear",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_cabin_gear_BaseColor.png",
+    "T_CH47_cabin_gear_Emissive.png",
+    "T_CH47_cabin_gear_Normal.png",
+    "T_CH47_cabin_gear_ORM.png"
+   ],
+   "layout": "8c08e097df58",
+   "density_px_per_m": 200,
+   "size": 4096,
+   "covered": 0.49,
+   "painted": false,
+   "emissive": true
+  },
+  "M_CH47_ramp": {
+   "use": "Ramp, cargo door, loading flaps, rams, bay above the ramp",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_ramp_BaseColor_Black.png",
+    "T_CH47_ramp_BaseColor_DesertTan.png",
+    "T_CH47_ramp_BaseColor_OliveDrab.png",
+    "T_CH47_ramp_Mask.png",
+    "T_CH47_ramp_Normal.png",
+    "T_CH47_ramp_ORM.png",
+    "T_CH47_ramp_Tint.png"
+   ],
+   "layout": "e3dea32c612e",
+   "density_px_per_m": 436,
+   "size": 4096,
+   "covered": 0.635,
+   "painted": true,
+   "emissive": false
+  },
+  "M_CH47_panel": {
+   "use": "Instrument panel, centre console, overhead panel, breaker panels: displays, legends",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_panel_BaseColor.png",
+    "T_CH47_panel_Emissive.png",
+    "T_CH47_panel_Normal.png",
+    "T_CH47_panel_ORM.png"
+   ],
+   "layout": "890e695bccb6",
+   "density_px_per_m": 693,
+   "size": 4096,
+   "covered": 0.586,
+   "painted": false,
+   "emissive": true
+  },
+  "M_CH47_cockpit": {
+   "use": "Cockpit seats, controls, floor, trim, jump seat",
+   "folder": "CH47_Chinook/Textures",
+   "files": [
+    "T_CH47_cockpit_BaseColor.png",
+    "T_CH47_cockpit_Emissive.png",
+    "T_CH47_cockpit_Normal.png",
+    "T_CH47_cockpit_ORM.png"
+   ],
+   "layout": "38d6fb08f928",
+   "density_px_per_m": 569,
+   "size": 4096,
+   "covered": 0.594,
+   "painted": false,
+   "emissive": true
+  }
+ },
+ "clips": {
+  "Rotor_Startup": {
+   "seconds": 16.0,
+   "loop": false,
+   "use": "both rotors from rest to flight speed, geared together"
+  },
+  "Rotor_Idle": {
+   "seconds": 0.5333333333333333,
+   "loop": true,
+   "use": "ground idle at half speed: one full turn"
+  },
+  "Rotor_Operating": {
+   "seconds": 0.26666666666666666,
+   "loop": true,
+   "use": "flight speed, 225 rpm: one full turn"
+  },
+  "Rotor_Shutdown": {
+   "seconds": 16.0,
+   "loop": false,
+   "use": "flight speed down to rest"
+  },
+  "Suspension_Compress": {
+   "seconds": 1.2,
+   "loop": false,
+   "use": "touchdown: oleos take the load and settle"
+  },
+  "Wheels_Roll": {
+   "seconds": 1.0,
+   "loop": true,
+   "use": "wheels rolling forward, one turn"
+  },
+  "Door_Right_Open": {
+   "seconds": 3.0,
+   "loop": false,
+   "use": "upper hatch swings up inside, then the airstair folds down"
+  },
+  "Door_Right_Close": {
+   "seconds": 3.0,
+   "loop": false,
+   "use": "airstair up, then the upper hatch shuts"
+  },
+  "Ramp_Open": {
+   "seconds": 8.0,
+   "loop": false,
+   "use": "cargo door in, ramp to the ground, flaps out"
+  },
+  "Ramp_Close": {
+   "seconds": 8.0,
+   "loop": false,
+   "use": "reverse of Ramp_Open"
+  },
+  "Ramp_Open_Level": {
+   "seconds": 5.0,
+   "loop": false,
+   "use": "ramp level with the hold floor, flaps folded"
+  },
+  "Seats_Fold": {
+   "seconds": 2.0,
+   "loop": false,
+   "use": "fold both seat rows against the walls"
+  },
+  "Seats_Deploy": {
+   "seconds": 2.0,
+   "loop": false,
+   "use": "lower both seat rows"
+  },
+  "Controls_Check": {
+   "seconds": 4,
+   "loop": false,
+   "use": "Cyclic circle, thrust lever up and down, pedals left and right"
+  },
+  "JumpSeat_Unfold": {
+   "seconds": 1.2,
+   "loop": false,
+   "use": "Jump seat swings into the walk-through"
+  }
+ },
+ "export": {
+  "SK": [
+   "SK_CH47.fbx",
+   549769,
+   12
+  ],
+  "SK_LOD1": [
+   "SK_CH47_LOD1.fbx",
+   262930,
+   12
+  ],
+  "SK_LOD2": [
+   "SK_CH47_LOD2.fbx",
+   81077,
+   12
+  ],
+  "SK_LOD3": [
+   "SK_CH47_LOD3.fbx",
+   13563,
+   12
+  ],
+  "clips": {
+   "Rotor_Startup": {
+    "file": "A_CH47_Rotor_Startup.fbx",
+    "frames": 480,
+    "fps": 30,
+    "seconds": 16.0,
+    "loop": false,
+    "use": "both rotors from rest to flight speed, geared together"
+   },
+   "Rotor_Idle": {
+    "file": "A_CH47_Rotor_Idle.fbx",
+    "frames": 16,
+    "fps": 30,
+    "seconds": 0.533,
+    "loop": true,
+    "use": "ground idle at half speed: one full turn"
+   },
+   "Rotor_Operating": {
+    "file": "A_CH47_Rotor_Operating.fbx",
+    "frames": 8,
+    "fps": 30,
+    "seconds": 0.267,
+    "loop": true,
+    "use": "flight speed, 225 rpm: one full turn"
+   },
+   "Rotor_Shutdown": {
+    "file": "A_CH47_Rotor_Shutdown.fbx",
+    "frames": 480,
+    "fps": 30,
+    "seconds": 16.0,
+    "loop": false,
+    "use": "flight speed down to rest"
+   },
+   "Suspension_Compress": {
+    "file": "A_CH47_Suspension_Compress.fbx",
+    "frames": 36,
+    "fps": 30,
+    "seconds": 1.2,
+    "loop": false,
+    "use": "touchdown: oleos take the load and settle"
+   },
+   "Wheels_Roll": {
+    "file": "A_CH47_Wheels_Roll.fbx",
+    "frames": 30,
+    "fps": 30,
+    "seconds": 1.0,
+    "loop": true,
+    "use": "wheels rolling forward, one turn"
+   },
+   "Door_Right_Open": {
+    "file": "A_CH47_Door_Right_Open.fbx",
+    "frames": 90,
+    "fps": 30,
+    "seconds": 3.0,
+    "loop": false,
+    "use": "upper hatch swings up inside, then the airstair folds down"
+   },
+   "Door_Right_Close": {
+    "file": "A_CH47_Door_Right_Close.fbx",
+    "frames": 90,
+    "fps": 30,
+    "seconds": 3.0,
+    "loop": false,
+    "use": "airstair up, then the upper hatch shuts"
+   },
+   "Ramp_Open": {
+    "file": "A_CH47_Ramp_Open.fbx",
+    "frames": 240,
+    "fps": 30,
+    "seconds": 8.0,
+    "loop": false,
+    "use": "cargo door in, ramp to the ground, flaps out"
+   },
+   "Ramp_Close": {
+    "file": "A_CH47_Ramp_Close.fbx",
+    "frames": 240,
+    "fps": 30,
+    "seconds": 8.0,
+    "loop": false,
+    "use": "reverse of Ramp_Open"
+   },
+   "Ramp_Open_Level": {
+    "file": "A_CH47_Ramp_Open_Level.fbx",
+    "frames": 150,
+    "fps": 30,
+    "seconds": 5.0,
+    "loop": false,
+    "use": "ramp level with the hold floor, flaps folded"
+   },
+   "Seats_Fold": {
+    "file": "A_CH47_Seats_Fold.fbx",
+    "frames": 60,
+    "fps": 30,
+    "seconds": 2.0,
+    "loop": false,
+    "use": "fold both seat rows against the walls"
+   },
+   "Seats_Deploy": {
+    "file": "A_CH47_Seats_Deploy.fbx",
+    "frames": 60,
+    "fps": 30,
+    "seconds": 2.0,
+    "loop": false,
+    "use": "lower both seat rows"
+   },
+   "Controls_Check": {
+    "file": "A_CH47_Controls_Check.fbx",
+    "frames": 120,
+    "fps": 30,
+    "seconds": 4.0,
+    "loop": false,
+    "use": "Cyclic circle, thrust lever up and down, pedals left and right"
+   },
+   "JumpSeat_Unfold": {
+    "file": "A_CH47_JumpSeat_Unfold.fbx",
+    "frames": 36,
+    "fps": 30,
+    "seconds": 1.2,
+    "loop": false,
+    "use": "Jump seat swings into the walk-through"
+   }
+  },
+  "collision": {
+   "SM_CH47_Collision": {
+    "bone": "Root",
+    "pivot_ue_cm": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_00",
+      "part": "Wall_Left_Low_1",
+      "use": "cabin side below the windows"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_01",
+      "part": "Wall_Left_High_1",
+      "use": "cabin side at window height"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_02",
+      "part": "Wall_Left_Low_2",
+      "use": "cabin side below the windows"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_03",
+      "part": "Wall_Left_High_2",
+      "use": "cabin side at window height"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_04",
+      "part": "Wall_Left_Tail_1",
+      "use": "side of the ramp bay"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_05",
+      "part": "Wall_Left_Tail_2",
+      "use": "side of the ramp bay"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_06",
+      "part": "Wall_Left_Tail_3",
+      "use": "side of the ramp bay"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_07",
+      "part": "RoofEdge_Left_1",
+      "use": "rounded roof corner"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_08",
+      "part": "RoofEdge_Left_2",
+      "use": "rounded roof corner"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_09",
+      "part": "RoofEdge_Left_3",
+      "use": "rounded roof corner"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_10",
+      "part": "Pod_Left_1",
+      "use": "fuel pod"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_11",
+      "part": "Pod_Left_2",
+      "use": "fuel pod"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_12",
+      "part": "Pod_Left_3",
+      "use": "fuel pod"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_13",
+      "part": "Pod_Left_4",
+      "use": "fuel pod"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_14",
+      "part": "Pod_Left_WheelBay",
+      "use": "fuel pod above the front leg"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_15",
+      "part": "Engine_Left_Intake",
+      "use": "engine intake screen"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_16",
+      "part": "Engine_Left_Cowl",
+      "use": "engine and tailpipe"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_17",
+      "part": "Engine_Left_Mount",
+      "use": "engine mount"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_18",
+      "part": "Cockpit_Left_Post",
+      "use": "window post"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_19",
+      "part": "Cockpit_Left_Sill",
+      "use": "cockpit side below the door"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_20",
+      "part": "Leg_FL",
+      "use": "oleo leg"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_21",
+      "part": "Leg_RL",
+      "use": "oleo leg"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_22",
+      "part": "Wall_Right_Low_1",
+      "use": "cabin side below the windows"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_23",
+      "part": "Wall_Right_High_1",
+      "use": "cabin side at window height"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_24",
+      "part": "Wall_Right_Low_2",
+      "use": "cabin side below the windows"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_25",
+      "part": "Wall_Right_High_2",
+      "use": "cabin side at window height"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_26",
+      "part": "Wall_Right_Fore",
+      "use": "between cabin door and cockpit door"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_27",
+      "part": "Wall_Right_Tail_1",
+      "use": "side of the ramp bay"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_28",
+      "part": "Wall_Right_Tail_2",
+      "use": "side of the ramp bay"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_29",
+      "part": "Wall_Right_Tail_3",
+      "use": "side of the ramp bay"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_30",
+      "part": "RoofEdge_Right_1",
+      "use": "rounded roof corner"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_31",
+      "part": "RoofEdge_Right_2",
+      "use": "rounded roof corner"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_32",
+      "part": "RoofEdge_Right_3",
+      "use": "rounded roof corner"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_33",
+      "part": "Pod_Right_1",
+      "use": "fuel pod"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_34",
+      "part": "Pod_Right_2",
+      "use": "fuel pod"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_35",
+      "part": "Pod_Right_3",
+      "use": "fuel pod"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_36",
+      "part": "Pod_Right_4",
+      "use": "fuel pod"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_37",
+      "part": "Pod_Right_WheelBay",
+      "use": "fuel pod above the front leg"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_38",
+      "part": "Engine_Right_Intake",
+      "use": "engine intake screen"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_39",
+      "part": "Engine_Right_Cowl",
+      "use": "engine and tailpipe"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_40",
+      "part": "Engine_Right_Mount",
+      "use": "engine mount"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_41",
+      "part": "Cockpit_Right_Post",
+      "use": "window post"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_42",
+      "part": "Cockpit_Right_Sill",
+      "use": "cockpit side below the door"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_43",
+      "part": "Leg_FR",
+      "use": "oleo leg"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_44",
+      "part": "Leg_RR",
+      "use": "oleo leg"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_45",
+      "part": "Roof_1",
+      "use": "cabin roof and drive-shaft tunnel"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_46",
+      "part": "Roof_2",
+      "use": "cabin roof and drive-shaft tunnel"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_47",
+      "part": "Roof_3",
+      "use": "roof under the aft pylon"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_48",
+      "part": "Belly",
+      "use": "underside; the cabin floor has its own shape"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_49",
+      "part": "Nose_Front",
+      "use": "nose cone"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_50",
+      "part": "Nose_Belly",
+      "use": "under the cockpit"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_51",
+      "part": "Nose_Deck",
+      "use": "deck ahead of the windscreen"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_52",
+      "part": "Windscreen",
+      "use": "windscreen"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_53",
+      "part": "Cockpit_Roof",
+      "use": "eyebrow windows and front roof edge"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_54",
+      "part": "Pylon_Front_Drum",
+      "use": "forward pylon, front"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_55",
+      "part": "Pylon_Front_Aft",
+      "use": "forward pylon, aft fairing"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_56",
+      "part": "Pylon_Rear_Front",
+      "use": "aft pylon, front"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_57",
+      "part": "Pylon_Rear_Aft",
+      "use": "aft pylon, rear"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_58",
+      "part": "Tail_Tip",
+      "use": "tail end above the cargo door"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_59",
+      "part": "Hold_Floor",
+      "use": "hold floor"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_60",
+      "part": "Wall_L_Low",
+      "use": "wall up to the window sills"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_61",
+      "part": "Wall_L_Corner",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_62",
+      "part": "Wall_L_Pier_1",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_63",
+      "part": "Wall_L_Pier_2",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_64",
+      "part": "Wall_L_Pier_3",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_65",
+      "part": "Wall_L_Pier_4",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_66",
+      "part": "Wall_L_Pier_5",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_67",
+      "part": "Wall_L_Pier_6",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_68",
+      "part": "Wall_R_Low",
+      "use": "wall up to the window sills"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_69",
+      "part": "Wall_R_Corner",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_70",
+      "part": "Wall_R_Pier_1",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_71",
+      "part": "Wall_R_Pier_2",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_72",
+      "part": "Wall_R_Pier_3",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_73",
+      "part": "Wall_R_Pier_4",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_74",
+      "part": "Wall_R_Pier_5",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_75",
+      "part": "Door_Jamb_Front",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_76",
+      "part": "Ceiling",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_77",
+      "part": "Rack_L",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_78",
+      "part": "Rack_R",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_79",
+      "part": "Companionway_Header",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_80",
+      "part": "RampBay_L_1",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_81",
+      "part": "RampBay_L_2",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_82",
+      "part": "RampBay_L_3",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_83",
+      "part": "RampBay_L_4",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_84",
+      "part": "RampBay_R_1",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_85",
+      "part": "RampBay_R_2",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_86",
+      "part": "RampBay_R_3",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_87",
+      "part": "RampBay_R_4",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_88",
+      "part": "RampBay_Ceiling_1",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_89",
+      "part": "RampBay_Ceiling_2",
+      "use": ""
+     }
+    ]
+   },
+   "SM_CH47_Collision_LandingGear_FL": {
+    "bone": "LandingGear_FL",
+    "pivot_ue_cm": [
+     210.534,
+     -160.0,
+     38.194
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_LandingGear_FL_00",
+      "part": "Wheel_FL",
+      "use": "wheels"
+     }
+    ]
+   },
+   "SM_CH47_Collision_LandingGear_RL": {
+    "bone": "LandingGear_RL",
+    "pivot_ue_cm": [
+     -475.137,
+     -152.0,
+     38.63
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_LandingGear_RL_00",
+      "part": "Wheel_RL",
+      "use": "wheels"
+     }
+    ]
+   },
+   "SM_CH47_Collision_LandingGear_FR": {
+    "bone": "LandingGear_FR",
+    "pivot_ue_cm": [
+     210.534,
+     160.0,
+     38.194
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_LandingGear_FR_00",
+      "part": "Wheel_FR",
+      "use": "wheels"
+     }
+    ]
+   },
+   "SM_CH47_Collision_LandingGear_RR": {
+    "bone": "LandingGear_RR",
+    "pivot_ue_cm": [
+     -475.137,
+     152.0,
+     38.63
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_LandingGear_RR_00",
+      "part": "Wheel_RR",
+      "use": "wheels"
+     }
+    ]
+   },
+   "SM_CH47_Collision_Door_Right": {
+    "bone": "Door_Right",
+    "pivot_ue_cm": [
+     466.396,
+     111.5,
+     299.129
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_Door_Right_00",
+      "part": "Door_Right_Upper",
+      "use": "cabin door, upper hatch"
+     }
+    ]
+   },
+   "SM_CH47_Collision_Door_Right_Lower": {
+    "bone": "Door_Right_Lower",
+    "pivot_ue_cm": [
+     473.986,
+     121.5,
+     125.294
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_Door_Right_Lower_00",
+      "part": "Door_Right_Stair",
+      "use": "cabin door, lower half with steps"
+     }
+    ]
+   },
+   "SM_CH47_Collision_Door_Left_Cockpit": {
+    "bone": "Door_Left_Cockpit",
+    "pivot_ue_cm": [
+     698.187,
+     -115.5,
+     196.642
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_Door_Left_Cockpit_00",
+      "part": "Door_Left_Cockpit",
+      "use": "pilot door"
+     }
+    ]
+   },
+   "SM_CH47_Collision_Door_Right_Cockpit": {
+    "bone": "Door_Right_Cockpit",
+    "pivot_ue_cm": [
+     698.187,
+     115.5,
+     196.642
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_Door_Right_Cockpit_00",
+      "part": "Door_Right_Cockpit",
+      "use": "pilot door"
+     }
+    ]
+   },
+   "SM_CH47_Collision_Ramp_Rear": {
+    "bone": "Ramp_Rear",
+    "pivot_ue_cm": [
+     -416.057,
+     -0.0,
+     83.932
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_Ramp_Rear_00",
+      "part": "Ramp_Deck",
+      "use": "walkable ramp"
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_Ramp_Rear_01",
+      "part": "Ramp_Beam_L",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_Ramp_Rear_02",
+      "part": "Ramp_Beam_R",
+      "use": ""
+     }
+    ]
+   },
+   "SM_CH47_Collision_Ramp_Toe": {
+    "bone": "Ramp_Toe",
+    "pivot_ue_cm": [
+     -644.564,
+     -0.0,
+     138.791
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_Ramp_Toe_00",
+      "part": "Ramp_Flaps",
+      "use": "walkable once folded out"
+     }
+    ]
+   },
+   "SM_CH47_Collision_Ramp_Door": {
+    "bone": "Ramp_Door",
+    "pivot_ue_cm": [
+     -476.611,
+     -0.0,
+     524.009
+    ],
+    "pieces": [
+     {
+      "name": "UCX_SM_CH47_Collision_Ramp_Door_00",
+      "part": "Ramp_CargoDoor_1",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_Ramp_Door_01",
+      "part": "Ramp_CargoDoor_2",
+      "use": ""
+     },
+     {
+      "name": "UCX_SM_CH47_Collision_Ramp_Door_02",
+      "part": "Ramp_CargoDoor_3",
+      "use": ""
+     }
+    ]
+   }
+  },
+  "glb": {
+   "file": "ch47.glb",
+   "mb": 59.9
+  },
+  "modules": {
+   "SM_CH47_Seat_L01": {
+    "module": "Seat_L01",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L01",
+    "pivot_ue_cm": [
+     461.107,
+     -114.5,
+     122.23
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L01_Seat_L01_Leg": {
+    "module": "Seat_L01",
+    "folder": "ModularParts",
+    "bone": "Seat_L01_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     459.175,
+     -64.0,
+     166.487
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L01_Seat_L01_Fold": {
+    "module": "Seat_L01",
+    "folder": "ModularParts",
+    "bone": "Seat_L01_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     459.254,
+     -107.0,
+     164.689
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.3
+    ],
+    "tris": [
+     892,
+     401,
+     122
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L02": {
+    "module": "Seat_L02",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L02",
+    "pivot_ue_cm": [
+     411.155,
+     -114.5,
+     120.049
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L02_Seat_L02_Leg": {
+    "module": "Seat_L02",
+    "folder": "ModularParts",
+    "bone": "Seat_L02_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     409.223,
+     -64.0,
+     164.306
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L02_Seat_L02_Fold": {
+    "module": "Seat_L02",
+    "folder": "ModularParts",
+    "bone": "Seat_L02_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     409.301,
+     -107.0,
+     162.508
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.1
+    ],
+    "tris": [
+     916,
+     411,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L03": {
+    "module": "Seat_L03",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L03",
+    "pivot_ue_cm": [
+     361.202,
+     -114.5,
+     117.868
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L03_Seat_L03_Leg": {
+    "module": "Seat_L03",
+    "folder": "ModularParts",
+    "bone": "Seat_L03_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     359.27,
+     -64.0,
+     162.125
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     40
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L03_Seat_L03_Fold": {
+    "module": "Seat_L03",
+    "folder": "ModularParts",
+    "bone": "Seat_L03_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     359.349,
+     -107.0,
+     160.327
+    ],
+    "size_cm": [
+     48.9,
+     46.5,
+     6.5
+    ],
+    "tris": [
+     892,
+     401,
+     120
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L04": {
+    "module": "Seat_L04",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L04",
+    "pivot_ue_cm": [
+     305.755,
+     -114.5,
+     115.447
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L04_Seat_L04_Leg": {
+    "module": "Seat_L04",
+    "folder": "ModularParts",
+    "bone": "Seat_L04_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     303.823,
+     -64.0,
+     159.705
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L04_Seat_L04_Fold": {
+    "module": "Seat_L04",
+    "folder": "ModularParts",
+    "bone": "Seat_L04_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     303.901,
+     -107.0,
+     157.906
+    ],
+    "size_cm": [
+     48.9,
+     46.5,
+     6.5
+    ],
+    "tris": [
+     892,
+     401,
+     120
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L05": {
+    "module": "Seat_L05",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L05",
+    "pivot_ue_cm": [
+     255.803,
+     -114.5,
+     113.266
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L05_Seat_L05_Leg": {
+    "module": "Seat_L05",
+    "folder": "ModularParts",
+    "bone": "Seat_L05_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     253.871,
+     -64.0,
+     157.524
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L05_Seat_L05_Fold": {
+    "module": "Seat_L05",
+    "folder": "ModularParts",
+    "bone": "Seat_L05_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     253.949,
+     -107.0,
+     155.725
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.3
+    ],
+    "tris": [
+     892,
+     401,
+     122
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L06": {
+    "module": "Seat_L06",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L06",
+    "pivot_ue_cm": [
+     205.85,
+     -114.5,
+     111.085
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L06_Seat_L06_Leg": {
+    "module": "Seat_L06",
+    "folder": "ModularParts",
+    "bone": "Seat_L06_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     203.918,
+     -64.0,
+     155.343
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L06_Seat_L06_Fold": {
+    "module": "Seat_L06",
+    "folder": "ModularParts",
+    "bone": "Seat_L06_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     203.997,
+     -107.0,
+     153.544
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.1
+    ],
+    "tris": [
+     916,
+     412,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L07": {
+    "module": "Seat_L07",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L07",
+    "pivot_ue_cm": [
+     150.403,
+     -114.5,
+     108.664
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L07_Seat_L07_Leg": {
+    "module": "Seat_L07",
+    "folder": "ModularParts",
+    "bone": "Seat_L07_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     148.471,
+     -64.0,
+     152.922
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     40
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L07_Seat_L07_Fold": {
+    "module": "Seat_L07",
+    "folder": "ModularParts",
+    "bone": "Seat_L07_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     148.549,
+     -107.0,
+     151.123
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.3
+    ],
+    "tris": [
+     892,
+     401,
+     123
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L08": {
+    "module": "Seat_L08",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L08",
+    "pivot_ue_cm": [
+     100.451,
+     -114.5,
+     106.483
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L08_Seat_L08_Leg": {
+    "module": "Seat_L08",
+    "folder": "ModularParts",
+    "bone": "Seat_L08_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     98.519,
+     -64.0,
+     150.741
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L08_Seat_L08_Fold": {
+    "module": "Seat_L08",
+    "folder": "ModularParts",
+    "bone": "Seat_L08_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     98.597,
+     -107.0,
+     148.943
+    ],
+    "size_cm": [
+     48.9,
+     46.5,
+     6.5
+    ],
+    "tris": [
+     892,
+     401,
+     122
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L09": {
+    "module": "Seat_L09",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L09",
+    "pivot_ue_cm": [
+     50.498,
+     -114.5,
+     104.302
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L09_Seat_L09_Leg": {
+    "module": "Seat_L09",
+    "folder": "ModularParts",
+    "bone": "Seat_L09_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     48.566,
+     -64.0,
+     148.56
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L09_Seat_L09_Fold": {
+    "module": "Seat_L09",
+    "folder": "ModularParts",
+    "bone": "Seat_L09_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     48.645,
+     -107.0,
+     146.762
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.1
+    ],
+    "tris": [
+     916,
+     412,
+     124
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L10": {
+    "module": "Seat_L10",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L10",
+    "pivot_ue_cm": [
+     -4.949,
+     -114.5,
+     101.881
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L10_Seat_L10_Leg": {
+    "module": "Seat_L10",
+    "folder": "ModularParts",
+    "bone": "Seat_L10_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     -6.881,
+     -64.0,
+     146.139
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L10_Seat_L10_Fold": {
+    "module": "Seat_L10",
+    "folder": "ModularParts",
+    "bone": "Seat_L10_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     -6.803,
+     -107.0,
+     144.341
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.1
+    ],
+    "tris": [
+     916,
+     412,
+     127
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L11": {
+    "module": "Seat_L11",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L11",
+    "pivot_ue_cm": [
+     -54.901,
+     -114.5,
+     99.7
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L11_Seat_L11_Leg": {
+    "module": "Seat_L11",
+    "folder": "ModularParts",
+    "bone": "Seat_L11_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     -56.833,
+     -64.0,
+     143.958
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     40
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L11_Seat_L11_Fold": {
+    "module": "Seat_L11",
+    "folder": "ModularParts",
+    "bone": "Seat_L11_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     -56.755,
+     -107.0,
+     142.16
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.3
+    ],
+    "tris": [
+     892,
+     401,
+     123
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L12": {
+    "module": "Seat_L12",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_L12",
+    "pivot_ue_cm": [
+     -104.854,
+     -114.5,
+     97.519
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_L12_Seat_L12_Leg": {
+    "module": "Seat_L12",
+    "folder": "ModularParts",
+    "bone": "Seat_L12_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     -106.786,
+     -64.0,
+     141.777
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     40
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_L12_Seat_L12_Fold": {
+    "module": "Seat_L12",
+    "folder": "ModularParts",
+    "bone": "Seat_L12_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     -106.707,
+     -107.0,
+     139.979
+    ],
+    "size_cm": [
+     48.9,
+     46.5,
+     6.5
+    ],
+    "tris": [
+     892,
+     401,
+     122
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R01": {
+    "module": "Seat_R01",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R01",
+    "pivot_ue_cm": [
+     365.199,
+     114.5,
+     118.042
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R01_Seat_R01_Leg": {
+    "module": "Seat_R01",
+    "folder": "ModularParts",
+    "bone": "Seat_R01_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     363.266,
+     64.0,
+     162.3
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R01_Seat_R01_Fold": {
+    "module": "Seat_R01",
+    "folder": "ModularParts",
+    "bone": "Seat_R01_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     363.345,
+     107.0,
+     160.502
+    ],
+    "size_cm": [
+     48.9,
+     46.5,
+     6.5
+    ],
+    "tris": [
+     892,
+     401,
+     123
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R02": {
+    "module": "Seat_R02",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R02",
+    "pivot_ue_cm": [
+     315.246,
+     114.5,
+     115.861
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R02_Seat_R02_Leg": {
+    "module": "Seat_R02",
+    "folder": "ModularParts",
+    "bone": "Seat_R02_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     313.314,
+     64.0,
+     160.119
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R02_Seat_R02_Fold": {
+    "module": "Seat_R02",
+    "folder": "ModularParts",
+    "bone": "Seat_R02_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     313.392,
+     107.0,
+     158.321
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.3
+    ],
+    "tris": [
+     892,
+     401,
+     123
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R03": {
+    "module": "Seat_R03",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R03",
+    "pivot_ue_cm": [
+     265.294,
+     114.5,
+     113.68
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R03_Seat_R03_Leg": {
+    "module": "Seat_R03",
+    "folder": "ModularParts",
+    "bone": "Seat_R03_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     263.362,
+     64.0,
+     157.938
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R03_Seat_R03_Fold": {
+    "module": "Seat_R03",
+    "folder": "ModularParts",
+    "bone": "Seat_R03_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     263.44,
+     107.0,
+     156.14
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.1
+    ],
+    "tris": [
+     916,
+     412,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R04": {
+    "module": "Seat_R04",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R04",
+    "pivot_ue_cm": [
+     209.847,
+     114.5,
+     111.259
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R04_Seat_R04_Leg": {
+    "module": "Seat_R04",
+    "folder": "ModularParts",
+    "bone": "Seat_R04_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     207.914,
+     64.0,
+     155.517
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R04_Seat_R04_Fold": {
+    "module": "Seat_R04",
+    "folder": "ModularParts",
+    "bone": "Seat_R04_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     207.993,
+     107.0,
+     153.719
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.3
+    ],
+    "tris": [
+     892,
+     401,
+     123
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R05": {
+    "module": "Seat_R05",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R05",
+    "pivot_ue_cm": [
+     159.894,
+     114.5,
+     109.078
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R05_Seat_R05_Leg": {
+    "module": "Seat_R05",
+    "folder": "ModularParts",
+    "bone": "Seat_R05_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     157.962,
+     64.0,
+     153.336
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R05_Seat_R05_Fold": {
+    "module": "Seat_R05",
+    "folder": "ModularParts",
+    "bone": "Seat_R05_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     158.04,
+     107.0,
+     151.538
+    ],
+    "size_cm": [
+     48.9,
+     46.5,
+     6.5
+    ],
+    "tris": [
+     892,
+     400,
+     123
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R06": {
+    "module": "Seat_R06",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R06",
+    "pivot_ue_cm": [
+     109.942,
+     114.5,
+     106.897
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R06_Seat_R06_Leg": {
+    "module": "Seat_R06",
+    "folder": "ModularParts",
+    "bone": "Seat_R06_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     108.01,
+     64.0,
+     151.155
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R06_Seat_R06_Fold": {
+    "module": "Seat_R06",
+    "folder": "ModularParts",
+    "bone": "Seat_R06_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     108.088,
+     107.0,
+     149.357
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.3
+    ],
+    "tris": [
+     892,
+     401,
+     122
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R07": {
+    "module": "Seat_R07",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R07",
+    "pivot_ue_cm": [
+     54.495,
+     114.5,
+     104.476
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R07_Seat_R07_Leg": {
+    "module": "Seat_R07",
+    "folder": "ModularParts",
+    "bone": "Seat_R07_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     52.562,
+     64.0,
+     148.734
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R07_Seat_R07_Fold": {
+    "module": "Seat_R07",
+    "folder": "ModularParts",
+    "bone": "Seat_R07_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     52.641,
+     107.0,
+     146.936
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.1
+    ],
+    "tris": [
+     916,
+     412,
+     127
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R08": {
+    "module": "Seat_R08",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R08",
+    "pivot_ue_cm": [
+     4.542,
+     114.5,
+     102.295
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R08_Seat_R08_Leg": {
+    "module": "Seat_R08",
+    "folder": "ModularParts",
+    "bone": "Seat_R08_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     2.61,
+     64.0,
+     146.553
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R08_Seat_R08_Fold": {
+    "module": "Seat_R08",
+    "folder": "ModularParts",
+    "bone": "Seat_R08_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     2.688,
+     107.0,
+     144.755
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.1
+    ],
+    "tris": [
+     916,
+     412,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R09": {
+    "module": "Seat_R09",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R09",
+    "pivot_ue_cm": [
+     -45.41,
+     114.5,
+     100.115
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R09_Seat_R09_Leg": {
+    "module": "Seat_R09",
+    "folder": "ModularParts",
+    "bone": "Seat_R09_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     -47.342,
+     64.0,
+     144.372
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R09_Seat_R09_Fold": {
+    "module": "Seat_R09",
+    "folder": "ModularParts",
+    "bone": "Seat_R09_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     -47.264,
+     107.0,
+     142.574
+    ],
+    "size_cm": [
+     48.9,
+     46.5,
+     6.5
+    ],
+    "tris": [
+     892,
+     400,
+     123
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R10": {
+    "module": "Seat_R10",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R10",
+    "pivot_ue_cm": [
+     -100.857,
+     114.5,
+     97.694
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R10_Seat_R10_Leg": {
+    "module": "Seat_R10",
+    "folder": "ModularParts",
+    "bone": "Seat_R10_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     -102.79,
+     64.0,
+     141.951
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R10_Seat_R10_Fold": {
+    "module": "Seat_R10",
+    "folder": "ModularParts",
+    "bone": "Seat_R10_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     -102.711,
+     107.0,
+     140.153
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.3
+    ],
+    "tris": [
+     892,
+     401,
+     121
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R11": {
+    "module": "Seat_R11",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R11",
+    "pivot_ue_cm": [
+     -150.81,
+     114.5,
+     95.513
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R11_Seat_R11_Leg": {
+    "module": "Seat_R11",
+    "folder": "ModularParts",
+    "bone": "Seat_R11_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     -152.742,
+     64.0,
+     139.771
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R11_Seat_R11_Fold": {
+    "module": "Seat_R11",
+    "folder": "ModularParts",
+    "bone": "Seat_R11_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     -152.664,
+     107.0,
+     137.972
+    ],
+    "size_cm": [
+     48.9,
+     46.5,
+     6.5
+    ],
+    "tris": [
+     892,
+     401,
+     123
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R12": {
+    "module": "Seat_R12",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "SeatMount_R12",
+    "pivot_ue_cm": [
+     -200.762,
+     114.5,
+     93.332
+    ],
+    "size_cm": [
+     9.5,
+     48.4,
+     60.8
+    ],
+    "tris": [
+     912,
+     410,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Seat_R12_Seat_R12_Leg": {
+    "module": "Seat_R12",
+    "folder": "ModularParts",
+    "bone": "Seat_R12_Leg",
+    "socket": null,
+    "pivot_ue_cm": [
+     -202.694,
+     64.0,
+     137.59
+    ],
+    "size_cm": [
+     43.2,
+     5.0,
+     46.0
+    ],
+    "tris": [
+     312,
+     140,
+     41
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_R12_Seat_R12_Fold": {
+    "module": "Seat_R12",
+    "folder": "ModularParts",
+    "bone": "Seat_R12_Fold",
+    "socket": null,
+    "pivot_ue_cm": [
+     -202.616,
+     107.0,
+     135.791
+    ],
+    "size_cm": [
+     48.9,
+     46.1,
+     5.1
+    ],
+    "tris": [
+     916,
+     412,
+     126
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Winch": {
+    "module": "Winch",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Winch_Mount",
+    "pivot_ue_cm": [
+     411.654,
+     90.0,
+     120.07
+    ],
+    "size_cm": [
+     97.2,
+     94.4,
+     30.9
+    ],
+    "tris": [
+     4344,
+     1954,
+     575
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Roller_Conveyor": {
+    "module": "Roller_Conveyor",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Gear_Floor",
+    "pivot_ue_cm": [
+     -4.449,
+     -0.0,
+     101.903
+    ],
+    "size_cm": [
+     864.0,
+     167.2,
+     5.1
+    ],
+    "tris": [
+     32104,
+     14446,
+     2710
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Cargo_Chains": {
+    "module": "Cargo_Chains",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Gear_Floor",
+    "pivot_ue_cm": [
+     -4.449,
+     -0.0,
+     101.903
+    ],
+    "size_cm": [
+     365.9,
+     195.5,
+     6.0
+    ],
+    "tris": [
+     10992,
+     4946,
+     4146
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Cargo_Chains_Tight": {
+    "module": "Cargo_Chains_Tight",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Gear_Floor",
+    "pivot_ue_cm": [
+     -4.449,
+     -0.0,
+     101.903
+    ],
+    "size_cm": [
+     256.4,
+     125.8,
+     53.0
+    ],
+    "tris": [
+     4040,
+     1818,
+     1136
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Cargo_Straps": {
+    "module": "Cargo_Straps",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Gear_Floor",
+    "pivot_ue_cm": [
+     -4.449,
+     -0.0,
+     101.903
+    ],
+    "size_cm": [
+     349.7,
+     157.3,
+     5.4
+    ],
+    "tris": [
+     3088,
+     1388,
+     432
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Cargo_Straps_Tight": {
+    "module": "Cargo_Straps_Tight",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Gear_Floor",
+    "pivot_ue_cm": [
+     -4.449,
+     -0.0,
+     101.903
+    ],
+    "size_cm": [
+     215.5,
+     152.6,
+     110.4
+    ],
+    "tris": [
+     1888,
+     848,
+     249
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Litter_Rack": {
+    "module": "Litter_Rack",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Litter_Mount",
+    "pivot_ue_cm": [
+     -266.2,
+     -114.5,
+     90.475
+    ],
+    "size_cm": [
+     59.3,
+     208.0,
+     196.6
+    ],
+    "tris": [
+     4032,
+     1814,
+     564
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Stowage_Aft": {
+    "module": "Stowage_Aft",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Gear_Floor",
+    "pivot_ue_cm": [
+     -4.449,
+     -0.0,
+     101.903
+    ],
+    "size_cm": [
+     128.9,
+     40.1,
+     40.5
+    ],
+    "tris": [
+     1472,
+     662,
+     203
+    ],
+    "materials": [
+     "M_CH47_cabin_gear"
+    ],
+    "collision_pieces": 1
+   },
+   "SM_CH47_Jump_Seat_Seat_Jump": {
+    "module": "Jump_Seat",
+    "folder": "ModularParts",
+    "bone": "Seat_Jump",
+    "socket": null,
+    "pivot_ue_cm": [
+     586.501,
+     -20.5,
+     173.248
+    ],
+    "size_cm": [
+     40.0,
+     7.0,
+     35.7
+    ],
+    "tris": [
+     942,
+     422,
+     130
+    ],
+    "materials": [
+     "M_CH47_cockpit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Jump_Seat_Seat_Jump_Back": {
+    "module": "Jump_Seat",
+    "folder": "ModularParts",
+    "bone": "Seat_Jump_Back",
+    "socket": null,
+    "pivot_ue_cm": [
+     568.831,
+     -26.7,
+     174.478
+    ],
+    "size_cm": [
+     38.3,
+     2.9,
+     31.9
+    ],
+    "tris": [
+     476,
+     214,
+     66
+    ],
+    "materials": [
+     "M_CH47_cockpit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Jump_Seat": {
+    "module": "Jump_Seat",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "JumpSeat_Mount",
+    "pivot_ue_cm": [
+     586.501,
+     -20.5,
+     173.248
+    ],
+    "size_cm": [
+     42.8,
+     13.8,
+     27.0
+    ],
+    "tris": [
+     592,
+     266,
+     66
+    ],
+    "materials": [
+     "M_CH47_cockpit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_Pilot": {
+    "module": "Seat_Pilot",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Seat_Pilot_Mount",
+    "pivot_ue_cm": [
+     619.646,
+     53.0,
+     159.18
+    ],
+    "size_cm": [
+     52.5,
+     50.1,
+     109.0
+    ],
+    "tris": [
+     10364,
+     4662,
+     1058
+    ],
+    "materials": [
+     "M_CH47_cockpit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Seat_Copilot": {
+    "module": "Seat_Copilot",
+    "folder": "ModularParts",
+    "bone": "Fuselage",
+    "socket": "Seat_Copilot_Mount",
+    "pivot_ue_cm": [
+     619.646,
+     -53.0,
+     159.18
+    ],
+    "size_cm": [
+     52.5,
+     52.5,
+     109.0
+    ],
+    "tris": [
+     10568,
+     4753,
+     1086
+    ],
+    "materials": [
+     "M_CH47_cockpit"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Rotor_Front_Blur": {
+    "module": "FX",
+    "folder": "ModularParts",
+    "bone": "Rotor_Front",
+    "socket": null,
+    "pivot_ue_cm": [
+     572.807,
+     -0.0,
+     475.438
+    ],
+    "size_cm": [
+     1806.5,
+     1829.0,
+     286.1
+    ],
+    "tris": [
+     576
+    ],
+    "materials": [
+     "M_RotorBlur"
+    ],
+    "collision_pieces": 0
+   },
+   "SM_CH47_Rotor_Rear_Blur": {
+    "module": "FX",
+    "folder": "ModularParts",
+    "bone": "Rotor_Rear",
+    "socket": null,
+    "pivot_ue_cm": [
+     -618.738,
+     -0.0,
+     576.56
+    ],
+    "size_cm": [
+     1824.5,
+     1829.0,
+     127.6
+    ],
+    "tris": [
+     576
+    ],
+    "materials": [
+     "M_RotorBlur"
+    ],
+    "collision_pieces": 0
+   }
+  }
+ }
+}

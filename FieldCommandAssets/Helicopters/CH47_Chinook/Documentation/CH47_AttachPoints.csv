@@ -1,0 +1,148 @@
+Name,ParentBone,X_cm,Y_cm,Z_cm,Roll,Pitch,Yaw,RelX_cm,RelY_cm,RelZ_cm,RelRoll,RelPitch,RelYaw,Purpose
+NavLight_L,Fuselage,280.057,-190.0,142.351,-2.5,0.0,-90.0,-190.0,-286.0,-80.0,0.0,0.0,180.0,red position light on the left fuel pod
+NavLight_R,Fuselage,280.057,190.0,142.351,2.5,0.0,90.0,190.0,-286.0,-80.0,0.0,0.0,0.0,green position light on the right fuel pod
+NavLight_Tail,Fuselage,-806.731,-0.0,320.116,0.0,-2.5,180.0,-0.0,792.0,145.0,0.0,0.0,90.0,white position light on the aft pylon
+AntiCollision_Top,Fuselage,-736.36,-0.0,542.397,-180.0,87.5,-180.0,-0.0,712.0,364.0,-180.0,90.0,90.0,red flashing beacon on the aft pylon
+AntiCollision_Bottom,Fuselage,101.847,-30.0,74.513,0.0,-87.5,0.0,-30.0,-105.0,-140.0,0.0,-90.0,-90.0,red flashing beacon under the belly
+LandingLight,Fuselage,666.911,-36.0,131.215,0.0,-22.5,0.0,-36.0,-672.0,-108.0,0.0,-25.0,-90.0,"white spot light, aimed ahead and down"
+SearchLight,Fuselage,666.911,36.0,131.215,0.0,-32.5,0.0,36.0,-672.0,-108.0,0.0,-35.0,-90.0,steerable white spot light
+FormationLight_PodFrontLeft,Fuselage,14.31,-190.0,130.749,-2.5,0.0,-90.0,-190.0,-20.0,-80.0,0.0,0.0,180.0,dim green strip for formation flying
+FormationLight_PodFrontRight,Fuselage,14.31,190.0,130.749,2.5,0.0,90.0,190.0,-20.0,-80.0,0.0,0.0,0.0,dim green strip for formation flying
+FormationLight_PodRearLeft,Fuselage,-195.49,-190.0,121.589,-2.5,0.0,-90.0,-190.0,190.0,-80.0,0.0,0.0,180.0,dim green strip for formation flying
+FormationLight_PodRearRight,Fuselage,-195.49,190.0,121.589,2.5,0.0,90.0,190.0,190.0,-80.0,0.0,0.0,0.0,dim green strip for formation flying
+Engine_L_Exhaust,Fuselage,-640.54,-130.0,319.364,0.0,-2.5,180.0,-130.0,626.0,137.0,0.0,0.0,90.0,exhaust gas and heat haze leave here
+Engine_L_Intake,Fuselage,-376.791,-130.0,330.88,0.0,2.5,0.0,-130.0,362.0,137.0,0.0,0.0,-90.0,air intake
+Audio_Engine_L,Fuselage,-504.67,-130.0,325.296,0.0,2.5,0.0,-130.0,490.0,137.0,0.0,0.0,-90.0,turbine sound
+Maintenance_Engine_L,Fuselage,-492.805,-220.0,53.555,2.5,0.0,90.0,-220.0,490.0,-135.0,0.0,0.0,0.0,where a mechanic stands to work on the engine
+Maintenance_WheelWell_FL,Fuselage,210.272,-245.0,44.214,2.5,0.0,90.0,-245.0,-212.0,-175.0,0.0,0.0,0.0,"inspect the front wheels, brakes and oleo"
+Maintenance_WheelWell_RL,Fuselage,-481.942,-245.0,34.01,2.5,0.0,90.0,-245.0,480.0,-155.0,0.0,0.0,0.0,inspect the rear wheel and swivel
+Engine_R_Exhaust,Fuselage,-640.54,130.0,319.364,0.0,-2.5,180.0,130.0,626.0,137.0,0.0,0.0,90.0,exhaust gas and heat haze leave here
+Engine_R_Intake,Fuselage,-376.791,130.0,330.88,0.0,2.5,0.0,130.0,362.0,137.0,0.0,0.0,-90.0,air intake
+Audio_Engine_R,Fuselage,-504.67,130.0,325.296,0.0,2.5,0.0,130.0,490.0,137.0,0.0,0.0,-90.0,turbine sound
+Maintenance_Engine_R,Fuselage,-492.805,220.0,53.555,-2.5,0.0,-90.0,220.0,490.0,-135.0,0.0,0.0,180.0,where a mechanic stands to work on the engine
+Maintenance_WheelWell_FR,Fuselage,210.272,245.0,44.214,-2.5,0.0,-90.0,245.0,-212.0,-175.0,0.0,0.0,180.0,"inspect the front wheels, brakes and oleo"
+Maintenance_WheelWell_RR,Fuselage,-481.942,245.0,34.01,-2.5,0.0,-90.0,245.0,480.0,-155.0,0.0,0.0,180.0,inspect the rear wheel and swivel
+RotorWash_Front,Root,572.807,-0.0,0.0,0.0,2.5,0.0,0.0,-572.807,0.0,0.0,2.5,-90.0,dust and downwash on the ground under the front rotor
+Audio_Rotor_Front,Fuselage,572.807,-0.0,475.438,0.0,2.5,0.0,-0.0,-593.0,240.0,0.0,0.0,-90.0,front rotor sound
+RotorWash_Rear,Root,-618.738,-0.0,0.0,0.0,2.5,0.0,0.0,618.738,0.0,0.0,2.5,-90.0,dust and downwash on the ground under the rear rotor
+Audio_Rotor_Rear,Fuselage,-618.738,-0.0,576.56,0.0,2.5,0.0,-0.0,593.0,393.0,0.0,0.0,-90.0,rear rotor sound
+CargoHook_Front,Fuselage,205.577,-0.0,60.024,0.0,-87.5,0.0,0.0,-208.0,-159.0,0.0,-90.0,-90.0,sling load hangs here
+CargoHook_Centre,Fuselage,-2.05,-0.0,46.955,0.0,-87.5,0.0,0.0,-0.0,-163.0,0.0,-90.0,-90.0,sling load hangs here
+CargoHook_Rear,Fuselage,-200.036,-0.0,42.315,0.0,-87.5,0.0,0.0,198.0,-159.0,0.0,-90.0,-90.0,sling load hangs here
+Audio_Transmission,Fuselage,473.831,-0.0,381.031,0.0,2.5,0.0,-0.0,-490.0,150.0,0.0,0.0,-90.0,gearbox whine
+ThirdPersonCamera,Root,-2430.43,-0.0,644.6,0.0,-7.5,0.0,0.0,2430.43,644.6,0.0,-7.5,-90.0,chase camera
+Maintenance_PylonFront,Fuselage,523.129,-0.0,398.198,0.0,2.5,0.0,-0.0,-540.0,165.0,0.0,0.0,-90.0,forward gearbox and swashplate
+Maintenance_APU,Fuselage,-751.073,120.0,237.465,-2.5,0.0,-90.0,120.0,740.0,60.0,0.0,0.0,180.0,auxiliary power unit exhaust and access
+Maintenance_FuelCaps,Fuselage,74.69,-235.0,123.375,2.5,0.0,90.0,-235.0,-80.0,-90.0,0.0,0.0,0.0,refuelling point on the left pod
+Maintenance_HydraulicPanel,Fuselage,331.318,235.0,114.561,-2.5,0.0,-90.0,235.0,-336.0,-110.0,0.0,0.0,180.0,hydraulic service panel in the front of the right pod
+SeatMount_L01,Fuselage,461.107,-114.5,122.23,2.5,0.0,90.0,-114.5,-466.0,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L02,Fuselage,411.155,-114.5,120.049,2.5,0.0,90.0,-114.5,-416.0,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L03,Fuselage,361.202,-114.5,117.868,2.5,0.0,90.0,-114.5,-366.0,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L04,Fuselage,305.755,-114.5,115.447,2.5,0.0,90.0,-114.5,-310.5,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L05,Fuselage,255.803,-114.5,113.266,2.5,0.0,90.0,-114.5,-260.5,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L06,Fuselage,205.85,-114.5,111.085,2.5,0.0,90.0,-114.5,-210.5,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L07,Fuselage,150.403,-114.5,108.664,2.5,0.0,90.0,-114.5,-155.0,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L08,Fuselage,100.451,-114.5,106.483,2.5,0.0,90.0,-114.5,-105.0,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L09,Fuselage,50.498,-114.5,104.302,2.5,0.0,90.0,-114.5,-55.0,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L10,Fuselage,-4.949,-114.5,101.881,2.5,0.0,90.0,-114.5,0.5,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L11,Fuselage,-54.901,-114.5,99.7,2.5,0.0,90.0,-114.5,50.5,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_L12,Fuselage,-104.854,-114.5,97.519,2.5,0.0,90.0,-114.5,100.5,-108.0,0.0,0.0,0.0,pivot of the removable seat
+SeatMount_R01,Fuselage,365.199,114.5,118.042,-2.5,0.0,-90.0,114.5,-370.0,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R02,Fuselage,315.246,114.5,115.861,-2.5,0.0,-90.0,114.5,-320.0,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R03,Fuselage,265.294,114.5,113.68,-2.5,0.0,-90.0,114.5,-270.0,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R04,Fuselage,209.847,114.5,111.259,-2.5,0.0,-90.0,114.5,-214.5,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R05,Fuselage,159.894,114.5,109.078,-2.5,0.0,-90.0,114.5,-164.5,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R06,Fuselage,109.942,114.5,106.897,-2.5,0.0,-90.0,114.5,-114.5,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R07,Fuselage,54.495,114.5,104.476,-2.5,0.0,-90.0,114.5,-59.0,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R08,Fuselage,4.542,114.5,102.295,-2.5,0.0,-90.0,114.5,-9.0,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R09,Fuselage,-45.41,114.5,100.115,-2.5,0.0,-90.0,114.5,41.0,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R10,Fuselage,-100.857,114.5,97.694,-2.5,0.0,-90.0,114.5,96.5,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R11,Fuselage,-150.81,114.5,95.513,-2.5,0.0,-90.0,114.5,146.5,-108.0,0.0,0.0,180.0,pivot of the removable seat
+SeatMount_R12,Fuselage,-200.762,114.5,93.332,-2.5,0.0,-90.0,114.5,196.5,-108.0,0.0,0.0,180.0,pivot of the removable seat
+Passenger_01,Fuselage,459.014,-92.5,170.184,2.5,0.0,90.0,-92.5,-466.0,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L01, facing inwards"
+Passenger_02,Fuselage,409.061,-92.5,168.003,2.5,0.0,90.0,-92.5,-416.0,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L02, facing inwards"
+Passenger_03,Fuselage,359.109,-92.5,165.822,2.5,0.0,90.0,-92.5,-366.0,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L03, facing inwards"
+Passenger_04,Fuselage,303.662,-92.5,163.401,2.5,0.0,90.0,-92.5,-310.5,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L04, facing inwards"
+Passenger_05,Fuselage,253.709,-92.5,161.22,2.5,0.0,90.0,-92.5,-260.5,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L05, facing inwards"
+Passenger_06,Fuselage,203.757,-92.5,159.039,2.5,0.0,90.0,-92.5,-210.5,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L06, facing inwards"
+Passenger_07,Fuselage,148.31,-92.5,156.618,2.5,0.0,90.0,-92.5,-155.0,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L07, facing inwards"
+Passenger_08,Fuselage,98.357,-92.5,154.437,2.5,0.0,90.0,-92.5,-105.0,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L08, facing inwards"
+Passenger_09,Fuselage,48.405,-92.5,152.256,2.5,0.0,90.0,-92.5,-55.0,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L09, facing inwards"
+Passenger_10,Fuselage,-7.042,-92.5,149.835,2.5,0.0,90.0,-92.5,0.5,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L10, facing inwards"
+Passenger_11,Fuselage,-56.995,-92.5,147.654,2.5,0.0,90.0,-92.5,50.5,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L11, facing inwards"
+Passenger_12,Fuselage,-106.947,-92.5,145.473,2.5,0.0,90.0,-92.5,100.5,-60.0,0.0,0.0,0.0,"hip point of the passenger on Seat_L12, facing inwards"
+Passenger_13,Fuselage,363.105,92.5,165.996,-2.5,0.0,-90.0,92.5,-370.0,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R01, facing inwards"
+Passenger_14,Fuselage,313.153,92.5,163.815,-2.5,0.0,-90.0,92.5,-320.0,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R02, facing inwards"
+Passenger_15,Fuselage,263.2,92.5,161.634,-2.5,0.0,-90.0,92.5,-270.0,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R03, facing inwards"
+Passenger_16,Fuselage,207.753,92.5,159.214,-2.5,0.0,-90.0,92.5,-214.5,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R04, facing inwards"
+Passenger_17,Fuselage,157.801,92.5,157.033,-2.5,0.0,-90.0,92.5,-164.5,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R05, facing inwards"
+Passenger_18,Fuselage,107.848,92.5,154.852,-2.5,0.0,-90.0,92.5,-114.5,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R06, facing inwards"
+Passenger_19,Fuselage,52.401,92.5,152.431,-2.5,0.0,-90.0,92.5,-59.0,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R07, facing inwards"
+Passenger_20,Fuselage,2.449,92.5,150.25,-2.5,0.0,-90.0,92.5,-9.0,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R08, facing inwards"
+Passenger_21,Fuselage,-47.504,92.5,148.069,-2.5,0.0,-90.0,92.5,41.0,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R09, facing inwards"
+Passenger_22,Fuselage,-102.951,92.5,145.648,-2.5,0.0,-90.0,92.5,96.5,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R10, facing inwards"
+Passenger_23,Fuselage,-152.903,92.5,143.467,-2.5,0.0,-90.0,92.5,146.5,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R11, facing inwards"
+Passenger_24,Fuselage,-202.856,92.5,141.286,-2.5,0.0,-90.0,92.5,196.5,-60.0,0.0,0.0,180.0,"hip point of the passenger on Seat_R12, facing inwards"
+CabinLight_01,Fuselage,420.913,-0.0,312.658,0.0,-87.5,0.0,-0.0,-434.15,84.0,0.0,-90.0,-90.0,"dome light, shines down"
+CabinLight_02,Fuselage,271.905,-0.0,306.152,0.0,-87.5,0.0,-0.0,-285.0,84.0,0.0,-90.0,-90.0,"dome light, shines down"
+CabinLight_03,Fuselage,167.504,-0.0,301.593,0.0,-87.5,0.0,-0.0,-180.5,84.0,0.0,-90.0,-90.0,"dome light, shines down"
+CabinLight_04,Fuselage,63.104,-0.0,297.035,0.0,-87.5,0.0,-0.0,-76.0,84.0,0.0,-90.0,-90.0,"dome light, shines down"
+CabinLight_05,Fuselage,-94.247,-0.0,290.165,0.0,-87.5,0.0,-0.0,81.5,84.0,0.0,-90.0,-90.0,"dome light, shines down"
+CabinLight_06,Fuselage,-149.694,-0.0,287.744,0.0,-87.5,0.0,-0.0,137.0,84.0,0.0,-90.0,-90.0,"dome light, shines down"
+CabinLight_07,Fuselage,-301.199,-0.0,281.129,0.0,-87.5,0.0,-0.0,288.65,84.0,0.0,-90.0,-90.0,"dome light, shines down"
+Ramp_Entry,Root,-735.0,-0.0,0.0,0.0,2.5,0.0,0.0,735.0,0.0,0.0,2.5,-90.0,"on the ground behind the lowered ramp, facing in"
+Ramp_Top,Fuselage,-379.092,-0.0,85.546,0.0,2.5,0.0,0.0,375.0,-108.0,0.0,0.0,-90.0,hold floor just ahead of the ramp hinge
+Aisle_Front,Fuselage,465.103,-0.0,122.404,0.0,-2.5,180.0,0.0,-470.0,-108.0,0.0,0.0,90.0,"front end of the aisle, facing aft"
+Cockpit_Entry,Fuselage,540.032,-0.0,125.675,0.0,2.5,0.0,0.0,-545.0,-108.0,0.0,0.0,-90.0,"in the companionway, facing the cockpit"
+Cabin_Center,Fuselage,43.505,-0.0,103.997,0.0,2.5,0.0,0.0,-48.0,-108.0,0.0,0.0,-90.0,middle of the hold floor
+Cargo_01,Fuselage,-314.154,-0.0,88.381,0.0,2.5,0.0,0.0,310.0,-108.0,0.0,0.0,-90.0,floor position for a 1.2 x 1.0 m pallet (long side along the aircraft)
+Cargo_01_OnRollers,Fuselage,-314.394,-0.0,93.876,0.0,2.5,0.0,0.0,310.0,-102.5,0.0,0.0,-90.0,the same place when the roller conveyor is fitted: its rollers stand 5.5 cm above the floor
+Cargo_02,Fuselage,-179.283,-0.0,94.27,0.0,2.5,0.0,0.0,175.0,-108.0,0.0,0.0,-90.0,floor position for a 1.2 x 1.0 m pallet (long side along the aircraft)
+Cargo_02_OnRollers,Fuselage,-179.523,-0.0,99.764,0.0,2.5,0.0,0.0,175.0,-102.5,0.0,0.0,-90.0,the same place when the roller conveyor is fitted: its rollers stand 5.5 cm above the floor
+Cargo_03,Fuselage,-44.411,-0.0,100.158,0.0,2.5,0.0,0.0,40.0,-108.0,0.0,0.0,-90.0,floor position for a 1.2 x 1.0 m pallet (long side along the aircraft)
+Cargo_03_OnRollers,Fuselage,-44.651,-0.0,105.653,0.0,2.5,0.0,0.0,40.0,-102.5,0.0,0.0,-90.0,the same place when the roller conveyor is fitted: its rollers stand 5.5 cm above the floor
+Cargo_04,Fuselage,90.46,-0.0,106.047,0.0,2.5,0.0,0.0,-95.0,-108.0,0.0,0.0,-90.0,floor position for a 1.2 x 1.0 m pallet (long side along the aircraft)
+Cargo_04_OnRollers,Fuselage,90.22,-0.0,111.542,0.0,2.5,0.0,0.0,-95.0,-102.5,0.0,0.0,-90.0,the same place when the roller conveyor is fitted: its rollers stand 5.5 cm above the floor
+CargoLarge_01,Fuselage,-259.206,-0.0,90.78,0.0,2.5,0.0,0.0,255.0,-108.0,0.0,0.0,-90.0,"floor position for a load up to 2.0 x 1.9 m, seats folded or removed"
+CargoLarge_01_OnRollers,Fuselage,-259.446,-0.0,96.275,0.0,2.5,0.0,0.0,255.0,-102.5,0.0,0.0,-90.0,the same place when the roller conveyor is fitted
+CargoLarge_02,Fuselage,0.546,-0.0,102.121,0.0,2.5,0.0,0.0,-5.0,-108.0,0.0,0.0,-90.0,"floor position for a load up to 2.0 x 1.9 m, seats folded or removed"
+CargoLarge_02_OnRollers,Fuselage,0.306,-0.0,107.616,0.0,2.5,0.0,0.0,-5.0,-102.5,0.0,0.0,-90.0,the same place when the roller conveyor is fitted
+CargoLarge_03,Fuselage,215.341,-0.0,111.499,0.0,2.5,0.0,0.0,-220.0,-108.0,0.0,0.0,-90.0,"floor position for a load up to 2.0 x 1.9 m, seats folded or removed"
+CargoLarge_03_OnRollers,Fuselage,215.102,-0.0,116.994,0.0,2.5,0.0,0.0,-220.0,-102.5,0.0,0.0,-90.0,the same place when the roller conveyor is fitted
+RampControl_Interact,Fuselage,-399.463,104.5,196.763,2.5,0.0,90.0,104.5,390.5,4.0,0.0,0.0,0.0,ramp control valve handle
+Audio_Ramp,Ramp_Rear,-513.294,-0.0,107.276,0.0,-2.5,180.0,96.126,0.0,27.564,0.0,0.0,0.0,ramp motor and hydraulics sound
+Crew_Chief,Fuselage,-349.121,45.0,86.854,0.0,-2.5,180.0,45.0,345.0,-108.0,0.0,0.0,90.0,"crew chief's standing place, facing the ramp"
+Crew_Gunner_Door,Fuselage,474.095,55.0,122.797,2.5,0.0,90.0,55.0,-479.0,-108.0,0.0,0.0,0.0,"at the right-hand cabin door, facing out"
+Winch_Mount,Fuselage,411.654,90.0,120.07,0.0,2.5,0.0,90.0,-416.5,-108.0,0.0,0.0,-90.0,pivot of the cargo winch
+Winch_Hook,Fuselage,337.094,25.4,119.818,0.0,-2.5,180.0,25.4,-342.0,-105.0,0.0,0.0,90.0,parked cable hook; cable runs to the winch
+PassengerExit_01,Root,-830.0,-0.0,-0.0,0.0,-2.5,180.0,0.0,830.0,-0.0,0.0,-2.5,90.0,where passengers go after leaving over the ramp
+PassengerExit_02,Root,-920.0,-90.0,0.0,0.0,-2.5,180.0,-90.0,920.0,0.0,0.0,-2.5,90.0,where passengers go after leaving over the ramp
+PassengerExit_03,Root,-1010.0,90.0,0.0,0.0,-2.5,180.0,90.0,1010.0,0.0,0.0,-2.5,90.0,where passengers go after leaving over the ramp
+Gear_Floor,Fuselage,-4.449,-0.0,101.903,0.0,2.5,0.0,0.0,-0.0,-108.0,0.0,0.0,-90.0,pivot of the floor-mounted cargo gear
+Litter_Mount,Fuselage,-266.2,-114.5,90.475,2.5,0.0,90.0,-114.5,262.0,-108.0,0.0,0.0,0.0,pivot of the litter rack
+Pilot,Fuselage,623.507,53.0,212.9,0.0,2.5,0.0,53.0,-632.2,-24.5,0.0,0.0,-90.0,"Pilot hip point, facing forward"
+PilotCamera,Fuselage,630.266,53.0,282.761,0.0,2.5,0.0,53.0,-642.0,45.0,0.0,0.0,-90.0,Pilot first-person eye point
+Pilot_Entry,Fuselage,580.993,13.0,127.464,0.0,2.5,0.0,13.0,-586.0,-108.0,0.0,0.0,-90.0,Standing point in the aisle before climbing into the pilot seat
+Pilot_Exit,Fuselage,540.032,13.0,125.675,0.0,-2.5,180.0,13.0,-545.0,-108.0,0.0,0.0,90.0,"Where the pilot stands after leaving, facing aft"
+PilotHand_Cyclic,Control_Cyclic,653.358,53.0,230.719,0.0,2.5,0.0,-1.2,-0.0,65.5,0.0,0.0,0.0,Pilot right hand on the stick grip
+PilotHand_Collective,Control_Collective,645.393,23.8,222.864,0.0,2.5,0.0,-24.5,-0.0,38.5,0.0,0.0,180.0,Pilot left hand on the thrust lever grip
+PilotFoot_L,Pedal_Left,682.336,43.8,179.134,0.0,36.5,0.0,-3.5,0.0,12.0,0.0,34.0,0.0,Pilot left foot on the pedal
+PilotFoot_R,Pedal_Right,682.336,62.2,179.134,0.0,36.5,0.0,-3.5,-0.0,12.0,0.0,34.0,0.0,Pilot right foot on the pedal
+Copilot,Fuselage,623.507,-53.0,212.9,0.0,2.5,0.0,-53.0,-632.2,-24.5,0.0,0.0,-90.0,"Copilot hip point, facing forward"
+CopilotCamera,Fuselage,630.266,-53.0,282.761,0.0,2.5,0.0,-53.0,-642.0,45.0,0.0,0.0,-90.0,Copilot first-person eye point
+Copilot_Entry,Fuselage,580.993,-13.0,127.464,0.0,2.5,0.0,-13.0,-586.0,-108.0,0.0,0.0,-90.0,Standing point in the aisle before climbing into the copilot seat
+Copilot_Exit,Fuselage,540.032,-13.0,125.675,0.0,-2.5,180.0,-13.0,-545.0,-108.0,0.0,0.0,90.0,"Where the copilot stands after leaving, facing aft"
+CopilotHand_Cyclic,Control_Cyclic_Copilot,653.358,-53.0,230.719,0.0,2.5,0.0,-1.2,-0.0,65.5,0.0,0.0,0.0,Copilot right hand on the stick grip
+CopilotHand_Collective,Control_Collective_Copilot,645.393,-82.6,222.864,0.0,2.5,0.0,-24.5,0.0,38.5,0.0,0.0,180.0,Copilot left hand on the thrust lever grip
+CopilotFoot_L,Pedal_Left_Copilot,682.336,-62.2,179.134,0.0,36.5,0.0,-3.5,-0.0,12.0,0.0,34.0,0.0,Copilot left foot on the pedal
+CopilotFoot_R,Pedal_Right_Copilot,682.336,-43.8,179.134,0.0,36.5,0.0,-3.5,-0.0,12.0,0.0,34.0,0.0,Copilot right foot on the pedal
+PanelLight,Fuselage,681.937,-0.0,268.501,0.0,-57.5,0.0,-0.0,-693.0,28.5,0.0,-60.0,-90.0,"Soft light under the glare shield, shining down the instrument panel"
+CockpitDomeLight,Fuselage,588.254,-0.0,327.971,0.0,-87.5,0.0,-0.0,-602.0,92.0,0.0,-90.0,-90.0,"Cockpit dome light, shining down"
+JumpSeat_Mount,Fuselage,586.501,-20.5,173.248,0.0,2.5,0.0,-20.5,-593.5,-62.5,0.0,0.0,-90.0,pivot of the jump seat module
+JumpSeat,Fuselage,582.372,-10.0,187.581,0.0,2.5,0.0,-10.0,-590.0,-48.0,0.0,0.0,-90.0,"Hip point on the unfolded jump seat, facing forward"
+Cockpit_Interact_Console,Fuselage,611.122,-0.0,216.863,0.0,2.5,0.0,0.0,-620.0,-20.0,0.0,0.0,-90.0,Centre console and radios
+Cockpit_Interact_Overhead,Fuselage,631.911,-0.0,313.862,0.0,2.5,0.0,-0.0,-645.0,76.0,0.0,0.0,-90.0,"Overhead panel: start, fuel, electrics"
+Cockpit_Interact_Breakers_L,Fuselage,569.416,-75.0,255.08,0.0,-2.5,180.0,-75.0,-580.0,20.0,0.0,0.0,90.0,"Circuit breakers, left"
+Cockpit_Interact_Breakers_R,Fuselage,569.416,75.0,255.08,0.0,-2.5,180.0,75.0,-580.0,20.0,0.0,0.0,90.0,"Circuit breakers, right"
+Seat_Pilot_Mount,Fuselage,619.646,53.0,159.18,0.0,2.5,0.0,53.0,-626.0,-78.0,0.0,0.0,-90.0,Pilot seat rails on the heel platform
+Seat_Copilot_Mount,Fuselage,619.646,-53.0,159.18,0.0,2.5,0.0,-53.0,-626.0,-78.0,0.0,0.0,-90.0,Copilot seat rails on the heel platform

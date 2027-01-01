@@ -112,6 +112,7 @@ def triangulate(ob):
         bmesh.ops.delete(bm, geom=flat, context="FACES_ONLY")
     bm.to_mesh(ob.data)
     bm.free()
+    ob.data.validate()                  # drops a triangle that splitting laid exactly on its neighbour
 
 
 def drop_small(ob, size):
