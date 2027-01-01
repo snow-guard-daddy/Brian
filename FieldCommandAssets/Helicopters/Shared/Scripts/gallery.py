@@ -19,7 +19,7 @@ OUT = paths.SHARED / "PreviewGallery"
 TITLE = {"mh6": "MH-6 Little Bird", "ah6": "AH-6 Killer Egg", "ch47": "CH-47 Chinook", "cargo": "Air cargo"}
 LEAD = {"mh6": "Light transport. Two crew, four soldiers on the outside benches.", "ah6": "Light attack. The same airframe with guns, rockets, guided weapons and armour, all removable.",
         "ch47": "Heavy transport. Tandem rotors, a walk-in hold and a working rear ramp.", "cargo": "Seven resources in three load sizes and as sling loads, with pallets, nets, straps and the container."}
-CAM = {"mh6": dict(pos=(6.6, 2.1, -5.4), at=(-.8, 1.25, 0)), "ah6": dict(pos=(6.4, 1.9, -5.2), at=(-.8, 1.15, 0)), "ch47": dict(pos=(15, 5.2, -14), at=(0, 2.6, 0)), "cargo": dict(pos=(12, 7, 9), at=(5, 1, 9))}
+CAM = {"mh6": dict(pos=(6.6, 2.1, -5.4), at=(-.8, 1.25, 0)), "ah6": dict(pos=(6.4, 1.9, -5.2), at=(-.8, 1.15, 0)), "ch47": dict(pos=(15, 5.2, -14), at=(0, 2.6, 0)), "cargo": dict(pos=(20, 11, -1), at=(5.5, 0, 9.5))}
 
 
 def b64(p):

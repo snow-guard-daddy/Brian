@@ -89,6 +89,8 @@ if (r) {
     ctl.update();
   }
 
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
   function config(n) {
     const on = new Set(D[cur].configs[n].modules), only = D[cur].grid;
     const b = new THREE.Box3();
@@ -99,7 +101,7 @@ if (r) {
       if (only && o.visible) b.expandByObject(o);
     });
     document.querySelectorAll("#configs button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.k === n));
-    $("#about").textContent = D[cur].configs[n].use;
+    $("#about").textContent = cap(D[cur].configs[n].use);
     if (only && !b.isEmpty()) {
       const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()).length();
       ctl.target.copy(c);
@@ -117,7 +119,8 @@ if (r) {
     action.setLoop(D[cur].clips[n].loop ? THREE.LoopRepeat : THREE.LoopOnce);
     action.clampWhenFinished = true;
     action.reset().play();
-    $("#about").textContent = D[cur].clips[n].use;
+    $("#about").textContent = cap(D[cur].clips[n].use);
+    if (/^Ramp/.test(n)) { cam.position.set(-16, 3.4, -7); ctl.target.set(-5, 1.8, 0); ctl.update(); }   // look at the part that moves
   }
 
   function setWire(w) {
