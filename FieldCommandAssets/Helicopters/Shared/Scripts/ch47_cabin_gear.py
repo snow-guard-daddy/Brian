@@ -9,7 +9,8 @@ LIGHTS = [(FRAMES[i] + FRAMES[i + 1]) / 2 for i in COVERS]
 RAMP_CTL = (-3.905, -W, 2.14)
 WINCH = (4.165, -.90)
 PALLETS = [(-3.10, 0), (-1.75, 0), (-.40, 0), (.95, 0)]                      # 1.2 x 1.0 m
-LARGE = [(-2.55, 0), (.05, 0)]                                               # 2.0 x 1.9 m
+ROLLER_TOP = .055
+LARGE = [(-2.55, 0), (.05, 0), (2.20, 0)]                                               # 2.0 x 1.9 m
 
 
 def spec(m):
@@ -23,8 +24,10 @@ def spec(m):
     s("Cabin_Center", (.48, 0, FZ), (0, 0, 0), f, "middle of the hold floor")
     for i, p in enumerate(PALLETS):
         s(f"Cargo_{i + 1:02d}", (*p, FZ), (0, 0, 0), f, "floor position for a 1.2 x 1.0 m pallet (long side along the aircraft)")
+        s(f"Cargo_{i + 1:02d}_OnRollers", (*p, FZ + ROLLER_TOP), (0, 0, 0), f, "the same place when the roller conveyor is fitted: its rollers stand 5.5 cm above the floor")
     for i, p in enumerate(LARGE):
         s(f"CargoLarge_{i + 1:02d}", (*p, FZ), (0, 0, 0), f, "floor position for a load up to 2.0 x 1.9 m, seats folded or removed")
+        s(f"CargoLarge_{i + 1:02d}_OnRollers", (*p, FZ + ROLLER_TOP), (0, 0, 0), f, "the same place when the roller conveyor is fitted")
     s("RampControl_Interact", (RAMP_CTL[0], RAMP_CTL[1] + .10, RAMP_CTL[2]), (0, 0, -90), f, "ramp control valve handle")
     s("Audio_Ramp", rp(1.0, 0, 0), (0, 0, 180), "Ramp_Rear", "ramp motor and hydraulics sound")
     s("Crew_Chief", (-3.45, -.45, FZ), (0, 0, 180), f, "crew chief's standing place, facing the ramp")

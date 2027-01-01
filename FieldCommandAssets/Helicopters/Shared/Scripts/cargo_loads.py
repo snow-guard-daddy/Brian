@@ -212,7 +212,7 @@ def aluminum(level):
     ld.put(lib("xslot2", I.extrusion_stack, "tslot", 8, 2, 1.97, 5), t @ T((0, 0, .2525)))
     ld.put(lib("xtube2", I.extrusion_stack, "tube", 6, 2, 1.97, 6), t @ T((0, 0, .3332)))
     z = D + 8 * .0772 + .001
-    for i, x in enumerate((-.75, 0, .75)):
+    for i, x in enumerate((-.75, -.28, .28, .75)):                     # battens across the ingot stacks
         ld.put(lib(("abat", i), I.board, .66, .06, .035, 370 + i, set="cargo_equip", stain=.3), T((x, -.225, z)) @ R(90))
     z += .0352
     ld.put(lib("xchan2", I.channel_stack, 7, 1.97, 7), T((0, -.46, z)))

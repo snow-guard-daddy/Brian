@@ -61,7 +61,7 @@ CH47 = {
     "22_Cargo_Interior": dict(cam=(-3.75, .25, 2.45), at=(2.5, -.1, 1.75), mm=20, exposure=1.0, lamps=WORK, pose=OPEN, **A),
     "23_Troop_Interior": dict(cam=(4.75, 0, 2.55), at=(-1.5, 0, 1.75), mm=20, exposure=1.0, lamps=WORK, pose=OPEN, figures=SEATED[:10] + SEATED[12:22], **B),
     "24_Fully_Occupied": dict(cam=(-3.6, 0, 2.5), at=(3.0, 0, 1.75), mm=20, exposure=1.0, lamps=WORK, pose=OPEN, figures=SEATED, **B),
-    "25_Internal_Cargo": dict(cam=(-7.9, 1.0, 2.0), at=(-1.0, 0, 1.55), mm=28, exposure=.9, lamps=WORK, pose=OPEN, cargo=[("Cargo_Food_100", "Cargo_01"), ("Cargo_Electronics_100", "Cargo_02"), ("Cargo_Aluminum_66", "Cargo_03"), ("Cargo_Oil_100", "Cargo_04")], **A),
+    "25_Internal_Cargo": dict(cam=(-7.9, 1.0, 2.0), at=(-1.0, 0, 1.55), mm=28, exposure=.9, lamps=WORK, pose=OPEN, cargo=[("Cargo_Food_100", "CargoLarge_01_OnRollers"), ("Cargo_Electronics_100", "CargoLarge_02_OnRollers"), ("Cargo_Oil_100", "CargoLarge_03_OnRollers")], **A),
     "26_Mixed_Load": dict(cam=(-3.7, -.3, 2.5), at=(2.6, .1, 1.6), mm=20, exposure=1.0, lamps=WORK, pose=OPEN, cargo=[("Cargo_Fuel_66", "Cargo_02")], figures=SEATED[:6] + SEATED[12:18], **X),
     "27_External_Cargo": dict(cam=(17, 13, .8), at=(0, 0, -1.2), mm=40, ground=False, clip=("Rotor_Operating", 0), pose={"susp_front": -.10, "susp_rear": -.10}, cargo=[("Cargo_Steel_Sling", "CargoHook_Centre")], figures=CREW47, **B),
     "28_Rotor_Rear": dict(cam=(-1.9, 3.6, 7.4), at=(-6.2, 0, 5.75), mm=52, **B),

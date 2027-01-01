@@ -69,6 +69,7 @@ Names vary a little between Unreal versions and between the old and the new impo
 - Its textures must wrap (Unreal's default). Repeated items sit one tile over in U and share the same pixels. This is the same for every cargo texture set.
 - The 33 and 66 % loads stand on a 1.2 x 1.0 m pallet, and goods overhang it by up to 8 cm. The full loads are about 2.0 m long.
 - Loads have one or two simple convex collision pieces. Nets, slings, straps and chains have none.
+- In the Chinook with the roller conveyor fitted, use the `..._OnRollers` cargo points. The rollers stand 5.5 cm above the floor. Full loads go on the three `CargoLarge` points, smaller ones on the four `Cargo` points. Do not mix the two: they overlap.
 - The 463L half pallet is equipment on its own. No load is built on it.
 
 ## 6. Using it in the game
@@ -92,7 +93,9 @@ Other checks that were run on the models:
 - No part of any model hangs free of its neighbours (`check_loose.py`).
 - No inside part shows through the skin (`check_poke.py`).
 - Blade clearance over a full turn of the two Chinook rotors, at the lowest, middle and highest blade pitch used in the clips: 1.55 m between the rotors, 0.31 m to the airframe, 3.21 m to the ground. Blade bending in flight is not simulated.
-- People of about 1.75 m with helmet, armour and pack were put on every seat and bench, in the cockpits, and in the aisle of the Chinook.
+- Soldier figures with helmet, armour and pack were put on every bench seat of the MH-6 and on all 24 seats of the Chinook, with the aisle still free.
+- A capsule 1.83 m tall and 68 cm wide was walked from the ground up the Chinook's ramp to the place between the pilots' seats (`ch47_cabin_check.py`). Against the collision pieces it has at least 8 cm free on each side. Against the visible model, the edges of the cockpit floor are 5 cm closer than the capsule is wide, so shoulders clear them but the capsule outline does not.
+- Every cargo load was moved up the lowered ramp to its place in the hold (`check_cargo_fit.py`). All fit. The tightest is the full fuel load, with 3 cm free at each side.
 
 ## 8. Limits and what is missing
 
@@ -105,6 +108,8 @@ Other checks that were run on the models:
 
 **Visual limits**
 
+- The folding jump seat of the Chinook is a separate module and is off in every standard fit. Even folded, it leaves too little room for a player to reach the cockpit.
+- The Chinook's hold is dark without lights. Put real lights at its cabin light points.
 - The large skins are not equally sharp everywhere. The Chinook hull has about 300 pixels per metre, because it is so large. Panel lines and rivets hold up at arm's length, but the smallest stencils there are soft. Use the detail normal maps at close range, or split the hull sheets if that is not enough. The Little Bird hull has about 650 pixels per metre, its instrument panel about 1,600.
 - Instrument needles and screens are painted. They do not move. The screens are separate slots with an emissive map, so a live screen can replace them.
 - Blade pitch is collective only. The blades do not feather through each turn or cone in flight.
