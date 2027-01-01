@@ -55,8 +55,8 @@ def camera(pos, tgt, mm, ortho):
         bpy.context.scene.collection.objects.link(cam)
     d = Vector(tgt) - Vector(pos)
     cam.location, cam.rotation_mode = pos, "QUATERNION"
-    # Straight up or down: keep the aircraft's nose pointing up the page
-    cam.rotation_quaternion = d.to_track_quat("-Z", "Y") if abs(d.normalized().z) < .995 else (Matrix(((0, -1, 0), (1, 0, 0), (0, 0, 1))) if d.z < 0 else Matrix(((0, 1, 0), (1, 0, 0), (0, 0, -1)))).to_quaternion()
+    # Straight up or down: nose to the right, so a long aircraft fills a wide picture
+    cam.rotation_quaternion = d.to_track_quat("-Z", "Y") if abs(d.normalized().z) < .995 else (Matrix.Identity(3) if d.z < 0 else Matrix(((1, 0, 0), (0, -1, 0), (0, 0, -1)))).to_quaternion()
     cam.data.type, cam.data.clip_start, cam.data.clip_end = ("ORTHO" if ortho else "PERSP"), .02, 2000
     if ortho:
         cam.data.ortho_scale = ortho

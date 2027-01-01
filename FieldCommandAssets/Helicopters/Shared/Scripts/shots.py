@@ -10,7 +10,7 @@ def little_bird(cfg):
     return {
         "01_Front": dict(cam=(30, 0, 1.5), at=(0, 0, 1.5), ortho=9.0, exposure=1.1, **o), "02_Rear": dict(cam=(-32, 0, 1.5), at=(0, 0, 1.5), ortho=9.0, sun=20, exposure=1.1, **o),
         "03_Left": dict(cam=(-.75, 30, 1.4), at=(-.75, 0, 1.4), ortho=10.7, sun=290, **o), "04_Right": dict(cam=(-.75, -30, 1.4), at=(-.75, 0, 1.4), ortho=10.7, sun=110, **o),
-        "05_Top": dict(cam=(-1.2, 0, 30), at=(-1.2, 0, 0), ortho=16.5, **o), "06_Bottom": dict(cam=(-1.2, 0, -30), at=(-1.2, 0, 0), ortho=16.5, ground=False, exposure=1.0, **o),
+        "05_Top": dict(cam=(-.75, 0, 30), at=(-.75, 0, 0), ortho=15.6, **o), "06_Bottom": dict(cam=(-.75, 0, -30), at=(-.75, 0, 0), ortho=15.6, ground=False, exposure=1.0, lamps=[(3, 5, -9, 2600, 6, 1)], **o),
         "07_Front_ThreeQuarter": dict(cam=(6.4, 5.0, 1.9), at=(-.7, 0, 1.35), mm=46, **o), "08_Rear_ThreeQuarter": dict(cam=(-8.6, 5.2, 2.7), at=(-1.6, 0, 1.4), mm=48, sun=330, **o),
         "09_Cockpit_Exterior": dict(cam=(3.3, 1.7, 1.75), at=(.7, 0, 1.42), mm=48, **o), "10_Pilot_View": dict(cam=EYE, at=(EYE[0] + 1, EYE[1] + .10, EYE[2] - .34), mm=19, exposure=.8, **o),
         "11_Interior": dict(cam=(.44, .86, 1.74), at=(.92, -.16, 1.22), mm=20, exposure=1.0, hide=["Door_Left*", "Bench*Left*"], **o),
@@ -44,7 +44,7 @@ B, A, X = dict(config="B_Personnel"), dict(config="A_HeavyCargo"), dict(config="
 CH47 = {
     "01_Front": dict(cam=(60, 0, 2.9), at=(0, 0, 2.9), ortho=21.5, **B), "02_Rear": dict(cam=(-60, 0, 2.9), at=(0, 0, 2.9), ortho=21.5, sun=20, **B),
     "03_Left": dict(cam=(0, 60, 2.6), at=(0, 0, 2.6), ortho=31.5, sun=290, **B), "04_Right": dict(cam=(0, -60, 2.6), at=(0, 0, 2.6), ortho=31.5, sun=110, **B),
-    "05_Top": dict(cam=(0, 0, 60), at=(0, 0, 0), ortho=56, **B), "06_Bottom": dict(cam=(0, 0, -60), at=(0, 0, 0), ortho=56, ground=False, exposure=1.0, **B),
+    "05_Top": dict(cam=(0, 0, 60), at=(0, 0, 0), ortho=34, **B), "06_Bottom": dict(cam=(0, 0, -60), at=(0, 0, 0), ortho=34, ground=False, exposure=1.0, lamps=[(4, 8, -18, 10000, 12, 1)], **B),
     "07_Front_ThreeQuarter": dict(cam=(19.5, 12.5, 3.2), at=(.4, 0, 2.7), mm=46, **B), "08_Rear_ThreeQuarter": dict(cam=(-20, 12, 4.6), at=(-1.2, 0, 2.7), mm=46, sun=330, **B),
     "09_Cockpit_Exterior": dict(cam=(12.3, 3.6, 2.6), at=(6.7, 0, 2.45), mm=50, **B), "10_Pilot_View": dict(cam=EYE47, at=(EYE47[0] + 1, EYE47[1] + .22, EYE47[2] - .30), mm=17, exposure=.8, **B),
     "11_Interior": dict(cam=(-3.75, -.25, 2.45), at=(2.5, .1, 1.85), mm=20, exposure=1.0, lamps=WORK, pose=OPEN, **B),

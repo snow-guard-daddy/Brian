@@ -139,7 +139,7 @@ def _views():
     v = {"overview": ((-8.5, 9.5, 8.0), (4.6, -10.2, .4), 30, None, {"config": "All"}), "top": ((4.5, -10.2, 40), (4.5, -10.2, 0), 50, 26, {"config": "All"})}
     for i, r in enumerate(RES):
         y = row(i)
-        v[r] = ((4.9, y + 9.2, 3.4), (4.9, y, 1.05), 33, None, {"config": r})
+        v[r] = ((5.0, y + 8.6, 4.0), (4.7, y, 1.15), 24.5, None, {"config": r})
         v[r + "_top"] = ((4.6, y, 14), (4.6, y, 0), 50, 11.5, {"config": r})
         for lv, x in ((33, GX[33]), (66, GX[66]), (100, GX[100])):
             v[f"{r}_{lv}"] = ((x + 1.75, y + 1.9, 1.45), (x, y, .42 if lv < 100 else .55), 34 if lv < 100 else 27, None, {"config": r})

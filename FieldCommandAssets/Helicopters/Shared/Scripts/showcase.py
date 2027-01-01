@@ -157,11 +157,12 @@ def setup(key, s, scheme, textures=True):
     g.hide_render = s.get("ground") is False
     bpy.context.scene.world.node_tree.nodes["sun_turn"].inputs["Rotation"].default_value[2] = math.radians(s.get("sun", 200))
     bpy.context.scene.view_settings.exposure = s.get("exposure", .45)
-    for p in s.get("lamps", []):                    # work lights for dark interiors: (x, y, z, watts, size)
+    for p in s.get("lamps", []):                    # work lights for dark interiors: (x, y, z, watts, size); a sixth value turns it to shine upwards
         l = bpy.data.lights.new("work", "AREA")
         l.energy, l.size = p[3], p[4]
         ob = bpy.data.objects.new("work", l)
-        ob.location = p[:3]
+        ob.location, ob.visible_camera = p[:3], False
+        ob.rotation_euler = (math.pi if len(p) > 5 else 0, 0, 0)
         bpy.context.scene.collection.objects.link(ob)
     return m, arm
 
